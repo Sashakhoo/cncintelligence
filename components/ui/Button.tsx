@@ -6,10 +6,10 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "md" | "lg";
 
 const base =
-  "group relative overflow-hidden inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint disabled:cursor-not-allowed disabled:opacity-60";
+  "group relative inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "shine bg-mint text-on-mint hover:bg-[#2ee6c4] shadow-glow",
+  primary: "bg-mint text-on-mint hover:bg-[#2ee6c4]",
   secondary: "border border-line bg-panel-2 text-fg hover:border-mint/60 hover:bg-[#1b282d]",
   ghost: "text-fg hover:bg-panel-2",
 };

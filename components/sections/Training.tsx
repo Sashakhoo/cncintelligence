@@ -1,13 +1,9 @@
-import { IconArrowUpRight, IconLanguage } from "@tabler/icons-react";
+import { IconArrowUpRight } from "@tabler/icons-react";
 import type { SiteContent } from "@/content/site";
-import { getIcon } from "@/lib/icons";
-import { accentStyle } from "@/lib/accents";
 import { LinkButton } from "@/components/ui/Button";
-import { IconTile } from "@/components/ui/IconTile";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow, Section } from "@/components/ui/Section";
-import { SpotlightGroup } from "@/components/ui/SpotlightGroup";
 
 export function Training({ training }: { training: SiteContent["training"] }) {
   return (
@@ -26,18 +22,10 @@ export function Training({ training }: { training: SiteContent["training"] }) {
               {para}
             </p>
           ))}
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Training languages">
-            {training.languages.map((lang, i) => (
-              <li
-                key={lang}
-                style={accentStyle((["mint", "coral", "amber"] as const)[i % 3] ?? "mint")}
-                className="border-line bg-bg inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm"
-              >
-                <IconLanguage size={16} className="accent-text" aria-hidden="true" />
-                {lang}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-6 text-[15px]">
+            <span className="text-muted">Languages: </span>
+            {training.languages.join(" · ")}
+          </p>
           <LinkButton
             href={training.cta.href}
             external
@@ -57,25 +45,15 @@ export function Training({ training }: { training: SiteContent["training"] }) {
             className="mb-6 aspect-[16/9]"
             sizes="(min-width: 1024px) 600px, 100vw"
           />
-          <h3 className="text-muted mb-4 font-mono text-xs tracking-[0.14em] uppercase">
-            {training.programmesTitle}
-          </h3>
-          <SpotlightGroup className="space-y-4">
+          <h3 className="text-muted mb-2 text-sm font-semibold">{training.programmesTitle}</h3>
+          <ul>
             {training.programmes.map((p, i) => (
-              <Reveal as="li" key={p.title} delay={i * 0.08}>
-                <article
-                  style={accentStyle((["lime", "sky", "amber"] as const)[i % 3] ?? "mint")}
-                  className="spotlight accent-edge border-line bg-bg relative flex gap-4 rounded-[var(--radius-card)] border p-5"
-                >
-                  <IconTile icon={getIcon(p.icon)} />
-                  <div>
-                    <h4 className="text-lg font-semibold">{p.title}</h4>
-                    <p className="text-muted mt-1 leading-relaxed">{p.text}</p>
-                  </div>
-                </article>
+              <Reveal as="li" key={p.title} delay={i * 0.06} className="border-line border-t py-5">
+                <h4 className="text-lg font-semibold">{p.title}</h4>
+                <p className="text-muted mt-1 leading-relaxed">{p.text}</p>
               </Reveal>
             ))}
-          </SpotlightGroup>
+          </ul>
         </div>
       </div>
     </Section>

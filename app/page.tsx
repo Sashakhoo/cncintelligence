@@ -1,5 +1,6 @@
 import { getContent } from "@/content/site";
 import { JsonLd } from "@/components/JsonLd";
+import { About } from "@/components/sections/About";
 import { AuditOffer } from "@/components/sections/AuditOffer";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
@@ -25,6 +26,7 @@ export default function HomePage() {
         <AuditOffer audit={t.audit} />
         <Services services={t.services} />
         <Process process={t.process} />
+        <About about={t.about} />
         <Industries industries={t.industries} />
         <Products products={t.products} />
         {/*

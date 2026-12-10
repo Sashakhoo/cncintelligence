@@ -8,6 +8,7 @@ Drop photos here with these exact file names. Any that are missing are simply no
 | `construction.jpg`  | Industries section, photo 2 | Building site, workers in hard hats         |
 | `logistics.jpg`     | Industries section, photo 3 | Warehouse shelves, boxes, packaging         |
 | `training.jpg`      | Training section            | A workshop or small group learning together |
+| `sasha.jpg`         | About section (portrait)    | Sasha, portrait, 4:5, natural light         |
 
 - Landscape, at least 1600 px wide, JPG under about 500 KB (Next.js resizes and converts them automatically).
 - Captions and alt text are edited in `content/site.ts` (`industries.photos`, `training.photo`).

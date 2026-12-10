@@ -34,6 +34,7 @@ export function JsonLd() {
         address,
         areaServed,
         knowsLanguage: ["en", "zh", "ms"],
+        founder: { "@type": "Person", name: t.about.name, jobTitle: "Founder" },
         parentOrganization: { "@type": "Organization", name: brand.parent },
         subOrganization: {
           "@type": "EducationalOrganization",

@@ -12,7 +12,7 @@ function Title({ text, highlight }: { text: string; highlight: string }) {
   return (
     <>
       {text.slice(0, i)}
-      <span className="draw-underline text-gradient">{highlight}</span>
+      <span className="text-mint">{highlight}</span>
       {text.slice(i + highlight.length)}
     </>
   );
@@ -20,30 +20,13 @@ function Title({ text, highlight }: { text: string; highlight: string }) {
 
 export function Hero({ hero }: { hero: SiteContent["hero"] }) {
   return (
-    <section
-      aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-[radial-gradient(ellipse_520px_380px_at_0%_100%,#4cc9f014,transparent_70%),radial-gradient(ellipse_300px_220px_at_50%_40%,#ffc8570b,transparent_70%)]"
-    >
-      <div
-        aria-hidden="true"
-        className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_30%,black_10%,transparent_70%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="drift pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-[#00dcb4] opacity-[0.07] blur-[120px]"
-      />
+    <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="container-site relative grid items-center gap-12 pt-14 pb-20 md:pt-20 md:pb-28 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
         <div>
-          <p className="rise-in border-line bg-panel text-muted inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-xs">
-            <span aria-hidden="true" className="relative flex size-1.5">
-              <span className="bg-mint absolute inline-flex size-full animate-ping rounded-full opacity-70 motion-reduce:hidden" />
-              <span className="bg-mint relative inline-flex size-1.5 rounded-full" />
-            </span>
-            {hero.tag}
-          </p>
+          <p className="rise-in text-muted text-[15px]">{hero.tag}</p>
           <a
             href="#free-audit"
-            className="rise-in group mt-6 flex w-fit items-center gap-3 rounded-2xl border-2 border-[#ffc857] bg-[#ffc85714] px-4 py-2.5 shadow-[0_0_40px_-12px_#ffc857aa]"
+            className="rise-in group mt-6 flex w-fit items-center gap-3 rounded-xl border-2 border-[#ffc857] px-4 py-2.5"
           >
             <span className="font-display text-amber text-2xl font-bold tracking-tight sm:text-3xl">
               {hero.offer}

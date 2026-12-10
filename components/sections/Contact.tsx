@@ -8,7 +8,6 @@ import { LinkButton } from "@/components/ui/Button";
 import { IconTile } from "@/components/ui/IconTile";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { SpotlightGroup } from "@/components/ui/SpotlightGroup";
 
 /** Email fallback for when no WhatsApp number is configured. */
 const mailto = (body: string) =>
@@ -27,7 +26,7 @@ export function Contact({ contact }: { contact: SiteContent["contact"] }) {
             <h3 className="text-xl font-semibold">{wa.title}</h3>
             <p className="text-muted mt-1.5 text-sm">{hasWhatsapp ? wa.hint : wa.noNumber}</p>
 
-            <SpotlightGroup className="mt-6 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {wa.options.map((o, i) => (
                 <li key={o.label}>
                   <a
@@ -35,7 +34,7 @@ export function Contact({ contact }: { contact: SiteContent["contact"] }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     style={accentStyle(i)}
-                    className="spotlight accent-edge group border-line bg-bg relative flex min-h-16 items-center gap-3.5 rounded-[var(--radius-card)] border p-4"
+                    className="group border-line bg-bg hover:border-mint/60 relative flex min-h-16 items-center gap-3.5 rounded-[var(--radius-card)] border p-4 transition-colors"
                   >
                     <IconTile icon={getIcon(o.icon)} />
                     <span className="flex-1 font-medium">{o.label}</span>
@@ -48,7 +47,7 @@ export function Contact({ contact }: { contact: SiteContent["contact"] }) {
                   </a>
                 </li>
               ))}
-            </SpotlightGroup>
+            </ul>
 
             <LinkButton
               href={linkFor(wa.defaultMessage)}

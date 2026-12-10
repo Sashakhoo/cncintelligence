@@ -151,7 +151,7 @@ export function Nav({ nav, a11y }: NavProps) {
 
       <m.div
         aria-hidden="true"
-        className="absolute right-0 bottom-[-1px] left-0 h-0.5 origin-left bg-[linear-gradient(90deg,var(--color-mint),var(--color-sky),var(--color-amber),var(--color-coral))] shadow-[0_0_8px_#00dcb488]"
+        className="bg-mint absolute right-0 bottom-[-1px] left-0 h-px origin-left opacity-60"
         style={{ scaleX: progress }}
       />
 

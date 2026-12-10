@@ -58,8 +58,8 @@ const en = {
       { label: "Services", href: "#services" },
       { label: "How we work", href: "#how-we-work" },
       { label: "Industries", href: "#industries" },
-      { label: "Products", href: "#products" },
       { label: "Training", href: "#training" },
+      { label: "About", href: "#about" },
     ],
     cta: { label: "Free AI audit", href: "#free-audit" },
   },
@@ -74,11 +74,11 @@ const en = {
   hero: {
     offer: "FREE AI AUDIT",
     offerNote: "No cost · No obligation",
-    tag: "AI development & consulting · Johor Bahru",
-    title: "We build the AI systems your team will actually use.",
-    /** Part of the title that gets the animated mint underline (must appear in `title`). */
-    titleHighlight: "actually use",
-    lead: "CNC Intelligence designs, builds and runs practical AI for Malaysian businesses: agents that read your WhatsApp, PDFs and spreadsheets, automate the busywork, and report back in a dashboard your boss can read.",
+    tag: "Johor Bahru · AI for businesses in Malaysia and Singapore",
+    title: "Stop doing by hand what a computer can do for you.",
+    /** Part of the title shown in the brand colour (must appear in `title`). */
+    titleHighlight: "a computer can do",
+    lead: "We're a small team in Johor Bahru. We build practical AI tools that read your WhatsApp orders, supplier invoices and Excel sheets, put the data where it belongs (AutoCount, SQL Account, Google Sheets), and tell you when something needs attention. Then we train your staff to run them.",
     primaryCta: { label: "Claim your FREE AI audit", href: "#free-audit" },
     secondaryCta: { label: "See services", href: "#services" },
     diagram: {
@@ -141,16 +141,16 @@ const en = {
   },
 
   services: {
-    eyebrow: "Services",
-    title: "Practical AI, from first idea to daily use",
+    eyebrow: "What we do",
+    title: "Six things we're good at",
     intro:
-      "We start with the work your team already does, then build the smallest system that removes the most busywork.",
+      "Most projects start small: one annoying task, automated properly. Then we grow from there.",
     items: [
       {
         icon: "robot",
         title: "AI Agents & Automation",
         summary:
-          "Agents that read, sort and act on the messages and documents your team handles daily.",
+          "For the jobs your staff repeat every day: reading orders from WhatsApp, keying in invoices, sending the same replies.",
         bullets: [
           "WhatsApp & email assistants",
           "Invoice / receipt reading",
@@ -160,31 +160,35 @@ const en = {
       {
         icon: "layoutDashboard",
         title: "Custom Systems & Dashboards",
-        summary: "Lightweight internal tools built around how your business actually runs.",
+        summary:
+          "Simple internal tools that fit how you already work, so the boss can see what's happening without asking around.",
         bullets: ["Ops & project trackers", "Boss-view dashboards", "Document generation"],
       },
       {
         icon: "compass",
         title: "AI Strategy & Consulting",
-        summary: "A clear, honest view of where AI pays off for you — and where it doesn't.",
+        summary:
+          "An honest view of where AI is worth the money for you, and where it isn't. Sometimes the answer is a better spreadsheet.",
         bullets: ["AI readiness audit", "Use-case roadmap", "Vendor & tool selection"],
       },
       {
         icon: "database",
         title: "Data & Integration",
-        summary: "Connect the spreadsheets and systems you have so data flows without copy-paste.",
+        summary:
+          "Get your Excel files, accounting software and other systems talking to each other, so nobody copies and pastes between them.",
         bullets: ["Excel / Sheets clean-up", "ERP & accounting links", "Reporting pipelines"],
       },
       {
         icon: "messages",
         title: "Chatbots & Knowledge Assistants",
-        summary: "Assistants that answer from your own SOPs, policies and product info.",
+        summary:
+          "An assistant that answers questions from your own SOPs, price lists and policies, in English, Mandarin or BM.",
         bullets: ["SOP & policy assistants", "Lead-capture bots", "Multilingual EN / 中文 / BM"],
       },
       {
         icon: "school",
         title: "Team Enablement",
-        summary: "Hands-on training so your team can run, adjust and trust the system.",
+        summary: "Training so your people can use, adjust and trust what we build.",
         bullets: ["Hands-on workshops", "HRD Corp claimable via Codencode", "Handover guides"],
       },
     ],
@@ -192,41 +196,42 @@ const en = {
 
   process: {
     eyebrow: "How we work",
-    title: "Four steps, no surprises",
-    intro: "You see working software early, on your own data, before committing to a full build.",
+    title: "How a project usually goes",
+    intro:
+      "No big contract upfront. You see it working on your own data before you commit to anything.",
     steps: [
       {
         icon: "search",
         title: "Discover",
-        meta: "Free · 1 call",
-        text: "We map where your team loses time and pick the one workflow worth automating first.",
+        meta: "Free AI audit",
+        text: "We sit down with you, online or at your office, and find the task that wastes the most time.",
       },
       {
         icon: "flask",
         title: "Prototype",
         meta: "1–2 weeks",
-        text: "A working demo on your real data, so you can judge the result — not a slide deck.",
+        text: "Within a week or two you see a working version on your real data. If it isn't useful, we stop there.",
       },
       {
         icon: "rocket",
         title: "Build & launch",
         meta: "3–8 weeks",
-        text: "We harden the prototype, connect your systems and roll it out to the team.",
+        text: "We make it solid, connect it to your systems and roll it out to the people who will use it.",
       },
       {
         icon: "lifebuoy",
         title: "Train & support",
         meta: "Ongoing",
-        text: "Hands-on training, handover guides and support as your needs change.",
+        text: "We train your team in English, Mandarin or BM, and stay on WhatsApp for when things need changing.",
       },
     ],
   },
 
   industries: {
-    eyebrow: "Industries",
-    title: "Built for businesses that run on paperwork and people",
-    intro:
-      "We work best with operations-heavy teams where documents, messages and spreadsheets pile up.",
+    eyebrow: "Who we work with",
+    title: "Businesses that run on paperwork and people",
+    intro: "We focus on companies where documents, WhatsApp messages and spreadsheets pile up.",
+    note: "Not on the list? If your team spends hours on repetitive admin, we can probably help. Just ask.",
     /**
      * Photos shown above the industry chips. Put the files in public/photos/ (see the README there).
      * A photo whose file is missing is simply not shown.
@@ -263,9 +268,28 @@ const en = {
     ],
   },
 
+  about: {
+    eyebrow: "About us",
+    name: "Sasha Khoo",
+    initials: "SK",
+    role: "Founder, CNC Intelligence",
+    /** Founder photo: put it at public/photos/sasha.jpg. Until then, initials are shown. */
+    photo: {
+      src: "/photos/sasha.jpg",
+      alt: "Sasha Khoo, founder of CNC Intelligence",
+    },
+    title: "Hi, I'm Sasha. I started CNC Intelligence because I kept seeing the same problem.",
+    body: [
+      "Through Codencode Academy, I spend a lot of time with teams from Johor businesses. The pattern is always the same: capable people spending their day retyping invoices, chasing updates in WhatsApp groups and fixing Excel sheets.",
+      "AI can take most of that off their plate, but off-the-shelf software rarely fits how a Johor factory or contractor actually works. So we build small, practical systems around the way you already work, and we teach your team to run them.",
+      "We're a small team. You deal with me directly, and we're close enough to come to your office or site in Johor or Singapore.",
+    ],
+    signoff: "Sasha",
+  },
+
   products: {
     eyebrow: "Products",
-    title: "Our own products",
+    title: "Things we're building",
     intro:
       "Alongside client work, we are building focused products from patterns we see again and again.",
     badge: "In development",
@@ -285,8 +309,8 @@ const en = {
   },
 
   training: {
-    eyebrow: "Training via Codencode Academy",
-    title: "Every system comes with hands-on training",
+    eyebrow: "Training",
+    title: "We train your team, not just hand over a system",
     body: [
       "Our sister company, Codencode Academy, is an HRD Corp registered training provider. That means eligible employers can claim training through HRD Corp.",
       "Every system we deliver comes with hands-on training for your team, in English, Mandarin or Bahasa Malaysia.",
@@ -321,7 +345,7 @@ const en = {
   },
 
   contact: {
-    eyebrow: "Free AI audit",
+    eyebrow: "Contact",
     title: "Tell us where your team loses time",
     intro:
       "The fastest way to reach us is WhatsApp. Pick what you need and we'll reply within one working day to arrange a free call.",
@@ -429,6 +453,11 @@ const en = {
     privacy: "Privacy policy",
     faq: "FAQ",
     serviceAreas: "Serving Johor Bahru, Kuala Lumpur and Singapore",
+    /** Replace with your full office address when ready. */
+    address: "Johor Bahru, Johor, Malaysia",
+    hours: "Monday to Friday, 9am to 6pm",
+    /** Company registration, e.g. "SSM 202401234567 (1234567-X)". Hidden while empty. */
+    registration: "" as string,
     academy: "Codencode Academy",
   },
 

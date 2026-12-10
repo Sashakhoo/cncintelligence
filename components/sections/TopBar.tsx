@@ -5,12 +5,9 @@ import type { SiteContent } from "@/content/site";
 /** Slim announcement bar above the nav promoting the free AI audit. */
 export function TopBar({ bar }: { bar: SiteContent["topBar"] }) {
   return (
-    <Link
-      href={bar.href}
-      className="group text-on-mint relative z-[51] block [animation:topbar-pan_8s_linear_infinite] bg-[linear-gradient(90deg,#00dcb4,#a8e06a,#ffc857,#00dcb4)] bg-[length:200%_100%] motion-reduce:[animation:none]"
-    >
+    <Link href={bar.href} className="group relative z-[51] block bg-[#ffc857] text-[#1f1600]">
       <span className="container-site flex min-h-11 items-center justify-center gap-2.5 py-1.5 text-center text-sm font-medium">
-        <span className="bg-on-mint text-mint rounded-md px-2 py-0.5 font-mono text-xs font-bold tracking-wider">
+        <span className="rounded bg-[#1f1600] px-1.5 py-0.5 text-xs font-bold text-[#ffc857]">
           {bar.badge}
         </span>
         <span className="hidden sm:inline">{bar.text}</span>

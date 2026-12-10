@@ -30,7 +30,7 @@ export function Section({
       aria-labelledby={title ? headingId : undefined}
       style={accentStyle(sectionAccents[id] ?? "mint")}
       className={cn(
-        "section-glow border-line relative py-20 md:py-28",
+        "border-line relative py-20 md:py-28",
         tone === "panel" ? "bg-panel border-y" : "bg-bg",
         className,
       )}
@@ -52,13 +52,5 @@ export function Section({
 }
 
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <p className="accent-text mb-3 font-mono text-xs font-medium tracking-[0.14em] uppercase">
-      <span aria-hidden="true">{"// "}</span>
-      {children}
-      <span aria-hidden="true" className="eyebrow-caret ml-1 opacity-80">
-        _
-      </span>
-    </p>
-  );
+  return <p className="accent-text mb-3 text-sm font-semibold">{children}</p>;
 }

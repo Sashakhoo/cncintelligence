@@ -6,7 +6,8 @@ export type Accent = (typeof accents)[number];
 
 /** Inline style that sets --accent for an element and its children. */
 export function accentStyle(i: number | Accent): CSSProperties {
-  const name = typeof i === "number" ? accents[i % accents.length] : i;
+  // Numbered items all use the brand colour: one accent reads calmer than a rainbow.
+  const name = typeof i === "number" ? "mint" : i;
   return { "--accent": `var(--color-${name})` } as CSSProperties;
 }
 
@@ -14,10 +15,10 @@ export function accentStyle(i: number | Accent): CSSProperties {
 export const sectionAccents: Record<string, Accent> = {
   "free-audit": "amber",
   services: "mint",
-  "how-we-work": "sky",
-  industries: "amber",
-  products: "coral",
-  training: "lime",
-  faq: "sky",
+  "how-we-work": "mint",
+  industries: "mint",
+  products: "mint",
+  training: "mint",
+  faq: "mint",
   contact: "mint",
 };
