@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { check } from "@/content/assessment";
+import { bookingLink, check } from "@/content/assessment";
 import { brand, getContent } from "@/content/site";
+import { qrSvg } from "@/lib/qr";
 import { siteUrl } from "@/lib/site";
 import { AdoptionCheck } from "@/components/assessment/AdoptionCheck";
 import { Footer } from "@/components/sections/Footer";
@@ -30,7 +31,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AdoptionCheckPage() {
+export default async function AdoptionCheckPage() {
+  const qr = await qrSvg(bookingLink());
   const t = getContent();
   const homeNav = {
     ...t.nav,
@@ -97,7 +99,7 @@ export default function AdoptionCheckPage() {
               <p className="text-muted mt-5 text-lg leading-relaxed">{check.intro}</p>
             </div>
             <div className="mt-10 print:mt-0">
-              <AdoptionCheck />
+              <AdoptionCheck qrSvg={qr} />
             </div>
           </div>
         </section>

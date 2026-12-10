@@ -386,9 +386,8 @@ export const report = {
     `You said your team spends ${band} a week on these jobs. That's the time we'd aim to give back.`,
   nextTitle: "Want us to look at it properly?",
   nextText:
-    "Send us this report and book a free 45-minute AI audit. We'll check these results against how your business really runs, and give you a written plan within 3 working days.",
-  send: "Send my report on WhatsApp",
-  sendEmail: "Email my report",
+    "Send this report to Sasha and book a free 45-minute AI audit. We'll check these results against how your business really runs, and give you a written plan within 3 working days.",
+  send: "Send my report to Sasha on WhatsApp",
   print: "Save as PDF",
   emailTitle: "Get your full report by email",
   emailText:
@@ -517,3 +516,19 @@ export const band = {
   cta: "Take the free check",
   note: "No sign-up · English, BM or 中文 voice input",
 } as const;
+
+/** Booking the free AI audit straight from the report: WhatsApp link and QR code. */
+export const booking = {
+  /** International format, digits only (019-681 1628 in Malaysia). */
+  number: "60196811628",
+  display: "019-681 1628",
+  message:
+    "Hi Sasha, I just did the AI adoption check and I'd like to book the free 45-minute AI audit.",
+  qrTitle: "Scan to WhatsApp Sasha",
+  qrText: "Point your phone camera at the code to book your free AI audit.",
+  qrAlt: "QR code that opens WhatsApp to message Sasha at 019-681 1628",
+  tap: "WhatsApp Sasha to book",
+} as const;
+
+export const bookingLink = (message: string = booking.message) =>
+  `https://wa.me/${booking.number}?text=${encodeURIComponent(message)}`;

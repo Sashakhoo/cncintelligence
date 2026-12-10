@@ -5,7 +5,6 @@ import {
   IconArrowRight,
   IconBrandWhatsapp,
   IconCheck,
-  IconMail,
   IconMicrophone,
   IconPlayerStopFilled,
   IconPrinter,
@@ -19,6 +18,8 @@ import {
   type Question,
   UNSURE,
   areas,
+  booking,
+  bookingLink,
   check,
   opportunities,
   questions,
@@ -27,8 +28,6 @@ import {
   story,
   storyKeywords,
 } from "@/content/assessment";
-import { brand } from "@/content/site";
-import { whatsappLink } from "@/lib/site";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { cn } from "@/components/ui/cn";
 import { ReportEmail } from "./ReportEmail";
@@ -102,7 +101,7 @@ function score(answers: Answers, steps: string[]) {
   return { byArea, stage, weakest };
 }
 
-export function AdoptionCheck() {
+export function AdoptionCheck({ qrSvg }: { qrSvg: string }) {
   const [answers, setAnswers] = useState<Answers>({});
   const [storyText, setStoryText] = useState("");
   const [step, setStep] = useState(-1); // -1 = intro
@@ -271,7 +270,13 @@ export function AdoptionCheck() {
   if (done) {
     return (
       <div ref={rootRef}>
-        <Report answers={answers} storyText={storyText} steps={steps} onRestart={restart} />
+        <Report
+          answers={answers}
+          storyText={storyText}
+          steps={steps}
+          onRestart={restart}
+          qrSvg={qrSvg}
+        />
       </div>
     );
   }
@@ -586,11 +591,13 @@ function Report({
   storyText,
   steps,
   onRestart,
+  qrSvg,
 }: {
   answers: Answers;
   storyText: string;
   steps: string[];
   onRestart: () => void;
+  qrSvg: string;
 }) {
   const { byArea, stage, weakest } = score(answers, steps);
   const pains = [...new Set([...(answers.pains ?? []), ...painsFromStory(storyText)])];
@@ -621,13 +628,11 @@ function Report({
   ]
     .filter((l, i, arr) => l !== "" || arr[i - 1] !== "")
     .join("\n");
-  const wa = whatsappLink(message);
-  const href =
-    wa ??
-    `mailto:${brand.email}?subject=${encodeURIComponent("My AI adoption report")}&body=${encodeURIComponent(message)}`;
+  // The report goes straight to Sasha's WhatsApp, with the summary filled in.
+  const href = bookingLink(message);
 
   return (
-    <article className="border-line bg-panel/80 rounded-[var(--radius-card)] border print:border-0 print:bg-white">
+    <article className="border-line bg-panel/80 rounded-[var(--radius-card)] border print:border-0 print:bg-white print:[print-color-adjust:exact]">
       <header className="border-line border-b p-6 sm:p-10">
         <p className="label-mono text-muted">{report.title}</p>
         <h2
@@ -763,27 +768,57 @@ function Report({
         }}
       />
 
-      <section className="theme-navy rounded-b-[var(--radius-card)] p-6 sm:p-10 print:hidden">
-        <h3 className="font-display text-4xl font-normal">{report.nextTitle}</h3>
-        <p className="text-muted mt-3 text-lg leading-relaxed">{report.nextText}</p>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <LinkButton href={href} external size="lg" className="min-h-14 px-7 text-base">
-            {wa ? (
-              <IconBrandWhatsapp size={22} aria-hidden="true" />
-            ) : (
-              <IconMail size={20} aria-hidden="true" />
-            )}
-            {wa ? report.send : report.sendEmail}
-            <span className="sr-only">(opens in a new tab)</span>
-          </LinkButton>
-          <Button size="lg" variant="secondary" onClick={() => window.print()} className="min-h-14">
-            <IconPrinter size={20} aria-hidden="true" />
-            {report.print}
-          </Button>
-          <Button size="lg" variant="ghost" onClick={onRestart} className="min-h-14">
-            <IconRefresh size={18} aria-hidden="true" />
-            {check.restart}
-          </Button>
+      <section className="theme-navy print:border-line rounded-b-[var(--radius-card)] p-6 sm:p-10 print:rounded-none print:border-t print:bg-white print:bg-none print:[--color-fg:#17212b] print:[--color-muted:#4d5966]">
+        <div className="grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-10">
+          <div>
+            <h3 className="font-display text-4xl font-normal print:text-[#17212b]">
+              {report.nextTitle}
+            </h3>
+            <p className="text-muted mt-3 text-lg leading-relaxed">{report.nextText}</p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap print:hidden">
+              <LinkButton href={href} external size="lg" className="min-h-14 px-7 text-base">
+                <IconBrandWhatsapp size={22} aria-hidden="true" />
+                {report.send}
+                <span className="sr-only">(opens WhatsApp)</span>
+              </LinkButton>
+              <Button
+                size="lg"
+                variant="secondary"
+                onClick={() => window.print()}
+                className="min-h-14"
+              >
+                <IconPrinter size={20} aria-hidden="true" />
+                {report.print}
+              </Button>
+              <Button size="lg" variant="ghost" onClick={onRestart} className="min-h-14">
+                <IconRefresh size={18} aria-hidden="true" />
+                {check.restart}
+              </Button>
+            </div>
+          </div>
+
+          {/* Scan-to-WhatsApp: for desktop visitors and the printed PDF */}
+          <figure className="mx-auto hidden w-full max-w-[15rem] rounded-[var(--radius-card)] bg-white p-4 text-center text-[#17212b] shadow-[0_20px_40px_-24px_#000] md:block print:block print:shadow-none print:ring-1 print:ring-[#cdd4da]">
+            <div
+              role="img"
+              aria-label={booking.qrAlt}
+              className="mx-auto aspect-square w-full [&>svg]:block [&>svg]:h-full [&>svg]:w-full"
+              dangerouslySetInnerHTML={{ __html: qrSvg }}
+            />
+            <figcaption className="mt-3">
+              <span className="block font-semibold">{booking.qrTitle}</span>
+              <span className="mt-1 block text-sm text-[#4d5966]">{booking.qrText}</span>
+              <a
+                href={bookingLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex min-h-10 items-center gap-1.5 font-mono text-sm font-bold text-[#00705d] underline-offset-4 hover:underline"
+              >
+                <IconBrandWhatsapp size={16} aria-hidden="true" />
+                {booking.display}
+              </a>
+            </figcaption>
+          </figure>
         </div>
       </section>
       <p className="text-muted px-6 pt-4 pb-6 text-sm sm:px-10">{report.disclaimer}</p>

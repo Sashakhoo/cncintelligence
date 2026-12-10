@@ -446,3 +446,14 @@
 .terminal-cursor {
   opacity: 0.85;
 }
+
+/* Navy bands print on white, with dark text. */
+@media print {
+  .theme-navy {
+    --color-fg: #17212b;
+    --color-muted: #4d5966;
+    --color-line: #cdd4da;
+    background: #fff !important;
+    color: #17212b;
+  }
+}

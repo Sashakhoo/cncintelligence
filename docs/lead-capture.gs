@@ -10,6 +10,9 @@ const OWNER_EMAIL = "sashakhoo@codencode.my"; // receives every new lead
 const SHEET_NAME = "Leads";
 const FROM_NAME = "CNC Intelligence";
 const SITE = "https://cncintelligence.my";
+const WHATSAPP = "60196811628"; // Sasha, 019-681 1628
+const WHATSAPP_DISPLAY = "019-681 1628";
+const QR_IMAGE = SITE + "/qr/whatsapp-audit.png"; // built by the website
 
 function doPost(e) {
   try {
@@ -164,8 +167,16 @@ function visitorHtml(d) {
     "<li><b>This month:</b> try one small AI tool on that single job, and measure the time it saves.</li>" +
     "</ol>" +
     '<div style="background:#172331;color:#e6ecf1;padding:24px;border-radius:6px;margin-top:28px">' +
+    '<table style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:top;padding-right:16px;color:#e6ecf1">' +
     '<p style="font-family:Georgia,serif;font-size:24px;margin:0 0 8px">Want us to look at it properly?</p>' +
-    "<p style=\"margin:0\">Book a free 45-minute AI audit, online or at your office. We'll check these results against how your business really runs and send a written plan within 3 working days. Just reply to this email.</p></div>" +
+    "<p style=\"margin:0 0 14px\">Book a free 45-minute AI audit, online or at your office. We'll check these results against how your business really runs and send a written plan within 3 working days.</p>" +
+    '<a href="' + waLink() + '" style="display:inline-block;background:#ffffff;color:' + INK +
+    ';padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700">WhatsApp Sasha: ' + WHATSAPP_DISPLAY + "</a>" +
+    '<p style="margin:12px 0 0;font-size:13px;color:#a3b2c0">Or simply reply to this email.</p>' +
+    '</td><td style="width:150px;vertical-align:top;text-align:center">' +
+    '<a href="' + waLink() + '"><img src="' + QR_IMAGE + '" width="140" height="140" alt="Scan to WhatsApp Sasha" style="display:block;background:#fff;padding:6px;border-radius:6px"></a>' +
+    '<p style="margin:6px 0 0;font-size:12px;color:#a3b2c0">Scan to WhatsApp</p>' +
+    "</td></tr></table></div>" +
     h2("Your answers") + answersHtml(d) +
     '<p style="color:' + MUTED + ';font-size:12px;margin-top:28px">This is a self-assessment based only on your answers, not a formal audit. CNC Intelligence, Johor Bahru, Malaysia · <a href="' +
     SITE + '">' + SITE.replace("https://", "") + "</a></p>" +
@@ -201,6 +212,13 @@ function ownerHtml(d, email, phone) {
 }
 
 /* -------------------------------- Helpers -------------------------------- */
+
+function waLink() {
+  return (
+    "https://wa.me/" + WHATSAPP + "?text=" +
+    encodeURIComponent("Hi Sasha, I just did the AI adoption check and I'd like to book the free 45-minute AI audit.")
+  );
+}
 
 function clip(v, n) {
   return String(v == null ? "" : v).slice(0, n || 200);
