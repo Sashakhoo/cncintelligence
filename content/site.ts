@@ -61,16 +61,25 @@ const en = {
       { label: "Products", href: "#products" },
       { label: "Training", href: "#training" },
     ],
-    cta: { label: "Talk to us", href: "#contact" },
+    cta: { label: "Free AI audit", href: "#free-audit" },
+  },
+
+  topBar: {
+    badge: "FREE",
+    text: "AI audit for Malaysian & Singapore businesses. No cost, no obligation.",
+    cta: "Claim yours",
+    href: "#free-audit",
   },
 
   hero: {
+    offer: "FREE AI AUDIT",
+    offerNote: "No cost · No obligation",
     tag: "AI development & consulting · Johor Bahru",
     title: "We build the AI systems your team will actually use.",
     /** Part of the title that gets the animated mint underline (must appear in `title`). */
     titleHighlight: "actually use",
     lead: "CNC Intelligence designs, builds and runs practical AI for Malaysian businesses: agents that read your WhatsApp, PDFs and spreadsheets, automate the busywork, and report back in a dashboard your boss can read.",
-    primaryCta: { label: "Book a free AI audit", href: "#contact" },
+    primaryCta: { label: "Claim your FREE AI audit", href: "#free-audit" },
     secondaryCta: { label: "See services", href: "#services" },
     diagram: {
       windowTitle: "workflow.agent — running",
@@ -86,6 +95,49 @@ const en = {
       ],
       caption: "Illustrative example",
     },
+  },
+
+  audit: {
+    eyebrow: "Free offer",
+    title: "FREE AI AUDIT",
+    subtitle:
+      "Find out exactly where AI can save your team time, before you spend a single ringgit.",
+    badge: "RM 0",
+    badgeNote: "No cost · No obligation",
+    includesTitle: "What you get",
+    includes: [
+      {
+        icon: "search",
+        title: "A walk through your workflows",
+        text: "A 45-minute session, online or at your office in Johor Bahru or Singapore.",
+      },
+      {
+        icon: "target",
+        title: "Your top 3 AI opportunities",
+        text: "Ranked by time saved and effort, specific to how your business runs.",
+      },
+      {
+        icon: "receipt",
+        title: "Rough cost and timeline",
+        text: "A ballpark for each opportunity, so you can budget with confidence.",
+      },
+      {
+        icon: "bolt",
+        title: "Quick wins for this week",
+        text: "Steps and tools your team can start using right away, with or without us.",
+      },
+    ],
+    stepsTitle: "How it works",
+    steps: [
+      "Message us on WhatsApp",
+      "We book your 45-minute session",
+      "You get a short written report within 3 working days",
+    ],
+    cta: "Claim my FREE AI audit",
+    message:
+      "Hi CNC Intelligence, I'd like to claim a FREE AI audit for my business.\n\nCompany:\nIndustry:\nWhat takes up the most time:",
+    fineprint:
+      "For businesses in Malaysia and Singapore. No obligation to work with us afterwards.",
   },
 
   services: {
@@ -317,7 +369,7 @@ const en = {
     },
     floating: {
       label: "Chat with us on WhatsApp",
-      tooltip: "Chat with us",
+      tooltip: "Get your FREE AI audit",
     },
   },
 
@@ -326,6 +378,10 @@ const en = {
     title: "Questions businesses ask us",
     intro: "Straight answers for teams in Malaysia and Singapore thinking about AI.",
     items: [
+      {
+        q: "Is the AI audit really free?",
+        a: "Yes. The CNC Intelligence AI audit costs nothing and comes with no obligation. It is a 45-minute session, online or on-site in Johor Bahru or Singapore, where we look at how your team works and then send a short written report with your top 3 AI opportunities, a rough cost and timeline for each, and quick wins you can start on straight away. Message us on WhatsApp to book.",
+      },
       {
         q: "What does CNC Intelligence do?",
         a: "CNC Intelligence is an AI development and consulting company based in Johor Bahru, Malaysia. We design, build and run practical AI systems for small and mid-sized businesses: AI agents that read WhatsApp messages, PDFs, emails and spreadsheets; workflow automation; custom dashboards; and knowledge chatbots. Every system comes with hands-on training for your team.",

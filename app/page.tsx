@@ -1,5 +1,6 @@
 import { getContent } from "@/content/site";
 import { JsonLd } from "@/components/JsonLd";
+import { AuditOffer } from "@/components/sections/AuditOffer";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
 import { Footer } from "@/components/sections/Footer";
@@ -9,6 +10,7 @@ import { Nav } from "@/components/sections/Nav";
 import { Process } from "@/components/sections/Process";
 import { Products } from "@/components/sections/Products";
 import { Services } from "@/components/sections/Services";
+import { TopBar } from "@/components/sections/TopBar";
 import { Training } from "@/components/sections/Training";
 
 export default function HomePage() {
@@ -16,9 +18,11 @@ export default function HomePage() {
   return (
     <>
       <JsonLd />
+      <TopBar bar={t.topBar} />
       <Nav nav={t.nav} a11y={t.a11y} />
       <main id="main">
         <Hero hero={t.hero} />
+        <AuditOffer audit={t.audit} />
         <Services services={t.services} />
         <Process process={t.process} />
         <Industries industries={t.industries} />

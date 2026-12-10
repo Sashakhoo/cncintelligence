@@ -41,6 +41,20 @@ export function Hero({ hero }: { hero: SiteContent["hero"] }) {
             </span>
             {hero.tag}
           </p>
+          <a
+            href="#free-audit"
+            className="rise-in group mt-6 flex w-fit items-center gap-3 rounded-2xl border-2 border-[#ffc857] bg-[#ffc85714] px-4 py-2.5 shadow-[0_0_40px_-12px_#ffc857aa]"
+          >
+            <span className="font-display text-amber text-2xl font-bold tracking-tight sm:text-3xl">
+              {hero.offer}
+            </span>
+            <span className="text-fg hidden text-sm font-medium sm:inline">{hero.offerNote}</span>
+            <IconArrowRight
+              size={20}
+              aria-hidden="true"
+              className="text-amber transition-transform duration-200 group-hover:translate-x-1"
+            />
+          </a>
           <h1
             id="hero-title"
             className="slide-in mt-6 text-[2.5rem] leading-[1.05] font-semibold sm:text-5xl lg:text-[3.6rem]"

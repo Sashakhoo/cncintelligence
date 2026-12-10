@@ -82,16 +82,32 @@ export function JsonLd() {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "AI development & consulting services",
-          itemListElement: t.services.items.map((s) => ({
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: s.title,
-              description: `${s.summary} Includes: ${s.bullets.join(", ")}.`,
-              provider: { "@id": orgId },
-              areaServed,
+          itemListElement: [
+            {
+              "@type": "Offer",
+              name: "Free AI audit",
+              price: "0",
+              priceCurrency: "MYR",
+              url: `${siteUrl}/#free-audit`,
+              itemOffered: {
+                "@type": "Service",
+                name: "Free AI audit",
+                description: `${t.audit.subtitle} Includes: ${t.audit.includes.map((i) => i.title).join(", ")}.`,
+                provider: { "@id": orgId },
+                areaServed,
+              },
             },
-          })),
+            ...t.services.items.map((s) => ({
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: s.title,
+                description: `${s.summary} Includes: ${s.bullets.join(", ")}.`,
+                provider: { "@id": orgId },
+                areaServed,
+              },
+            })),
+          ],
         },
       },
       {

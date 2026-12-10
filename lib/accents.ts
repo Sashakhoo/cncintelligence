@@ -12,6 +12,7 @@ export function accentStyle(i: number | Accent): CSSProperties {
 
 /** Accent per page section: colours the eyebrow label and a soft background glow. */
 export const sectionAccents: Record<string, Accent> = {
+  "free-audit": "amber",
   services: "mint",
   "how-we-work": "sky",
   industries: "amber",

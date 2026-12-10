@@ -572,3 +572,46 @@
     animation: none;
   }
 }
+
+/* Free AI audit: announcement bar, gradient frame and stamp */
+@keyframes topbar-pan {
+  to {
+    background-position: 200% 0;
+  }
+}
+.audit-frame {
+  background: linear-gradient(
+    120deg,
+    var(--color-mint),
+    var(--color-sky),
+    var(--color-amber),
+    var(--color-lime),
+    var(--color-mint)
+  );
+  background-size: 300% 300%;
+  animation: audit-border 10s linear infinite;
+  box-shadow: 0 30px 80px -30px #00dcb455;
+}
+@keyframes audit-border {
+  to {
+    background-position: 300% 0;
+  }
+}
+.audit-stamp {
+  animation: audit-stamp 2.8s ease-in-out infinite;
+}
+@keyframes audit-stamp {
+  0%,
+  100% {
+    transform: rotate(-12deg) scale(1);
+  }
+  50% {
+    transform: rotate(-8deg) scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .audit-frame,
+  .audit-stamp {
+    animation: none;
+  }
+}

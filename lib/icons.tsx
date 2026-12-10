@@ -1,4 +1,5 @@
 import {
+  IconBolt,
   IconBook,
   IconBrandWhatsapp,
   IconBriefcase,
@@ -14,6 +15,7 @@ import {
   IconLifebuoy,
   IconMessages,
   IconRadar,
+  IconReceipt,
   IconRobot,
   IconRocket,
   IconScale,
@@ -27,6 +29,7 @@ import {
 
 /** Icon keys referenced from content/site.ts */
 const icons: Record<string, Icon> = {
+  bolt: IconBolt,
   book: IconBook,
   brandWhatsapp: IconBrandWhatsapp,
   briefcase: IconBriefcase,
@@ -42,6 +45,7 @@ const icons: Record<string, Icon> = {
   lifebuoy: IconLifebuoy,
   messages: IconMessages,
   radar: IconRadar,
+  receipt: IconReceipt,
   robot: IconRobot,
   rocket: IconRocket,
   scale: IconScale,
