@@ -333,7 +333,10 @@ function TypedLog({ lines }: { lines: DiagramContent["log"] }) {
           return (
             <li key={i} className="relative">
               {/* Ghost text reserves the final height so nothing shifts while typing */}
-              <span className="invisible">{line}</span>
+              <span className="invisible">
+                {line}
+                <span className="ml-0.5 inline-block w-[7px]" />
+              </span>
               <span className="absolute inset-0">
                 <span className={isArrow ? "text-sky" : "text-fg"}>
                   <span className={isArrow ? "text-sky" : "text-lime"}>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Space_Mono, Syne } from "next/font/google";
 import type { ReactNode } from "react";
 import { brand, defaultLocale, getContent } from "@/content/site";
 import { siteUrl } from "@/lib/site";
@@ -7,18 +7,18 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const spaceGrotesk = Space_Grotesk({
+/* Same typefaces as codencode.my: Syne for text and headings, Space Mono for labels. */
+const syne = Syne({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-syne",
   display: "swap",
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
-const jetbrainsMono = JetBrains_Mono({
+const spaceMono = Space_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-space-mono",
   display: "swap",
-  weight: ["400", "500", "700"],
+  weight: ["400", "700"],
 });
 
 const t = getContent();
@@ -70,7 +70,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang={defaultLocale === "en" ? "en-MY" : defaultLocale}
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${syne.variable} ${spaceMono.variable}`}
     >
       <body className="min-h-dvh">
         <a
