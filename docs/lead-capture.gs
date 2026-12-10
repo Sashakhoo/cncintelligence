@@ -31,11 +31,11 @@ function doPost(e) {
 
     const a = d.areas || {};
     getSheet().appendRow([
-      new Date(), clip(d.name), clip(d.position), clip(d.company), phone, email,
-      clip(d.industry), clip(d.size), clip(d.stage),
+      new Date(), cell(d.name), cell(d.position), cell(d.company), cell(phone), cell(email),
+      cell(d.industry), cell(d.size), cell(d.stage),
       a.data, a.process, a.people, a.tools,
-      (d.opportunities || []).map((o) => o.title).join(", "),
-      clip(d.hours), clip(d.goal), clip(d.story, 2000),
+      cell((d.opportunities || []).map((o) => o.title).join(", ")),
+      cell(d.hours), cell(d.goal), cell(d.story, 2000),
     ]);
 
     // 1. The visitor's detailed report.
@@ -218,6 +218,16 @@ function waLink() {
     "https://wa.me/" + WHATSAPP + "?text=" +
     encodeURIComponent("Hi Sasha, I just did the AI adoption check and I'd like to book the free 45-minute AI audit.")
   );
+}
+
+/**
+ * Store a value as plain text. Sheets would otherwise read "+60 12…" as a formula
+ * (#ERROR!), drop the leading 0 from "012…", and run anything a visitor types that
+ * starts with = + - @ as a formula. A leading apostrophe keeps it as typed.
+ */
+function cell(v, n) {
+  const s = clip(v, n);
+  return s === "" ? "" : "'" + s;
 }
 
 function clip(v, n) {
