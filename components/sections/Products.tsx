@@ -21,7 +21,7 @@ export function Products({ products }: { products: SiteContent["products"] }) {
             >
               <Reveal className={`min-w-0 ${i % 2 ? "lg:order-2" : ""}`}>
                 <p className="label-mono text-amber flex items-center gap-2">
-                  <span className="bg-amber size-1.5 animate-pulse rounded-full" />
+                  <span className="bg-amber size-1.5 rounded-full" />
                   {p.status}
                 </p>
                 <h3

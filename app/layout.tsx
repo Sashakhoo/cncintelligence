@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { brand, defaultLocale, getContent } from "@/content/site";
 import { siteUrl } from "@/lib/site";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
-import { MotionProvider } from "@/components/ui/MotionProvider";
 import "./globals.css";
 
 /* Syne for text and Space Mono for labels (as on codencode.my); Instrument Serif for big headlines. */
@@ -80,7 +79,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang={defaultLocale === "en" ? "en-MY" : defaultLocale}
       className={`${syne.variable} ${spaceMono.variable} ${serif.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Marks that JavaScript runs, so scroll reveals can start hidden (see .reveal). */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+        />
+      </head>
       <body className="min-h-dvh">
         <a
           href="#main"
@@ -88,7 +94,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           {t.a11y.skipToContent}
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        {children}
         <FloatingWhatsApp />
       </body>
     </html>

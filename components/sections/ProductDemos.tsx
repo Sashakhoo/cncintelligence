@@ -35,7 +35,8 @@ function useTicks(loop: number, still: number) {
 
   useEffect(() => {
     if (reduced || !visible) return;
-    const id = window.setInterval(() => setT((n) => (n + 1) % loop), 100);
+    // Advance two 100 ms steps every 200 ms: half the re-renders, same timing.
+    const id = window.setInterval(() => setT((n) => (n + 2) % loop), 200);
     return () => window.clearInterval(id);
   }, [reduced, visible, loop]);
 
@@ -85,7 +86,7 @@ export function LeadDemo({ demo, note }: { demo: Products["leadDemo"]; note: str
             <div className="border-line bg-panel flex items-center gap-2 rounded-full border px-4 py-2 text-[13px]">
               <span className="text-mint">⌕</span>
               <span className="truncate">{demo.search}</span>
-              <span className="bg-mint ml-auto size-1.5 shrink-0 animate-pulse rounded-full" />
+              <span className="bg-mint ml-auto size-1.5 shrink-0 rounded-full" />
             </div>
 
             <ul className="mt-4 space-y-2">
@@ -213,7 +214,7 @@ export function TrackDemo({ demo, note }: { demo: Products["trackDemo"]; note: s
                       <span
                         className={`label-mono shrink-0 rounded-full border px-2 py-0.5 transition-opacity duration-500 ${statusTone[st]} ${
                           judged ? "opacity-100" : "opacity-0"
-                        } ${hot ? "animate-pulse" : ""}`}
+                        } ${hot ? "motion-safe:animate-pulse" : ""}`}
                       >
                         {demo.statusLabels[st]}
                       </span>
@@ -310,7 +311,7 @@ export function ReceiptDemo({ demo, note }: { demo: Products["receiptDemo"]; not
                     <span className="absolute inset-x-0 h-6 animate-[scan_1.2s_linear_infinite] bg-gradient-to-b from-transparent via-[#4fd8bb]/50 to-transparent" />
                   )}
                 </div>
-                <p className="px-1.5 pt-1 text-right text-[10px] text-[#a3b2c0]">{demo.photo}</p>
+                <p className="px-1.5 pt-1 text-right text-[10px] text-[#c9d6e2]">{demo.photo}</p>
               </div>
             </div>
 

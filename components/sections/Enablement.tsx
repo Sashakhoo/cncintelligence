@@ -24,7 +24,7 @@ export function Enablement({ enablement }: { enablement: SiteContent["enablement
             </LinkButton>
             <Link
               href={enablement.more.href}
-              className="text-fg hover:text-mint text-sm font-semibold underline underline-offset-4"
+              className="text-fg hover:text-mint inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
             >
               {enablement.more.label}
             </Link>

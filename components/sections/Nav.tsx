@@ -1,7 +1,6 @@
 "use client";
 
 import { IconMenu2, IconX } from "@tabler/icons-react";
-import { m, useScroll, useSpring } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { SiteContent } from "@/content/site";
 import { LinkButton } from "@/components/ui/Button";
@@ -18,9 +17,28 @@ export function Nav({ nav, a11y }: NavProps) {
   const [active, setActive] = useState<string | null>(null);
   const [indicator, setIndicator] = useState<{ x: number; w: number } | null>(null);
 
-  // Scroll progress bar
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
+  // Scroll progress bar: written straight to the element's transform, once per frame.
+  const barRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   // Scrollspy: highlight the section currently in the middle of the viewport
   useEffect(() => {
@@ -149,10 +167,10 @@ export function Nav({ nav, a11y }: NavProps) {
         </div>
       </div>
 
-      <m.div
+      <div
+        ref={barRef}
         aria-hidden="true"
-        className="bg-mint absolute right-0 bottom-[-1px] left-0 h-px origin-left opacity-60"
-        style={{ scaleX: progress }}
+        className="bg-mint absolute right-0 bottom-[-1px] left-0 h-px origin-left scale-x-0 opacity-60"
       />
 
       <div

@@ -16,7 +16,7 @@
 
   /* Secondary accents, darkened for light backgrounds. */
   --color-sky: #0369a1;
-  --color-amber: #b45309;
+  --color-amber: #9a4508;
   --color-coral: #be3a46;
   --color-lime: #4d7c0f;
   --color-orange: #c2410c;
@@ -73,6 +73,10 @@
   dd {
     text-wrap: pretty;
     max-width: 60ch;
+  }
+
+  li {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -526,5 +530,30 @@
   }
   to {
     top: 100%;
+  }
+}
+
+/* Reveal on scroll. Hidden only once JavaScript has run (html.js), so content
+   is never lost without it. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    transform: none;
+  }
+}
+@media print {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

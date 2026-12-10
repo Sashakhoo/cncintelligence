@@ -190,13 +190,13 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "ai-agents-automation",
-    name: "AI Agents & Intelligent Automation",
+    name: "AI Agents & Automation",
     icon: "robot",
-    metaTitle: "AI Agents & Intelligent Automation in Malaysia",
+    metaTitle: "AI Agents & Automation in Malaysia & Singapore",
     description:
       "AI agents and intelligent automation from Johor Bahru: assistants, document processing and automated workflows across sales, finance, HR and operations.",
-    eyebrow: "AI Agents & Intelligent Automation",
-    h1: "AI Agents & Intelligent Automation",
+    eyebrow: "AI Agents & Automation",
+    h1: "AI Agents & Automation",
     intro: [
       "An AI agent reads incoming information, decides what to do using your rules and a language model, and takes an action, with a person reviewing what matters. We develop AI-powered applications, knowledge assistants, document processing systems and multilingual agents.",
       "We combine agents with process automation across sales, finance, HR, procurement, manufacturing and operations: rules and APIs where they are enough, AI where reading or judgement is needed, with exception handling and monitoring throughout. Agents work in English, Bahasa Malaysia and Mandarin.",

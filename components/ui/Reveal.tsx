@@ -1,7 +1,6 @@
 "use client";
 
-import { m } from "framer-motion";
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
@@ -11,20 +10,52 @@ type RevealProps = {
   style?: CSSProperties;
 };
 
+/** One observer shared by every Reveal on the page. */
+let observer: IntersectionObserver | null = null;
+const callbacks = new WeakMap<Element, () => void>();
+function observe(el: Element, onShow: () => void) {
+  if (typeof IntersectionObserver === "undefined") return onShow();
+  observer ??= new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        callbacks.get(e.target)?.();
+        callbacks.delete(e.target);
+        observer?.unobserve(e.target);
+      }
+    },
+    { rootMargin: "0px 0px -10% 0px" },
+  );
+  callbacks.set(el, onShow);
+  observer.observe(el);
+}
+
 /**
- * Subtle fade-up on scroll. With `MotionConfig reducedMotion="user"` (see MotionProvider),
- * the movement is dropped for users who prefer reduced motion.
+ * Subtle fade-up on scroll, in CSS (see .reveal in globals.css). Reduced motion
+ * keeps the fade and drops the movement. Without JavaScript the content stays visible.
  */
 export function Reveal({ children, className, delay = 0, as = "div", style }: RevealProps) {
-  const Comp = as === "li" ? m.li : m.div;
+  const ref = useRef<HTMLElement>(null);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    observe(el, () => setShown(true));
+    return () => {
+      callbacks.delete(el);
+      observer?.unobserve(el);
+    };
+  }, []);
+
+  const Comp = as;
   return (
     <Comp
-      className={className}
-      style={style}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay }}
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ref={ref as any}
+      className={`reveal ${className ?? ""}`}
+      data-shown={shown}
+      style={{ ...style, transitionDelay: delay ? `${delay}s` : undefined }}
     >
       {children}
     </Comp>

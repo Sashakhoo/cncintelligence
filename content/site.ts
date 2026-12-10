@@ -238,7 +238,7 @@ const en = {
       {
         icon: "robot",
         slug: "ai-agents-automation",
-        title: "AI Agents & Intelligent Automation",
+        title: "AI Agents & Automation",
         summary:
           "Assistants, document processing and automated workflows across sales, finance, HR and operations, with human review where it matters.",
         bullets: ["Knowledge assistants", "Document processing", "Workflow automation"],

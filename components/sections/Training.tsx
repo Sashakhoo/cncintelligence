@@ -13,11 +13,13 @@ export function Training({
   asPage?: boolean;
 }) {
   const Heading = asPage ? "h1" : "h2";
+  const H2 = asPage ? "h2" : "h3";
+  const H3 = asPage ? "h3" : "h4";
   return (
     <Section id="training" tone={asPage ? "bg" : "panel"}>
       <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <Reveal>
-          <Eyebrow align="start">{training.eyebrow}</Eyebrow>
+          {!asPage && <Eyebrow align="start">{training.eyebrow}</Eyebrow>}
           <Heading id="training-title" className="heading-section">
             {training.title}
           </Heading>
@@ -61,7 +63,7 @@ export function Training({
             sizes="(min-width: 1024px) 600px, 100vw"
           />
           <Reveal className="border-line bg-bg rounded-[var(--radius-card)] border p-6 md:p-8">
-            <h3 className="text-xl font-semibold">{training.hrd.title}</h3>
+            <H2 className="text-xl font-semibold">{training.hrd.title}</H2>
             <ol className="mt-6 grid gap-6 sm:grid-cols-3">
               {training.hrd.steps.map((s, i) => (
                 <li key={s.title}>
@@ -77,7 +79,7 @@ export function Training({
       </div>
 
       <div className="mt-20">
-        <h3 className="heading-section text-3xl md:text-4xl">{training.programmesTitle}</h3>
+        <H2 className="heading-section text-3xl md:text-4xl">{training.programmesTitle}</H2>
         <ul className="border-line mt-8 border-b">
           {training.programmes.map((p, i) => (
             <Reveal
@@ -87,7 +89,7 @@ export function Training({
               className="border-line grid gap-x-6 gap-y-1 border-t py-5 md:grid-cols-[6rem_1.3fr_7.5rem_1.7fr] md:items-baseline"
             >
               <span className="label-mono text-mint">{p.code}</span>
-              <h4 className="text-lg font-semibold">{p.title}</h4>
+              <H3 className="text-lg font-semibold">{p.title}</H3>
               <span className="text-muted font-mono text-sm">{p.length}</span>
               <p className="text-muted leading-relaxed">
                 <span className="sr-only">{training.leavesWith}: </span>
@@ -99,11 +101,11 @@ export function Training({
             </Reveal>
           ))}
         </ul>
-        <p className="text-muted mt-6 max-w-3xl leading-relaxed">{training.formats}</p>
+        <p className="text-muted mt-6 max-w-2xl leading-relaxed">{training.formats}</p>
       </div>
 
       <div className="mt-20">
-        <h3 className="heading-section text-3xl md:text-4xl">{training.trainersTitle}</h3>
+        <H2 className="heading-section text-3xl md:text-4xl">{training.trainersTitle}</H2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {training.trainers.map((t, i) => (
             <Reveal
@@ -118,7 +120,7 @@ export function Training({
               >
                 {t.initials}
               </span>
-              <h4 className="mt-4 font-semibold">{t.name}</h4>
+              <H3 className="mt-4 font-semibold">{t.name}</H3>
               <p className="text-mint mt-1 text-sm">{t.role}</p>
               <p className="text-muted mt-3 text-sm leading-relaxed">{t.note}</p>
             </Reveal>
