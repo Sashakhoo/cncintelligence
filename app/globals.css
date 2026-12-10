@@ -397,7 +397,7 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(180deg, #3b6786 0%, #4a7897 60%, #5885a3 100%);
+  background: linear-gradient(180deg, #2c5270 0%, #365f7e 60%, #3e6889 100%);
   color: #fff;
 }
 .sky-band::before,
@@ -409,7 +409,7 @@
   height: 22rem;
   border-radius: 50%;
   filter: blur(28px);
-  opacity: 0.5;
+  opacity: 0.35;
   background:
     radial-gradient(closest-side at 30% 55%, #f4ead9 0%, #f4ead900 100%),
     radial-gradient(closest-side at 55% 40%, #fbf4e8 0%, #fbf4e800 100%),

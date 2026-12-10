@@ -391,17 +391,33 @@ export const report = {
   sendEmail: "Email my report",
   print: "Save as PDF",
   emailTitle: "Get your full report by email",
-  emailText: "We'll send a copy to your inbox, with the details behind each recommendation.",
-  emailLabel: "Work email",
-  emailPlaceholder: "you@company.com",
-  companyLabel: "Company (optional)",
-  emailButton: "Email me the report",
+  emailText:
+    "A detailed version for your inbox: every area explained, what each AI project involves, and a simple plan for the next 30 days.",
+  fields: {
+    name: { label: "Your name", placeholder: "Your name", autoComplete: "name" },
+    position: {
+      label: "Position",
+      placeholder: "Position (e.g. Owner, Ops Manager)",
+      autoComplete: "organization-title",
+    },
+    company: { label: "Company", placeholder: "Company name", autoComplete: "organization" },
+    phone: {
+      label: "Phone / WhatsApp",
+      placeholder: "Phone / WhatsApp (+60 12-345 6789)",
+      autoComplete: "tel",
+    },
+    email: { label: "Work email", placeholder: "Work email", autoComplete: "email" },
+  },
+  required: "Please fill this in.",
+  emailInvalid: "Please enter a valid email address.",
+  phoneInvalid:
+    "Please enter a phone number we can reach you on, with country code if outside Malaysia.",
+  emailButton: "Email me the full report",
   emailSending: "Sending…",
   emailSent: "Done. Check your inbox in a few minutes (and the spam folder, just in case).",
   emailError: "Something went wrong. Please try again, or send the report on WhatsApp instead.",
-  emailInvalid: "Please enter a valid email address.",
   emailConsent:
-    "We'll use your email to send the report and follow up about it. No newsletters. See our privacy policy.",
+    "We'll use these details to send your report and contact you about it. No newsletters.",
   disclaimer:
     "This is a self-assessment based only on your answers. It's a starting point for a conversation, not a formal audit.",
 } as const;

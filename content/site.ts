@@ -544,7 +544,7 @@ const en = {
         heading: "What we collect",
         body: [
           "When you contact us by WhatsApp or email, we receive what you send, such as your name, phone number or email address, company and message.",
-          "If you use the AI adoption check, your answers stay in your browser. They reach us only if you choose to send your report by WhatsApp, or ask us to email it to you, in which case we receive your email address, company name (if given) and your answers.",
+          "If you use the AI adoption check, your answers stay in your browser. They reach us only if you choose to send your report by WhatsApp, or ask us to email it to you, in which case we receive your name, position, company, phone number, email address and your answers.",
           "Our hosting provider may process technical data such as IP address and browser type to serve the site securely. We do not use advertising or tracking cookies.",
         ],
       },

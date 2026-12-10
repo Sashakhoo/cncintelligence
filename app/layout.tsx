@@ -12,12 +12,14 @@ const syne = Syne({
   subsets: ["latin"],
   variable: "--font-syne",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  // Variable font: one file covers every weight we use.
 });
 const spaceMono = Space_Mono({
   subsets: ["latin"],
   variable: "--font-space-mono",
   display: "swap",
+  // Small labels only: don't compete with the headline font for early bandwidth.
+  preload: false,
   weight: ["400", "700"],
 });
 
@@ -26,7 +28,6 @@ const serif = Instrument_Serif({
   variable: "--font-serif",
   display: "swap",
   weight: "400",
-  style: ["normal", "italic"],
 });
 
 const t = getContent();

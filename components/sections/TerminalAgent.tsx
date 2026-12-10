@@ -6,7 +6,8 @@ import type { SiteContent } from "@/content/site";
 type Terminal = SiteContent["hero"]["terminal"];
 type Line = Terminal["jobs"][number][number];
 
-const CHAR_MS = 22;
+const CHAR_MS = 45;
+const CHARS_PER_TICK = 4;
 const LINE_PAUSE = 420;
 const JOB_PAUSE = 2600;
 const ROWS = 9;
@@ -77,7 +78,7 @@ export function TerminalAgent({
         setChars(0);
       }, JOB_PAUSE);
     } else if (chars < current.text.length) {
-      id = window.setTimeout(() => setChars((c) => c + 2), CHAR_MS);
+      id = window.setTimeout(() => setChars((c) => c + CHARS_PER_TICK), CHAR_MS);
     } else {
       id = window.setTimeout(() => {
         setLine((l) => l + 1);

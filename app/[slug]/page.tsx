@@ -6,7 +6,6 @@ import { brand, getContent } from "@/content/site";
 import { getLanding, landingPages } from "@/content/landing";
 import { siteUrl, whatsappLink } from "@/lib/site";
 import { LinkButton } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Section";
 import { Footer } from "@/components/sections/Footer";
 import { Nav } from "@/components/sections/Nav";
 
@@ -118,7 +117,6 @@ export default async function LandingPageRoute({ params }: Props) {
             <span aria-current="page">{page.eyebrow}</span>
           </nav>
           <div className="max-w-3xl">
-            <Eyebrow align="start">{page.eyebrow}</Eyebrow>
             <h1 className="text-5xl leading-none md:text-[4.5rem]">{page.h1}</h1>
             {page.intro.map((p) => (
               <p key={p} className="text-muted mt-5 text-lg leading-relaxed">

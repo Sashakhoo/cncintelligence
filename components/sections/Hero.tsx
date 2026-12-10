@@ -13,7 +13,7 @@ function Title({ text, highlight }: { text: string; highlight: string }) {
   return (
     <>
       {text.slice(0, i)}
-      <em className="text-mint">{highlight}</em>
+      <span className="text-mint">{highlight}</span>
       {text.slice(i + highlight.length)}
     </>
   );

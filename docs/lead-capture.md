@@ -1,11 +1,14 @@
 # Email capture for the AI adoption check
 
 The site is static (GitHub Pages), so it can't store emails itself. The "Email me the
-report" form posts to a free Google Apps Script web app that:
+report" form asks for name, position, company, phone and email, then posts to a free
+Google Apps Script web app that:
 
-1. adds a row to a Google Sheet you own (email, company, answers, stage),
-2. emails the visitor their report from your Google account,
-3. emails you a notification with their summary.
+1. adds a row to a Google Sheet you own (contact details, answers, stage),
+2. emails the visitor a detailed report from your Google account,
+3. emails sashakhoo@codencode.my a lead notification: name, position, company, phone
+   (tap to WhatsApp) and email at the top, then their report and every answer.
+   Hitting Reply answers the visitor directly.
 
 Until it is set up, the form stays hidden and visitors send their report on WhatsApp.
 
@@ -14,7 +17,8 @@ Until it is set up, the form stays hidden and visitors send their report on What
 1. Create a new Google Sheet, for example "AI adoption check leads".
 2. In the sheet: **Extensions → Apps Script**. Delete the sample code and paste in
    everything from `docs/lead-capture.gs`.
-3. Change `OWNER_EMAIL` at the top to the address that should receive notifications.
+3. `OWNER_EMAIL` at the top is set to sashakhoo@codencode.my. Change it if leads should go elsewhere.
+   Sign in with the Google account that should send the emails (the visitor sees it as the sender).
 4. Click **Deploy → New deployment**, choose type **Web app**, set
    *Execute as*: **Me** and *Who has access*: **Anyone**, then **Deploy**.
    Approve the permissions Google asks for (Sheets and sending email).

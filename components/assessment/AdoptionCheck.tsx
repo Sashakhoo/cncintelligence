@@ -61,6 +61,12 @@ function stepsFor(answers: Answers): string[] {
   return ids;
 }
 
+/** The label of the answer picked for a question, or null. */
+function labelFor(id: string, answers: Answers): string | null {
+  const picked = answers[id]?.[0];
+  return byId[id]?.options.find((o) => o.id === picked)?.label ?? null;
+}
+
 /** Time-wasters mentioned in the visitor's own words. */
 function painsFromStory(text: string): string[] {
   const t = text.toLowerCase();
@@ -330,12 +336,15 @@ export function AdoptionCheck() {
             onNext={() => advance(answers)}
           />
         ) : q ? (
-          <fieldset>
-            <legend className="contents">
-              <h2 ref={headingRef} tabIndex={-1} className="text-3xl outline-none sm:text-[2.6rem]">
-                {simple && q.plainTitle ? q.plainTitle : q.title}
-              </h2>
-            </legend>
+          <div>
+            <h2
+              id={`q-${q.id}`}
+              ref={headingRef}
+              tabIndex={-1}
+              className="text-3xl outline-none sm:text-[2.6rem]"
+            >
+              {simple && q.plainTitle ? q.plainTitle : q.title}
+            </h2>
             {(q.help || q.multi) && (
               <p className="text-muted mt-3">
                 {q.help}
@@ -343,14 +352,20 @@ export function AdoptionCheck() {
               </p>
             )}
             <div
+              role={q.multi ? "group" : "radiogroup"}
+              aria-labelledby={`q-${q.id}`}
+              onKeyDown={moveFocus}
               className={cn(
                 "mt-7 grid gap-2.5",
                 q.options.length > 5 && !simple && "sm:grid-cols-2",
               )}
             >
               {[...q.options, ...(q.unsure ? [{ id: UNSURE, label: check.unsureLabel }] : [])].map(
-                (o) => {
+                (o, i) => {
                   const selected = answers[q.id]?.includes(o.id) ?? false;
+                  const anySelected = (answers[q.id]?.length ?? 0) > 0;
+                  // Radios: one tab stop (the chosen answer, or the first); arrows move between them.
+                  const tabIndex = q.multi || selected || (!anySelected && i === 0) ? 0 : -1;
                   const label = simple && "plain" in o && o.plain ? o.plain : o.label;
                   const hint = "hint" in o ? o.hint : undefined;
                   return (
@@ -359,6 +374,7 @@ export function AdoptionCheck() {
                       type="button"
                       role={q.multi ? "checkbox" : "radio"}
                       aria-checked={selected}
+                      tabIndex={tabIndex}
                       onClick={() => choose(o.id)}
                       className={cn(
                         "group flex min-h-14 w-full items-center gap-4 rounded-[var(--radius-control)] border px-4 py-3 text-left transition-colors",
@@ -408,11 +424,31 @@ export function AdoptionCheck() {
                 </button>
               </p>
             )}
-          </fieldset>
+          </div>
         ) : null}
       </div>
     </div>
   );
+}
+
+/** Arrow keys move focus between the answers of a question (WAI-ARIA radio pattern). */
+function moveFocus(e: React.KeyboardEvent<HTMLDivElement>) {
+  const keys = ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"];
+  if (!keys.includes(e.key)) return;
+  const items = [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button")];
+  const i = items.indexOf(document.activeElement as HTMLButtonElement);
+  if (i < 0) return;
+  e.preventDefault();
+  const n = items.length;
+  const next =
+    e.key === "Home"
+      ? 0
+      : e.key === "End"
+        ? n - 1
+        : e.key === "ArrowDown" || e.key === "ArrowRight"
+          ? (i + 1) % n
+          : (i - 1 + n) % n;
+  items[next]?.focus();
 }
 
 /* ------------------------------------------------------------------ */
@@ -677,7 +713,7 @@ function Report({
         )}
         {hours && HOURS[hours] && <p className="mt-5">{report.hoursLine(HOURS[hours])}</p>}
         {storyText.trim() && (
-          <blockquote className="border-line text-muted mt-5 border-l-0 italic">
+          <blockquote className="border-line text-muted mt-5 border-l-0">
             “{storyText.trim()}”
           </blockquote>
         )}
@@ -693,19 +729,36 @@ function Report({
       <ReportEmail
         payload={{
           stage: stage.name,
+          stageSummary: stage.summary,
           areas: Object.fromEntries(
             AREA_ORDER.map((a) => [
               a,
               byArea[a] === null ? null : Math.round((byArea[a]! / 3) * 100),
             ]),
           ),
-          opportunities: picks.map((p) => p!.title),
+          areaDetails: AREA_ORDER.map((a) => ({
+            name: areas[a].name,
+            score: byArea[a] === null ? null : Math.round((byArea[a]! / 3) * 100),
+            what: areas[a].what,
+            tip: areas[a].tip,
+          })),
+          opportunities: picks.map((p) => ({ title: p!.title, text: p!.text })),
           hours: hours ? (HOURS[hours] ?? hours) : null,
           goal: goal ?? null,
-          industry: answers.industry?.[0] ?? null,
-          size: answers.size?.[0] ?? null,
+          industry: labelFor("industry", answers),
+          size: labelFor("size", answers),
           story: storyText.trim(),
           tip: weakest ? areas[weakest].tip : null,
+          answers: steps
+            .filter((s) => s !== STORY_STEP && s !== "mode" && answers[s]?.length)
+            .map((s) => ({
+              q: byId[s]!.title,
+              a: answers[s]!.map((id) =>
+                id === UNSURE
+                  ? check.unsureLabel
+                  : (byId[s]!.options.find((o) => o.id === id)?.label ?? id),
+              ).join(", "),
+            })),
           summary: message,
         }}
       />

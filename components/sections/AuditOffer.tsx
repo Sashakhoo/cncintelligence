@@ -33,7 +33,7 @@ export function AuditOffer({ audit }: { audit: SiteContent["audit"] }) {
                   id="free-audit-title"
                   className="text-[4rem] leading-[0.9] tracking-[-0.035em] sm:text-[6rem] lg:text-[7.5rem]"
                 >
-                  <em className="text-amber block">Free</em>
+                  <span className="text-amber block">Free</span>
                   <span className="block">AI audit</span>
                 </h2>
                 <p className="text-muted mt-6 max-w-lg text-lg leading-relaxed sm:text-xl">

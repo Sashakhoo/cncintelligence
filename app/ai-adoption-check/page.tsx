@@ -91,8 +91,7 @@ export default function AdoptionCheckPage() {
           </nav>
           <div className="mx-auto max-w-3xl">
             <div className="print:hidden">
-              <p className="label-mono text-muted">Free self-check</p>
-              <h1 className="mt-4 text-[clamp(2.75rem,1.6rem+4.4vw,5rem)] leading-[0.98] tracking-[-0.03em]">
+              <h1 className="text-[clamp(2.75rem,1.6rem+4.4vw,5rem)] leading-[0.98] tracking-[-0.03em]">
                 {check.h1}
               </h1>
               <p className="text-muted mt-5 text-lg leading-relaxed">{check.intro}</p>

@@ -34,7 +34,7 @@ export function About({ about }: { about: SiteContent["about"] }) {
               </p>
             ))}
           </div>
-          <p className="font-display mt-8 text-3xl italic">— {about.signoff}</p>
+          <p className="font-display mt-8 text-3xl">— {about.signoff}</p>
         </Reveal>
       </div>
     </Section>

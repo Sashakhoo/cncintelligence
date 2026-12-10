@@ -13,7 +13,7 @@ export function SelfCheckBand() {
         >
           {band.title}
         </h2>
-        <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/90">{band.text}</p>
+        <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white">{band.text}</p>
         <Link
           href={`/${check.slug}`}
           className="group mt-9 inline-flex min-h-14 items-center gap-2 rounded-full bg-white px-7 text-base font-medium text-[#17212b] transition-colors hover:bg-[#f4ead9]"
@@ -25,7 +25,7 @@ export function SelfCheckBand() {
             className="transition-transform duration-200 group-hover:translate-x-1"
           />
         </Link>
-        <p className="label-mono mx-auto mt-5 text-white/80">{band.note}</p>
+        <p className="label-mono mx-auto mt-5 text-white">{band.note}</p>
       </div>
     </section>
   );
