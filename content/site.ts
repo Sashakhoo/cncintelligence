@@ -229,7 +229,7 @@ const en = {
         text: "A prospecting CRM that finds, scores and tracks corporate leads.",
       },
     ],
-    interest: "Interested in early access? Tell us in the contact form.",
+    interest: "Interested in early access? Message us on WhatsApp.",
   },
 
   training: {
@@ -272,47 +272,52 @@ const en = {
     eyebrow: "Free AI audit",
     title: "Tell us where your team loses time",
     intro:
-      "Share a little about your business. We'll reply within one working day to arrange a free call.",
-    form: {
-      name: { label: "Name", placeholder: "Your name" },
-      company: { label: "Company", placeholder: "Company name" },
-      email: { label: "Email", placeholder: "you@company.com" },
-      whatsapp: {
-        label: "WhatsApp number",
-        optional: "(optional)",
-        placeholder: "+60 12 345 6789",
-      },
-      service: {
-        label: "Service needed",
-        placeholder: "Choose one",
-        options: [
-          "AI automation / agent",
-          "Custom system or dashboard",
-          "AI strategy & consulting",
-          "Corporate AI training",
-        ],
-      },
-      message: {
-        label: "Where does your team lose the most time?",
-        placeholder: "e.g. keying supplier invoices into the accounting system every week…",
-      },
-      honeypot: "Leave this field empty",
-      consent: "By sending this form you agree to our",
-      consentLink: "privacy policy",
-      submit: "Send request",
-      submitting: "Sending…",
-      success: "Thanks — your request is in. We'll get back to you within one working day.",
-      error: "Something went wrong sending your request. Please try again or email us directly.",
-      rateLimited: "Too many requests. Please wait a few minutes and try again.",
-      invalid: "Please check the highlighted fields.",
+      "The fastest way to reach us is WhatsApp. Pick what you need and we'll reply within one working day to arrange a free call.",
+    whatsapp: {
+      title: "What do you need help with?",
+      hint: "Opens WhatsApp with a message ready to send. Add a line about your business if you like.",
+      /** Each option opens WhatsApp with its `message` pre-filled. */
+      options: [
+        {
+          icon: "robot",
+          label: "AI automation / agent",
+          message:
+            "Hi CNC Intelligence, I'd like a free AI audit. I'm interested in AI automation or an AI agent for my business.",
+        },
+        {
+          icon: "layoutDashboard",
+          label: "Custom system or dashboard",
+          message:
+            "Hi CNC Intelligence, I'd like a free AI audit. I'm interested in a custom system or dashboard for my team.",
+        },
+        {
+          icon: "compass",
+          label: "AI strategy & consulting",
+          message:
+            "Hi CNC Intelligence, I'd like a free AI audit. I'm interested in AI strategy and consulting.",
+        },
+        {
+          icon: "school",
+          label: "Corporate AI training",
+          message:
+            "Hi CNC Intelligence, I'm interested in corporate AI training for my team (HRD Corp claimable).",
+        },
+      ],
+      cta: "Chat on WhatsApp",
+      defaultMessage: "Hi CNC Intelligence, I'd like to ask about a free AI audit.",
+      noNumber: "WhatsApp is not set up yet. Please email us instead.",
     },
     details: {
-      title: "Prefer to talk directly?",
+      title: "Prefer email?",
       emailLabel: "Email",
+      emailCta: "Email us",
       locationLabel: "Location",
       location: "Johor Bahru, Malaysia · serving KL & Singapore",
-      whatsappCta: "Chat on WhatsApp",
-      whatsappMessage: "Hi CNC Intelligence, I'd like to ask about a free AI audit.",
+      reply: "We reply within one working day.",
+    },
+    floating: {
+      label: "Chat with us on WhatsApp",
+      tooltip: "Chat with us",
     },
   },
 
@@ -373,7 +378,7 @@ const en = {
 
   privacy: {
     title: "Privacy policy",
-    updated: "Last updated: 9 December 2026",
+    updated: "Last updated: 10 December 2026",
     sections: [
       {
         heading: "Who we are",
@@ -384,8 +389,8 @@ const en = {
       {
         heading: "What we collect",
         body: [
-          "When you submit the contact form, we collect your name, company, email address, WhatsApp number (if provided), the service you are interested in and your message.",
-          "Our hosting provider may also process technical data such as IP address and browser type for security and to prevent abuse. We do not use advertising or tracking cookies.",
+          "This website has no forms and does not ask you to type in personal data. When you contact us by WhatsApp or email, we receive what you send, such as your name, phone number or email address, company and message.",
+          "Our hosting provider may process technical data such as IP address and browser type to serve the site securely. We do not use advertising or tracking cookies.",
         ],
       },
       {
@@ -398,7 +403,7 @@ const en = {
       {
         heading: "Who we share it with",
         body: [
-          "Form submissions are delivered to our inbox through an email service provider (Resend) and the site is hosted on Vercel. These providers may process data outside Malaysia under their own security and privacy commitments.",
+          "Messages reach us through WhatsApp (Meta) or our email provider, and the site is hosted on GitHub Pages (GitHub). These providers may process data outside Malaysia under their own security and privacy commitments.",
           "If your enquiry concerns training, we may share it with our sister company Codencode Academy so they can respond, with your agreement.",
         ],
       },

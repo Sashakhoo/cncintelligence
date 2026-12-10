@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { brand, defaultLocale, getContent } from "@/content/site";
 import { siteUrl } from "@/lib/site";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import "./globals.css";
 
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {t.a11y.skipToContent}
         </a>
         <MotionProvider>{children}</MotionProvider>
+        <FloatingWhatsApp />
       </body>
     </html>
   );

@@ -1,5 +1,5 @@
 import { brand, getContent } from "@/content/site";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, whatsappNumber } from "@/lib/site";
 
 /** Structured data for search and answer engines: Organization, ProfessionalService, WebSite, FAQPage. */
 export function JsonLd() {
@@ -44,6 +44,7 @@ export function JsonLd() {
           "@type": "ContactPoint",
           contactType: "sales",
           email: brand.email,
+          ...(whatsappNumber ? { telephone: `+${whatsappNumber}` } : {}),
           areaServed: brand.areaServed.countries.map((c) => c.code),
           availableLanguage: brand.languages,
         },
@@ -56,7 +57,7 @@ export function JsonLd() {
         description: t.meta.description,
         url: siteUrl,
         email: brand.email,
-        image: `${siteUrl}/opengraph-image`,
+        image: `${siteUrl}/opengraph-image.png`,
         address,
         geo: {
           "@type": "GeoCoordinates",
