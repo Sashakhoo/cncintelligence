@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { SiteContent } from "@/content/site";
 import { brand } from "@/content/site";
+import { landingPages } from "@/content/landing";
 import { Logo } from "@/components/ui/Logo";
 
 type FooterProps = {
@@ -14,7 +15,7 @@ export function Footer({ footer, nav, a11y }: FooterProps) {
   const linkCls = "text-muted hover:text-fg inline-flex min-h-10 items-center transition-colors";
   return (
     <footer className="border-line bg-panel relative border-t">
-      <div className="container-site grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1fr]">
+      <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <Logo label={a11y.home} />
           <p className="text-muted mt-4 max-w-sm leading-relaxed">{footer.tagline}</p>
@@ -39,6 +40,18 @@ export function Footer({ footer, nav, a11y }: FooterProps) {
                 {footer.faq}
               </Link>
             </li>
+          </ul>
+        </nav>
+        <nav aria-label={footer.areasTitle}>
+          <h2 className="text-fg mb-3 text-sm font-semibold">{footer.areasTitle}</h2>
+          <ul>
+            {landingPages.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/${p.slug}`} className={linkCls}>
+                  {p.eyebrow === "Free AI audit" ? p.eyebrow : `AI consultant ${p.eyebrow}`}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
         <div>

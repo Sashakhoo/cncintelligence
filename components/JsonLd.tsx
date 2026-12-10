@@ -68,6 +68,15 @@ export function JsonLd() {
         areaServed,
         knowsLanguage: ["en", "zh", "ms"],
         parentOrganization: { "@id": orgId },
+        founder: { "@type": "Person", name: t.about.name, jobTitle: "Founder" },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:00",
+          closes: "18:00",
+        },
+        ...(whatsappNumber ? { telephone: `+${whatsappNumber}` } : {}),
+        priceRange: "Free AI audit; projects quoted per scope",
         knowsAbout: [
           "Artificial intelligence",
           "AI agents",

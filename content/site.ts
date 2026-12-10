@@ -28,7 +28,16 @@ export const brand = {
       { code: "MY", name: "Malaysia" },
       { code: "SG", name: "Singapore" },
     ],
-    cities: ["Johor Bahru", "Kuala Lumpur", "Singapore"],
+    cities: [
+      "Johor Bahru",
+      "Kuala Lumpur",
+      "Penang",
+      "Melaka",
+      "Ipoh",
+      "Kuching",
+      "Kota Kinabalu",
+      "Singapore",
+    ],
   },
   languages: ["English", "Mandarin Chinese", "Bahasa Malaysia"],
   academy: {
@@ -39,10 +48,10 @@ export const brand = {
 
 const en = {
   meta: {
-    title: "CNC Intelligence — AI Development & Consulting in Malaysia",
+    title: "CNC Intelligence | AI Consulting in Malaysia & Singapore",
     description:
-      "CNC Intelligence is an AI development and consulting company in Johor Bahru serving Malaysia and Singapore. We build AI agents, WhatsApp and document automation, custom dashboards and chatbots, with hands-on team training.",
-    ogAlt: "CNC Intelligence — We build the AI systems your team will actually use.",
+      "AI consulting from Johor Bahru for all of Malaysia and Singapore: AI agents, WhatsApp and invoice automation, dashboards and staff training. Free AI audit.",
+    ogAlt: "CNC Intelligence: stop doing by hand what a computer can do for you. Free AI audit.",
   },
 
   a11y: {
@@ -109,7 +118,7 @@ const en = {
       {
         icon: "search",
         title: "A walk through your workflows",
-        text: "A 45-minute session, online or at your office in Johor Bahru or Singapore.",
+        text: "A 45-minute session, online or in person at your office.",
       },
       {
         icon: "target",
@@ -388,7 +397,7 @@ const en = {
       emailLabel: "Email",
       emailCta: "Email us",
       locationLabel: "Location",
-      location: "Johor Bahru, Malaysia · serving KL & Singapore",
+      location: "Johor Bahru, Malaysia · serving all of Malaysia & Singapore",
       reply: "We reply within one working day.",
     },
     floating: {
@@ -404,7 +413,7 @@ const en = {
     items: [
       {
         q: "Is the AI audit really free?",
-        a: "Yes. The CNC Intelligence AI audit costs nothing and comes with no obligation. It is a 45-minute session, online or on-site in Johor Bahru or Singapore, where we look at how your team works and then send a short written report with your top 3 AI opportunities, a rough cost and timeline for each, and quick wins you can start on straight away. Message us on WhatsApp to book.",
+        a: "Yes. The CNC Intelligence AI audit costs nothing and comes with no obligation. It is a 45-minute session, online or in person at your office anywhere in Malaysia or Singapore, where we look at how your team works and then send a short written report with your top 3 AI opportunities, a rough cost and timeline for each, and quick wins you can start on straight away. Message us on WhatsApp to book.",
       },
       {
         q: "What does CNC Intelligence do?",
@@ -412,7 +421,7 @@ const en = {
       },
       {
         q: "Do you work with businesses in Singapore?",
-        a: "Yes. We are based in Johor Bahru, next to Singapore, and work with clients in Singapore, Johor Bahru and Kuala Lumpur. Discovery calls, prototypes and most build work run remotely, and we can meet on-site when a project needs it.",
+        a: "Yes. We are based in Johor Bahru, next to Singapore, and work with clients in Singapore and across Malaysia. Discovery calls, prototypes and most build work run remotely, and we can meet on-site when a project needs it.",
       },
       {
         q: "What is an AI agent, and what can it automate for my business?",
@@ -449,10 +458,11 @@ const en = {
     tagline: "Practical AI development & consulting for Malaysian businesses.",
     copyright: "CNC Intelligence · by Code N Code",
     linksTitle: "Quick links",
+    areasTitle: "Where we work",
     companyTitle: "Company",
     privacy: "Privacy policy",
     faq: "FAQ",
-    serviceAreas: "Serving Johor Bahru, Kuala Lumpur and Singapore",
+    serviceAreas: "Serving all of Malaysia and Singapore",
     /** Replace with your full office address when ready. */
     address: "Johor Bahru, Johor, Malaysia",
     hours: "Monday to Friday, 9am to 6pm",

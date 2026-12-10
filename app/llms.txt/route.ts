@@ -1,5 +1,6 @@
 import { brand, getContent } from "@/content/site";
 import { siteUrl, whatsappNumber } from "@/lib/site";
+import { landingPages } from "@/content/landing";
 
 export const dynamic = "force-static";
 
@@ -11,15 +12,20 @@ export function GET() {
     "",
     `> ${t.meta.description}`,
     "",
-    `${brand.name} (by ${brand.parent}) is based in ${brand.city}, Malaysia, and serves ${brand.areaServed.cities.join(", ")}. Working languages: ${brand.languages.join(", ")}.`,
+    `${brand.name} (by ${brand.parent}) is based in ${brand.city}, Johor, Malaysia, and serves businesses across Malaysia and Singapore. Working languages: ${brand.languages.join(", ")}. Hours: ${t.footer.hours}. Founder: ${t.about.name}.`,
+    "",
+    "## Free AI audit",
+    `${t.audit.subtitle} Free, no obligation. Includes: ${t.audit.includes.map((i) => `${i.title} (${i.text})`).join("; ")}. Steps: ${t.audit.steps.join(" → ")}.`,
     "",
     "## Pages",
-    `- [Home](${siteUrl}/): services, process, industries, products, training and FAQ`,
-    `- [Services](${siteUrl}/#services): what we build`,
-    `- [FAQ](${siteUrl}/#faq): common questions from Malaysian and Singapore businesses`,
-    `- [Free AI audit](${siteUrl}/#contact): contact form`,
-    `- [Privacy policy](${siteUrl}/privacy): PDPA notice for the contact form`,
+    `- [Home](${siteUrl}/): services, free AI audit, process, about, industries, products, training and FAQ`,
+    ...landingPages.map((p) => `- [${p.metaTitle}](${siteUrl}/${p.slug}): ${p.description}`),
+    `- [Privacy policy](${siteUrl}/privacy): PDPA notice`,
     `- [Codencode Academy](${brand.academy.url}): HRD Corp registered training provider (sister company)`,
+    "",
+    "## About",
+    `${t.about.name}, ${t.about.role}.`,
+    ...t.about.body,
     "",
     "## Services",
     ...t.services.items.map((s) => `- **${s.title}**: ${s.summary} (${s.bullets.join("; ")})`),
@@ -42,7 +48,7 @@ export function GET() {
     "## Contact",
     `- [Email](mailto:${brand.email}): ${brand.email}`,
     ...(whatsappNumber ? [`- [WhatsApp](https://wa.me/${whatsappNumber}): chat with us`] : []),
-    `- [Book a free AI audit](${siteUrl}/#contact)`,
+    `- [Book a free AI audit](${siteUrl}/free-ai-audit)`,
     "",
   ];
   return new Response(lines.join("\n"), {
