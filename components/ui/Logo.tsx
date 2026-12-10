@@ -4,15 +4,16 @@ import { cn } from "./cn";
 
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <span
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/brand/logo-mark-96.png"
+      alt=""
       aria-hidden="true"
-      className={cn(
-        "bg-mint text-on-mint inline-flex size-9 shrink-0 items-center justify-center rounded-[10px] font-mono text-[13px] font-bold tracking-tight",
-        className,
-      )}
-    >
-      {"</>"}
-    </span>
+      width={40}
+      height={40}
+      decoding="async"
+      className={cn("size-10 shrink-0 object-contain", className)}
+    />
   );
 }
 

@@ -28,7 +28,7 @@ export function JsonLd() {
         name: brand.name,
         alternateName: [`${brand.name} by ${brand.parent}`, "CNC AI"],
         url: siteUrl,
-        logo: { "@type": "ImageObject", url: `${siteUrl}/icon.svg` },
+        logo: { "@type": "ImageObject", url: `${siteUrl}/brand/logo-mark-512.png` },
         email: brand.email,
         description: t.meta.description,
         address,
