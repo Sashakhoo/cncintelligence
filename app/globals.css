@@ -1,0 +1,554 @@
+@import "tailwindcss";
+
+/* Design tokens — change brand colours here. */
+@theme static {
+  --color-bg: #0b0f10;
+  --color-panel: #11171a;
+  --color-panel-2: #162024;
+  --color-line: #22302f;
+  --color-fg: #e8f1ef;
+  --color-muted: #93a6a3;
+  --color-mint: #00dcb4;
+  --color-mint-tint: #00dcb422;
+  --color-on-mint: #04211b;
+  --color-danger: #ff7a7a;
+
+  /* Secondary accents: an IDE syntax-highlighting palette. Mint stays the primary. */
+  --color-sky: #4cc9f0;
+  --color-amber: #ffc857;
+  --color-coral: #ff7a85;
+  --color-lime: #a8e06a;
+  --color-orange: #ff9f5a;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  --shadow-deep: 0 1px 0 0 #ffffff08 inset, 0 24px 48px -24px #000000cc, 0 8px 16px -8px #00000099;
+  --shadow-glow: 0 0 0 1px #00dcb444, 0 12px 40px -12px #00dcb455;
+
+  --container-site: 1240px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-on-mint);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, #22302f55 1px, transparent 1px),
+    linear-gradient(to bottom, #22302f55 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Flowing dashes on the hero pipeline connectors */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.flow-line {
+  stroke-dasharray: 6 6;
+  animation: dash-flow 1.1s linear infinite;
+}
+
+@keyframes core-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.core-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: core-pulse 3s ease-in-out infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: caret-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line,
+  .core-glow,
+  .caret {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion layer. Everything below is CSS-only (compositor friendly)    */
+/* and is switched off by the prefers-reduced-motion rules.            */
+/* ------------------------------------------------------------------ */
+
+/* Hero entrance: staggered fade-up. Delay via --d. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise-in {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* H1 moves but never starts invisible, so it doesn't delay LCP. */
+@keyframes slide-in {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: none;
+  }
+}
+.slide-in {
+  animation: slide-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Mint underline that draws under the highlighted words of the H1 */
+.draw-underline {
+  position: relative;
+  white-space: nowrap;
+}
+.draw-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.04em;
+  height: 0.12em;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-mint), var(--color-sky), var(--color-lime));
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: draw-x 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.55s forwards;
+}
+@keyframes draw-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Slow drifting glow behind the hero */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-60px, 40px, 0) scale(1.12);
+  }
+}
+.drift {
+  animation: drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Hero diagram details */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 14s linear infinite;
+}
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+.ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes ring {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  74% {
+    transform: rotate(16deg);
+  }
+  78% {
+    transform: rotate(-14deg);
+  }
+  82% {
+    transform: rotate(10deg);
+  }
+  86% {
+    transform: rotate(-6deg);
+  }
+}
+.bell-ring {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+  animation: ring 4.8s ease-in-out 1.6s infinite;
+}
+@keyframes flash-stroke {
+  0%,
+  68%,
+  100% {
+    stroke: #ffc85766;
+  }
+  76% {
+    stroke: #ffc857;
+  }
+}
+.alert-flash {
+  animation: flash-stroke 4.8s ease-in-out 1.6s infinite;
+}
+@keyframes node-ping {
+  0%,
+  100% {
+    stroke: #22302f;
+  }
+  12% {
+    stroke: var(--accent, #00dcb4);
+  }
+  30% {
+    stroke: #22302f;
+  }
+}
+.node-ping {
+  animation: node-ping 2.4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(var(--s, 0.7));
+  }
+}
+.bar-bob {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: bob 2.6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+/* Pointer-following spotlight on cards (position set by SpotlightGroup) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    360px circle at var(--x, 50%) var(--y, 50%),
+    #00dcb41f,
+    transparent 45%
+  );
+}
+@media (hover: hover) {
+  .spotlight:hover {
+    transform: translateY(-3px);
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Button shine sweep */
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, #ffffff55 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+@media (hover: hover) {
+  .shine:hover::after {
+    transform: translateX(120%);
+    transition: transform 0.7s ease;
+  }
+}
+
+/* Dot travelling along the process line */
+@keyframes travel {
+  from {
+    left: 0%;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+.travel-dot {
+  animation: travel 4s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite;
+}
+
+/* Blinking caret for section eyebrows */
+.eyebrow-caret {
+  animation: caret-blink 1.1s step-end infinite;
+}
+
+/* Mobile drawer */
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.drawer-in {
+  animation: drawer-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.drawer-in li {
+  animation: rise-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.drawer-in li:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.drawer-in li:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.drawer-in li:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.drawer-in li:nth-child(5) {
+  animation-delay: 0.16s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packets,
+  .travel-dot,
+  .ripple {
+    display: none;
+  }
+  .rise-in,
+  .slide-in,
+  .drift,
+  .spin-slow,
+  .bell-ring,
+  .alert-flash,
+  .node-ping,
+  .bar-bob,
+  .eyebrow-caret,
+  .drawer-in,
+  .drawer-in li {
+    animation: none !important;
+  }
+  .draw-underline::after {
+    animation: none;
+    transform: none;
+  }
+  .spotlight:hover {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Per-item accent colour. Set --accent on an element (see            */
+/* lib/accents.ts); children use these helpers. Defaults to mint.     */
+/* ------------------------------------------------------------------ */
+:root {
+  --accent: var(--color-mint);
+}
+@layer components {
+  .accent-text {
+    color: var(--accent);
+  }
+  .accent-bg {
+    background-color: var(--accent);
+  }
+  .accent-tint {
+    background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+    color: var(--accent);
+  }
+  .accent-border {
+    border-color: var(--accent);
+  }
+  .accent-glow {
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+}
+.spotlight::before {
+  background: radial-gradient(
+    360px circle at var(--x, 50%) var(--y, 50%),
+    color-mix(in srgb, var(--accent) 16%, transparent),
+    transparent 45%
+  );
+}
+/* Coloured top edge that lights up on hover */
+.accent-edge::after {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto -1px;
+  height: 2px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.35;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.accent-edge:hover::after {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .spotlight:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+}
+
+/* Multi-colour gradient text */
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--color-mint) 0%,
+    var(--color-sky) 45%,
+    var(--color-lime) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 8s ease-in-out infinite alternate;
+}
+@keyframes gradient-pan {
+  to {
+    background-position: 100% center;
+  }
+}
+
+/* Spectrum hairline used under the header and above the footer */
+.spectrum-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-mint),
+    var(--color-sky),
+    var(--color-amber),
+    var(--color-coral),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient {
+    animation: none;
+  }
+}
+
+/* Soft glow in the section's accent colour: a gradient, not a blurred layer (cheap to paint). */
+.section-glow {
+  background-image: radial-gradient(
+    ellipse 640px 300px at 18% 0%,
+    color-mix(in srgb, var(--accent) 9%, transparent),
+    transparent 70%
+  );
+}

@@ -1,0 +1,57 @@
+import {
+  IconBook,
+  IconBrandWhatsapp,
+  IconBriefcase,
+  IconBuildingFactory2,
+  IconCalculator,
+  IconCode,
+  IconCompass,
+  IconCrane,
+  IconDatabase,
+  IconFlask,
+  IconHome,
+  IconLayoutDashboard,
+  IconLifebuoy,
+  IconMessages,
+  IconRadar,
+  IconRobot,
+  IconRocket,
+  IconScale,
+  IconSchool,
+  IconSearch,
+  IconSofa,
+  IconTarget,
+  IconTruck,
+  type Icon,
+} from "@tabler/icons-react";
+
+/** Icon keys referenced from content/site.ts */
+const icons: Record<string, Icon> = {
+  book: IconBook,
+  brandWhatsapp: IconBrandWhatsapp,
+  briefcase: IconBriefcase,
+  building: IconBuildingFactory2,
+  calculator: IconCalculator,
+  code: IconCode,
+  compass: IconCompass,
+  crane: IconCrane,
+  database: IconDatabase,
+  flask: IconFlask,
+  home: IconHome,
+  layoutDashboard: IconLayoutDashboard,
+  lifebuoy: IconLifebuoy,
+  messages: IconMessages,
+  radar: IconRadar,
+  robot: IconRobot,
+  rocket: IconRocket,
+  scale: IconScale,
+  school: IconSchool,
+  search: IconSearch,
+  sofa: IconSofa,
+  target: IconTarget,
+  truck: IconTruck,
+};
+
+export function getIcon(name: string): Icon {
+  return icons[name] ?? IconCode;
+}

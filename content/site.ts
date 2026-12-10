@@ -1,0 +1,416 @@
+/**
+ * All site copy lives here. Edit text in this file — no component changes needed.
+ *
+ * Translations: add a new locale object (e.g. `zh`, `ms`) with the same shape as `en`
+ * and register it in `content` below. TypeScript will flag any missing keys.
+ * Icon names refer to keys in `lib/icons.tsx`.
+ */
+
+export const locales = ["en"] as const; // later: ["en", "zh", "ms"]
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = "en";
+
+export const brand = {
+  name: "CNC Intelligence",
+  short: "CNC",
+  accent: "Intelligence",
+  parent: "Code N Code",
+  email: "hello@cncintelligence.my",
+  domain: "cncintelligence.my",
+  city: "Johor Bahru",
+  region: "Johor",
+  country: "MY",
+  /** Approximate city-centre coordinates (Johor Bahru). Replace with your office if you have one. */
+  geo: { latitude: 1.4927, longitude: 103.7414 },
+  /** Places we serve — used in JSON-LD, geo targeting and llms.txt. */
+  areaServed: {
+    countries: [
+      { code: "MY", name: "Malaysia" },
+      { code: "SG", name: "Singapore" },
+    ],
+    cities: ["Johor Bahru", "Kuala Lumpur", "Singapore"],
+  },
+  languages: ["English", "Mandarin Chinese", "Bahasa Malaysia"],
+  academy: {
+    name: "Codencode Academy",
+    url: "https://codencode.my",
+  },
+} as const;
+
+const en = {
+  meta: {
+    title: "CNC Intelligence — AI Development & Consulting in Malaysia",
+    description:
+      "CNC Intelligence is an AI development and consulting company in Johor Bahru serving Malaysia and Singapore. We build AI agents, WhatsApp and document automation, custom dashboards and chatbots, with hands-on team training.",
+    ogAlt: "CNC Intelligence — We build the AI systems your team will actually use.",
+  },
+
+  a11y: {
+    skipToContent: "Skip to content",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    mainNav: "Main navigation",
+    home: "CNC Intelligence home",
+  },
+
+  nav: {
+    links: [
+      { label: "Services", href: "#services" },
+      { label: "How we work", href: "#how-we-work" },
+      { label: "Industries", href: "#industries" },
+      { label: "Products", href: "#products" },
+      { label: "Training", href: "#training" },
+    ],
+    cta: { label: "Talk to us", href: "#contact" },
+  },
+
+  hero: {
+    tag: "AI development & consulting · Johor Bahru",
+    title: "We build the AI systems your team will actually use.",
+    /** Part of the title that gets the animated mint underline (must appear in `title`). */
+    titleHighlight: "actually use",
+    lead: "CNC Intelligence designs, builds and runs practical AI for Malaysian businesses: agents that read your WhatsApp, PDFs and spreadsheets, automate the busywork, and report back in a dashboard your boss can read.",
+    primaryCta: { label: "Book a free AI audit", href: "#contact" },
+    secondaryCta: { label: "See services", href: "#services" },
+    diagram: {
+      windowTitle: "workflow.agent — running",
+      ariaLabel:
+        "Diagram: messages from WhatsApp, PDFs and email, and spreadsheets or ERP flow into an AI agent that reads, decides and acts, then updates a dashboard and sends an alert to a manager.",
+      inputs: ["WhatsApp", "PDF / email", "Sheets / ERP"],
+      core: { title: "AI agent", subtitle: "read · decide · act" },
+      outputs: { dashboard: "Dashboard", alert: "Alert sent", alertSub: "to manager" },
+      log: [
+        { mark: "✓", text: "42 supplier invoices read and logged" },
+        { mark: "✓", text: "3 late deliveries flagged to purchasing" },
+        { mark: "→", text: "daily summary sent 6:00 pm" },
+      ],
+      caption: "Illustrative example",
+    },
+  },
+
+  services: {
+    eyebrow: "Services",
+    title: "Practical AI, from first idea to daily use",
+    intro:
+      "We start with the work your team already does, then build the smallest system that removes the most busywork.",
+    items: [
+      {
+        icon: "robot",
+        title: "AI Agents & Automation",
+        summary:
+          "Agents that read, sort and act on the messages and documents your team handles daily.",
+        bullets: [
+          "WhatsApp & email assistants",
+          "Invoice / receipt reading",
+          "n8n & API workflows",
+        ],
+      },
+      {
+        icon: "layoutDashboard",
+        title: "Custom Systems & Dashboards",
+        summary: "Lightweight internal tools built around how your business actually runs.",
+        bullets: ["Ops & project trackers", "Boss-view dashboards", "Document generation"],
+      },
+      {
+        icon: "compass",
+        title: "AI Strategy & Consulting",
+        summary: "A clear, honest view of where AI pays off for you — and where it doesn't.",
+        bullets: ["AI readiness audit", "Use-case roadmap", "Vendor & tool selection"],
+      },
+      {
+        icon: "database",
+        title: "Data & Integration",
+        summary: "Connect the spreadsheets and systems you have so data flows without copy-paste.",
+        bullets: ["Excel / Sheets clean-up", "ERP & accounting links", "Reporting pipelines"],
+      },
+      {
+        icon: "messages",
+        title: "Chatbots & Knowledge Assistants",
+        summary: "Assistants that answer from your own SOPs, policies and product info.",
+        bullets: ["SOP & policy assistants", "Lead-capture bots", "Multilingual EN / 中文 / BM"],
+      },
+      {
+        icon: "school",
+        title: "Team Enablement",
+        summary: "Hands-on training so your team can run, adjust and trust the system.",
+        bullets: ["Hands-on workshops", "HRD Corp claimable via Codencode", "Handover guides"],
+      },
+    ],
+  },
+
+  process: {
+    eyebrow: "How we work",
+    title: "Four steps, no surprises",
+    intro: "You see working software early, on your own data, before committing to a full build.",
+    steps: [
+      {
+        icon: "search",
+        title: "Discover",
+        meta: "Free · 1 call",
+        text: "We map where your team loses time and pick the one workflow worth automating first.",
+      },
+      {
+        icon: "flask",
+        title: "Prototype",
+        meta: "1–2 weeks",
+        text: "A working demo on your real data, so you can judge the result — not a slide deck.",
+      },
+      {
+        icon: "rocket",
+        title: "Build & launch",
+        meta: "3–8 weeks",
+        text: "We harden the prototype, connect your systems and roll it out to the team.",
+      },
+      {
+        icon: "lifebuoy",
+        title: "Train & support",
+        meta: "Ongoing",
+        text: "Hands-on training, handover guides and support as your needs change.",
+      },
+    ],
+  },
+
+  industries: {
+    eyebrow: "Industries",
+    title: "Built for businesses that run on paperwork and people",
+    intro:
+      "We work best with operations-heavy teams where documents, messages and spreadsheets pile up.",
+    items: [
+      { icon: "building", label: "Manufacturing" },
+      { icon: "crane", label: "Construction" },
+      { icon: "sofa", label: "Furniture & interior design" },
+      { icon: "truck", label: "Packaging & logistics" },
+      { icon: "scale", label: "Legal & conveyancing" },
+      { icon: "home", label: "Property" },
+      { icon: "calculator", label: "Accounting & HR bureaus" },
+      { icon: "book", label: "Education" },
+    ],
+  },
+
+  products: {
+    eyebrow: "Products",
+    title: "Our own products",
+    intro:
+      "Alongside client work, we are building focused products from patterns we see again and again.",
+    badge: "In development",
+    items: [
+      {
+        icon: "radar",
+        title: "AI Tracking Agent",
+        text: "An AI risk-tracking layer for manufacturing, construction and interior design that follows production, materials and site progress and warns you before a delay becomes a loss.",
+      },
+      {
+        icon: "target",
+        title: "Lead Intelligence",
+        text: "A prospecting CRM that finds, scores and tracks corporate leads.",
+      },
+    ],
+    interest: "Interested in early access? Tell us in the contact form.",
+  },
+
+  training: {
+    eyebrow: "Training via Codencode Academy",
+    title: "Every system comes with hands-on training",
+    body: [
+      "Our sister company, Codencode Academy, is an HRD Corp registered training provider. That means eligible employers can claim training through HRD Corp.",
+      "Every system we deliver comes with hands-on training for your team, in English, Mandarin or Bahasa Malaysia.",
+    ],
+    languages: ["English", "中文 Mandarin", "Bahasa Malaysia"],
+    programmesTitle: "Programmes",
+    programmes: [
+      {
+        icon: "briefcase",
+        title: "AI for Workplace & Productivity",
+        text: "Use AI tools safely and effectively for everyday office work.",
+      },
+      {
+        icon: "brandWhatsapp",
+        title: "WhatsApp + n8n Automation",
+        text: "Build real automations that connect WhatsApp, email and spreadsheets.",
+      },
+      {
+        icon: "code",
+        title: "Vibe Coding & Python",
+        text: "Go from idea to working script with AI-assisted coding and Python basics.",
+      },
+    ],
+    cta: { label: "Visit codencode.my", href: "https://codencode.my" },
+  },
+
+  contact: {
+    eyebrow: "Free AI audit",
+    title: "Tell us where your team loses time",
+    intro:
+      "Share a little about your business. We'll reply within one working day to arrange a free call.",
+    form: {
+      name: { label: "Name", placeholder: "Your name" },
+      company: { label: "Company", placeholder: "Company name" },
+      email: { label: "Email", placeholder: "you@company.com" },
+      whatsapp: {
+        label: "WhatsApp number",
+        optional: "(optional)",
+        placeholder: "+60 12 345 6789",
+      },
+      service: {
+        label: "Service needed",
+        placeholder: "Choose one",
+        options: [
+          "AI automation / agent",
+          "Custom system or dashboard",
+          "AI strategy & consulting",
+          "Corporate AI training",
+        ],
+      },
+      message: {
+        label: "Where does your team lose the most time?",
+        placeholder: "e.g. keying supplier invoices into the accounting system every week…",
+      },
+      honeypot: "Leave this field empty",
+      consent: "By sending this form you agree to our",
+      consentLink: "privacy policy",
+      submit: "Send request",
+      submitting: "Sending…",
+      success: "Thanks — your request is in. We'll get back to you within one working day.",
+      error: "Something went wrong sending your request. Please try again or email us directly.",
+      rateLimited: "Too many requests. Please wait a few minutes and try again.",
+      invalid: "Please check the highlighted fields.",
+    },
+    details: {
+      title: "Prefer to talk directly?",
+      emailLabel: "Email",
+      locationLabel: "Location",
+      location: "Johor Bahru, Malaysia · serving KL & Singapore",
+      whatsappCta: "Chat on WhatsApp",
+      whatsappMessage: "Hi CNC Intelligence, I'd like to ask about a free AI audit.",
+    },
+  },
+
+  faq: {
+    eyebrow: "FAQ",
+    title: "Questions businesses ask us",
+    intro: "Straight answers for teams in Malaysia and Singapore thinking about AI.",
+    items: [
+      {
+        q: "What does CNC Intelligence do?",
+        a: "CNC Intelligence is an AI development and consulting company based in Johor Bahru, Malaysia. We design, build and run practical AI systems for small and mid-sized businesses: AI agents that read WhatsApp messages, PDFs, emails and spreadsheets; workflow automation; custom dashboards; and knowledge chatbots. Every system comes with hands-on training for your team.",
+      },
+      {
+        q: "Do you work with businesses in Singapore?",
+        a: "Yes. We are based in Johor Bahru, next to Singapore, and work with clients in Singapore, Johor Bahru and Kuala Lumpur. Discovery calls, prototypes and most build work run remotely, and we can meet on-site when a project needs it.",
+      },
+      {
+        q: "What is an AI agent, and what can it automate for my business?",
+        a: "An AI agent is software that reads incoming information, decides what to do using rules and a language model, and takes an action. Typical examples are reading supplier invoices and logging them, answering routine WhatsApp enquiries, flagging late deliveries, and sending a daily summary to a manager. Agents are best for repetitive work involving documents, messages and spreadsheets.",
+      },
+      {
+        q: "How long does an AI project take?",
+        a: "We start with a free discovery call. A working prototype on your real data usually takes 1–2 weeks, and building and launching the full system usually takes 3–8 weeks, depending on scope and the systems we need to connect. Training and support continue after launch.",
+      },
+      {
+        q: "How much does it cost?",
+        a: "It depends on scope, so we quote after the free AI audit. The audit and discovery call are free, and the prototype stage lets you see results on your own data before committing to a full build.",
+      },
+      {
+        q: "Is AI training HRD Corp claimable?",
+        a: "Training is delivered through our sister company, Codencode Academy (codencode.my), an HRD Corp registered training provider. Eligible Malaysian employers can claim the training through HRD Corp. Programmes include AI for Workplace & Productivity, WhatsApp + n8n Automation, and Vibe Coding & Python.",
+      },
+      {
+        q: "Which languages do you support?",
+        a: "We work and train in English, Mandarin and Bahasa Malaysia, and we can build chatbots and assistants that answer in all three.",
+      },
+      {
+        q: "Can you connect AI to WhatsApp, Excel and our accounting or ERP system?",
+        a: "Yes. We connect AI workflows to WhatsApp, email, Excel and Google Sheets, and to accounting or ERP systems through their APIs or exports, using tools such as n8n and custom integrations.",
+      },
+      {
+        q: "How do you handle our data and privacy?",
+        a: "We design systems with Malaysia's Personal Data Protection Act 2010 and Singapore's Personal Data Protection Act 2012 in mind. We keep data in your own accounts where possible, give access only to what each workflow needs, and agree data handling with you before we start.",
+      },
+    ],
+  },
+
+  footer: {
+    tagline: "Practical AI development & consulting for Malaysian businesses.",
+    copyright: "CNC Intelligence · by Code N Code",
+    linksTitle: "Quick links",
+    companyTitle: "Company",
+    privacy: "Privacy policy",
+    faq: "FAQ",
+    serviceAreas: "Serving Johor Bahru, Kuala Lumpur and Singapore",
+    academy: "Codencode Academy",
+  },
+
+  privacy: {
+    title: "Privacy policy",
+    updated: "Last updated: 9 December 2026",
+    sections: [
+      {
+        heading: "Who we are",
+        body: [
+          "This website is operated by CNC Intelligence (by Code N Code), Johor Bahru, Malaysia. This policy explains how we handle personal data collected through this website, in line with Malaysia's Personal Data Protection Act 2010 (PDPA).",
+        ],
+      },
+      {
+        heading: "What we collect",
+        body: [
+          "When you submit the contact form, we collect your name, company, email address, WhatsApp number (if provided), the service you are interested in and your message.",
+          "Our hosting provider may also process technical data such as IP address and browser type for security and to prevent abuse. We do not use advertising or tracking cookies.",
+        ],
+      },
+      {
+        heading: "Why we collect it",
+        body: [
+          "We use your data only to respond to your enquiry, arrange and deliver the free AI audit or services you request, and keep a record of our correspondence.",
+          "We do not sell your data or use it for unrelated marketing.",
+        ],
+      },
+      {
+        heading: "Who we share it with",
+        body: [
+          "Form submissions are delivered to our inbox through an email service provider (Resend) and the site is hosted on Vercel. These providers may process data outside Malaysia under their own security and privacy commitments.",
+          "If your enquiry concerns training, we may share it with our sister company Codencode Academy so they can respond, with your agreement.",
+        ],
+      },
+      {
+        heading: "How long we keep it",
+        body: [
+          "We keep enquiry data for as long as needed to respond and for up to 24 months afterwards, unless you become a client, in which case it is kept for the duration of our engagement and any legal retention period.",
+        ],
+      },
+      {
+        heading: "Your rights",
+        body: [
+          "Under the PDPA you may request access to, or correction of, your personal data, and you may withdraw consent or ask us to stop processing it. To do so, email hello@cncintelligence.my. We will respond within 21 days.",
+        ],
+      },
+      {
+        heading: "Security",
+        body: [
+          "We take reasonable technical and organisational measures to protect your data, including encrypted connections (HTTPS) and limited access to enquiry records.",
+        ],
+      },
+      {
+        heading: "Changes",
+        body: [
+          "We may update this policy from time to time. The latest version will always be on this page.",
+        ],
+      },
+    ],
+    back: "Back to home",
+  },
+
+  notFound: {
+    code: "404",
+    title: "This page could not be found.",
+    text: "The link may be broken or the page may have moved.",
+    cta: "Back to home",
+  },
+};
+
+export type SiteContent = typeof en;
+
+export const content: Record<Locale, SiteContent> = { en };
+
+export function getContent(locale: Locale = defaultLocale): SiteContent {
+  return content[locale];
+}

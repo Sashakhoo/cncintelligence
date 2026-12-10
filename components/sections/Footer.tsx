@@ -1,0 +1,83 @@
+import Link from "next/link";
+import type { SiteContent } from "@/content/site";
+import { brand } from "@/content/site";
+import { Logo } from "@/components/ui/Logo";
+
+type FooterProps = {
+  footer: SiteContent["footer"];
+  nav: SiteContent["nav"];
+  a11y: SiteContent["a11y"];
+};
+
+export function Footer({ footer, nav, a11y }: FooterProps) {
+  const year = new Date().getFullYear();
+  const linkCls = "text-muted hover:text-fg inline-flex min-h-10 items-center transition-colors";
+  return (
+    <footer className="border-line bg-panel relative border-t">
+      <div
+        aria-hidden="true"
+        className="spectrum-line absolute inset-x-0 -top-px h-px opacity-70"
+      />
+      <div className="container-site grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1fr]">
+        <div>
+          <Logo label={a11y.home} />
+          <p className="text-muted mt-4 max-w-sm leading-relaxed">{footer.tagline}</p>
+          <address className="text-muted mt-3 text-sm not-italic">
+            {brand.city}, Malaysia · {footer.serviceAreas}
+          </address>
+        </div>
+        <nav aria-label={footer.linksTitle}>
+          <h2 className="text-fg mb-3 font-mono text-xs tracking-[0.14em] uppercase">
+            {footer.linksTitle}
+          </h2>
+          <ul>
+            {nav.links.map((l) => (
+              <li key={l.href}>
+                <Link href={`/${l.href}`} className={linkCls}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/#faq" className={linkCls}>
+                {footer.faq}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <div>
+          <h2 className="text-fg mb-3 font-mono text-xs tracking-[0.14em] uppercase">
+            {footer.companyTitle}
+          </h2>
+          <ul>
+            <li>
+              <Link href="/#contact" className={linkCls}>
+                {nav.cta.label}
+              </Link>
+            </li>
+            <li>
+              <a href={`mailto:${brand.email}`} className={linkCls}>
+                {brand.email}
+              </a>
+            </li>
+            <li>
+              <a href={brand.academy.url} target="_blank" rel="noopener" className={linkCls}>
+                {footer.academy} · codencode.my
+              </a>
+            </li>
+            <li>
+              <Link href="/privacy" className={linkCls}>
+                {footer.privacy}
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-line border-t">
+        <p className="container-site text-muted py-6 font-mono text-xs">
+          © {year} {footer.copyright}
+        </p>
+      </div>
+    </footer>
+  );
+}

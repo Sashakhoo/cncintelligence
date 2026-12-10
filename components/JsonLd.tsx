@@ -1,0 +1,121 @@
+import { brand, getContent } from "@/content/site";
+import { siteUrl } from "@/lib/site";
+
+/** Structured data for search and answer engines: Organization, ProfessionalService, WebSite, FAQPage. */
+export function JsonLd() {
+  const t = getContent();
+  const orgId = `${siteUrl}/#organization`;
+  const address = {
+    "@type": "PostalAddress",
+    addressLocality: brand.city,
+    addressRegion: brand.region,
+    addressCountry: brand.country,
+  };
+  const areaServed = [
+    ...brand.areaServed.countries.map((c) => ({
+      "@type": "Country",
+      name: c.name,
+      identifier: c.code,
+    })),
+    ...brand.areaServed.cities.map((name) => ({ "@type": "City", name })),
+  ];
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": orgId,
+        name: brand.name,
+        alternateName: [`${brand.name} by ${brand.parent}`, "CNC AI"],
+        url: siteUrl,
+        logo: { "@type": "ImageObject", url: `${siteUrl}/icon.svg` },
+        email: brand.email,
+        description: t.meta.description,
+        address,
+        areaServed,
+        knowsLanguage: ["en", "zh", "ms"],
+        parentOrganization: { "@type": "Organization", name: brand.parent },
+        subOrganization: {
+          "@type": "EducationalOrganization",
+          name: brand.academy.name,
+          url: brand.academy.url,
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: brand.email,
+          areaServed: brand.areaServed.countries.map((c) => c.code),
+          availableLanguage: brand.languages,
+        },
+        sameAs: [brand.academy.url],
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": `${siteUrl}/#service`,
+        name: brand.name,
+        description: t.meta.description,
+        url: siteUrl,
+        email: brand.email,
+        image: `${siteUrl}/opengraph-image`,
+        address,
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: brand.geo.latitude,
+          longitude: brand.geo.longitude,
+        },
+        areaServed,
+        knowsLanguage: ["en", "zh", "ms"],
+        parentOrganization: { "@id": orgId },
+        knowsAbout: [
+          "Artificial intelligence",
+          "AI agents",
+          "Business process automation",
+          "WhatsApp automation",
+          "n8n",
+          "Document AI",
+          "Chatbots",
+          "Data integration",
+          "Dashboards",
+          "HRD Corp training",
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "AI development & consulting services",
+          itemListElement: t.services.items.map((s) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: s.title,
+              description: `${s.summary} Includes: ${s.bullets.join(", ")}.`,
+              provider: { "@id": orgId },
+              areaServed,
+            },
+          })),
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: brand.name,
+        inLanguage: "en",
+        publisher: { "@id": orgId },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${siteUrl}/#faq`,
+        mainEntity: t.faq.items.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
