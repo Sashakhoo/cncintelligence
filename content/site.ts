@@ -97,7 +97,7 @@ const en = {
     lead: "We help businesses solve complex operational challenges through AI consulting, custom software development, intelligent automation and system integration. From strategy to deployment, we build technology around the way your business works.",
     primaryCta: { label: "Book a Free AI Consultation", href: "#free-audit" },
     secondaryCta: { label: "Explore Our Services", href: "#services" },
-    trust: "Based in Johor Bahru · Serving Malaysia & Singapore",
+    trust: "Johor Bahru's No. 1 AI Development & Consulting Company · Serving Malaysia & Singapore",
     selfCheck: { label: "Or take the 2-minute AI readiness check", href: "/ai-adoption-check" },
     /** Caption on the line under the hero frame. */
     caption: "Illustrative: an AI agent at work",
@@ -213,7 +213,7 @@ const en = {
 
   services: {
     eyebrow: "What we do",
-    title: "Johor Bahru's AI development & consulting company",
+    title: "Johor Bahru's No. 1 AI development & consulting company",
     intro:
       "From the first conversation to a system your team relies on every day. Each engagement is scoped after discovery.",
     more: "Learn more",
