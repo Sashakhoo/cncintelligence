@@ -328,15 +328,11 @@ function TypedLog({ lines }: { lines: DiagramContent["log"] }) {
         {full.map((line, i) => {
           const shown = Math.max(0, Math.min(line.length, remaining));
           remaining -= line.length;
-          const active = shown > 0 && (shown < line.length || i === full.length - 1);
           const isArrow = lines[i]?.mark === "→";
           return (
             <li key={i} className="relative">
               {/* Ghost text reserves the final height so nothing shifts while typing */}
-              <span className="invisible">
-                {line}
-                <span className="ml-0.5 inline-block w-[7px]" />
-              </span>
+              <span className="invisible">{line}</span>
               <span className="absolute inset-0">
                 <span className={isArrow ? "text-sky" : "text-fg"}>
                   <span className={isArrow ? "text-sky" : "text-lime"}>
@@ -344,9 +340,6 @@ function TypedLog({ lines }: { lines: DiagramContent["log"] }) {
                   </span>
                   <Highlight text={line.slice(1, shown)} />
                 </span>
-                {active && (
-                  <span className="caret bg-mint ml-0.5 inline-block h-3.5 w-[7px] align-middle" />
-                )}
               </span>
             </li>
           );

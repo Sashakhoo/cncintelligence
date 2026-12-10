@@ -40,11 +40,11 @@ export function Hero({ hero }: { hero: SiteContent["hero"] }) {
           </a>
           <h1
             id="hero-title"
-            className="slide-in mt-6 text-[2.5rem] leading-[1.05] font-semibold sm:text-5xl lg:text-[3.6rem]"
+            className="mt-6 text-[2.5rem] leading-[1.05] font-semibold sm:text-5xl lg:text-[3.6rem]"
           >
             <Title text={hero.title} highlight={hero.titleHighlight} />
           </h1>
-          <p className="slide-in text-muted mt-6 max-w-xl text-lg leading-relaxed">{hero.lead}</p>
+          <p className="text-muted mt-6 max-w-xl text-lg leading-relaxed">{hero.lead}</p>
           <div className="rise-in mt-9 flex flex-col gap-3 sm:flex-row" style={delay("0.25s")}>
             <LinkButton href={hero.primaryCta.href} size="lg">
               {hero.primaryCta.label}
