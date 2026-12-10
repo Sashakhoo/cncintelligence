@@ -41,8 +41,10 @@ export function GET() {
         `- **${i.label}**${i.real ? " (real project)" : ""}: ${i.problem} ${i.real ? "We proposed" : "We'd propose"}: ${i.solution}`,
     ),
     "",
-    `## Products (${t.products.badge.toLowerCase()})`,
-    ...t.products.items.map((p) => `- **${p.title}**: ${p.text}`),
+    "## Products",
+    ...t.products.items.map(
+      (p) => `- **${p.title}** (${p.status.toLowerCase()}): ${p.tagline} ${p.text}`,
+    ),
     "",
     "## Training",
     ...t.training.body,

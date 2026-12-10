@@ -519,3 +519,12 @@
     display: none;
   }
 }
+
+@keyframes scan {
+  from {
+    top: -1.5rem;
+  }
+  to {
+    top: 100%;
+  }
+}

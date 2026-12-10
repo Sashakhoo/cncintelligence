@@ -438,20 +438,223 @@ const en = {
     eyebrow: "Products",
     title: "Things we're building",
     intro:
-      "Alongside client work, we are building focused products from patterns we see again and again.",
+      "Alongside client work, we're turning the problems we see again and again into products. Both are in development, and early users help shape them.",
     badge: "In development",
+    demoNote: "Illustrative example, not real companies or data",
+    featuresLabel: "What it does",
     items: [
       {
-        icon: "radar",
-        title: "AI Tracking Agent",
-        text: "An AI risk-tracking layer for manufacturing, construction and interior design that follows production, materials and site progress and warns you before a delay becomes a loss.",
-      },
-      {
+        id: "leads",
         icon: "target",
         title: "Lead Intelligence",
-        text: "A prospecting CRM that finds, scores and tracks corporate leads.",
+        /** Shown above the title. Change to e.g. "Available now" once it's ready. */
+        status: "In development",
+        tagline: "Your next customers, found, scored and ready to contact.",
+        text: "Tell it who you sell to. Every day it searches public business sources for companies that match, collects their published business contact details, and tells you who to call first and why. No more buying stale lists or spending Monday mornings on Google.",
+        features: [
+          {
+            icon: "search",
+            title: "Finds leads on its own",
+            text: "Describe your ideal customer by industry, state and size. It scans business directories, company websites, map listings and job posts for matches, daily.",
+          },
+          {
+            icon: "addressBook",
+            title: "Gets the contact details",
+            text: "Company phone, business email, website and address, plus the decision-maker's name and role where they're published.",
+          },
+          {
+            icon: "gauge",
+            title: "Scores every lead, with reasons",
+            text: "A fit score you can read: hiring admin staff, opening a new branch, a website that still says 2019. Call the hottest first.",
+          },
+          {
+            icon: "messages",
+            title: "Writes the first message",
+            text: "A personalised WhatsApp or email opener in English, Bahasa Malaysia or Mandarin. Nothing is sent until you approve it.",
+          },
+          {
+            icon: "kanban",
+            title: "Tracks every follow-up",
+            text: "New, contacted, replied, meeting, won. Reminders on WhatsApp so no lead goes cold.",
+          },
+          {
+            icon: "shield",
+            title: "Built with PDPA in mind",
+            text: "Published business contacts only, with a record of where each one came from and an easy way to remove anyone.",
+          },
+        ],
+        cta: "Ask about early access to Lead Intelligence",
+      },
+      {
+        id: "tracking",
+        icon: "radar",
+        title: "AI Tracking Agent",
+        /** Shown above the title. Change to e.g. "Available now" once it's ready. */
+        status: "In development",
+        tagline: "Know a job is slipping while there's still time to fix it.",
+        text: "For manufacturing, construction and interior design. It follows every job from order to handover: production steps, materials and site progress. When something falls behind, it tells the right person on WhatsApp before the delay becomes a loss.",
+        features: [
+          {
+            icon: "brandWhatsapp",
+            title: "Reads updates where they happen",
+            text: "Site photos and messages in WhatsApp groups, Excel trackers and orders in your accounting system. Nobody fills in a new app.",
+          },
+          {
+            icon: "timeline",
+            title: "Compares against the plan",
+            text: "Each job has its steps and dates. The agent knows what should be done by today, and what actually is.",
+          },
+          {
+            icon: "alert",
+            title: "Spots risk early",
+            text: "Materials not ordered in time, a step running late, a supplier gone quiet: flagged days before they hit the handover date.",
+          },
+          {
+            icon: "bell",
+            title: "Alerts the right person",
+            text: "A WhatsApp message to the purchaser, supervisor or boss, with what's wrong and the suggested next step.",
+          },
+          {
+            icon: "report",
+            title: "A daily summary for the boss",
+            text: "Every evening: jobs on track, jobs at risk, and what needs a decision tomorrow.",
+          },
+        ],
+        cta: "Ask about early access to the AI Tracking Agent",
+      },
+      {
+        id: "receipts",
+        icon: "receipt",
+        title: "Receipt Bot",
+        /** Shown above the title. Change to e.g. "Available now" once it's ready. */
+        status: "In development",
+        tagline: "Snap a receipt on Telegram. It's already in your books.",
+        text: "No more shoeboxes of faded receipts at month end. Staff send a photo to a Telegram bot. AI reads it, sorts it and saves it to your expense sheet or accounting system, with the original image kept for audit.",
+        features: [
+          {
+            icon: "brandTelegram",
+            title: "Works in Telegram",
+            text: "Nothing new to install. Staff snap a photo or forward a PDF invoice to the bot, from anywhere.",
+          },
+          {
+            icon: "receipt",
+            title: "Reads every field",
+            text: "Supplier, date, receipt number, amount, SST and payment method, from printed, handwritten or e-invoice receipts in English, BM or Chinese.",
+          },
+          {
+            icon: "database",
+            title: "Files it for you",
+            text: "Sorted into your expense categories and saved to Google Sheets, Excel or your accounting system, with the image linked.",
+          },
+          {
+            icon: "alert",
+            title: "Catches problems",
+            text: "Duplicate receipts, blurry photos and amounts over a claim limit are flagged and sent back to the right person.",
+          },
+          {
+            icon: "report",
+            title: "Month end in one message",
+            text: "Type /summary to get spending by category, by staff member or by project, ready for your accountant.",
+          },
+        ],
+        cta: "Ask about early access to Receipt Bot",
       },
     ],
+    /** Sample data for the live demos. Fictional, and labelled as such on the page. */
+    leadDemo: {
+      title: "Lead Intelligence",
+      search: "Manufacturers · Johor · 20–200 staff",
+      found: "leads found today",
+      leads: [
+        {
+          name: "Precision parts maker",
+          place: "Senai",
+          score: 92,
+          signal: "Hiring 3 admin staff",
+          phone: "+60 7-5•• ••••",
+          email: "sales@••••.my",
+          person: "Operations Director",
+        },
+        {
+          name: "Furniture exporter",
+          place: "Muar",
+          score: 86,
+          signal: "New warehouse opening",
+          phone: "+60 6-9•• ••••",
+          email: "info@••••.com.my",
+          person: "Managing Director",
+        },
+        {
+          name: "Packaging plant",
+          place: "Pasir Gudang",
+          score: 74,
+          signal: "Website last updated 2019",
+          phone: "+60 7-2•• ••••",
+          email: "admin@••••.my",
+          person: "Purchasing Manager",
+        },
+        {
+          name: "Construction firm",
+          place: "Iskandar Puteri",
+          score: 63,
+          signal: "Posted 2 new tenders",
+          phone: "+60 7-3•• ••••",
+          email: "enquiry@••••.my",
+          person: "Project Manager",
+        },
+      ],
+      draftLabel: "Draft opener · waiting for your approval",
+      draft:
+        "Hi Mr Tan, saw you're hiring admin staff in Senai. We help manufacturers cut order and invoice data entry with AI. Worth a 15-minute chat this week?",
+    },
+    trackDemo: {
+      title: "AI Tracking Agent",
+      today: "Today · Day 38",
+      jobs: [
+        { name: "Furnace build F-12", step: "Assembly", progress: 82, plan: 84, status: "ok" },
+        {
+          name: "Condo fit-out, Level 7",
+          step: "Glass panels",
+          progress: 40,
+          plan: 65,
+          status: "risk",
+        },
+        { name: "Sofa order, 25 sets", step: "Upholstery", progress: 70, plan: 72, status: "ok" },
+        {
+          name: "Warehouse racking",
+          step: "Steel delivery",
+          progress: 30,
+          plan: 50,
+          status: "watch",
+        },
+      ],
+      statusLabels: { ok: "On track", watch: "Watch", risk: "At risk" },
+      alertTitle: "Alert sent on WhatsApp",
+      alertTo: "To: Site supervisor, Purchasing",
+      alert:
+        "Glass panels for Level 7 aren't ordered yet. Order by Friday or installation slips about 6 days past handover.",
+    },
+    receiptDemo: {
+      title: "Receipt Bot",
+      status: "bot · online",
+      photo: "receipt.jpg",
+      reading: "Reading receipt…",
+      fields: [
+        { label: "Supplier", value: "Hardware shop, Skudai" },
+        { label: "Date", value: "12 Dec 2026" },
+        { label: "Total", value: "RM 486.50" },
+        { label: "SST", value: "RM 27.54" },
+        { label: "Category", value: "Site materials" },
+      ],
+      saved: "Saved to Expenses · Dec 2026 · row 214",
+      command: "/summary",
+      summaryTitle: "December so far",
+      summary: [
+        { label: "Site materials", value: 4820, display: "RM 4,820" },
+        { label: "Fuel & toll", value: 1310, display: "RM 1,310" },
+        { label: "Meals", value: 640, display: "RM 640" },
+      ],
+    },
     interest: "Interested in early access? Message us on WhatsApp.",
   },
 

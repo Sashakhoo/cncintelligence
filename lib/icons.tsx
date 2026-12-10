@@ -1,6 +1,15 @@
 import {
+  IconAddressBook,
+  IconAlertTriangle,
+  IconBellRinging,
+  IconGauge,
+  IconLayoutKanban,
+  IconReportAnalytics,
+  IconShieldCheck,
+  IconTimeline,
   IconBolt,
   IconBook,
+  IconBrandTelegram,
   IconBrandWhatsapp,
   IconBriefcase,
   IconBuildingFactory2,
@@ -29,8 +38,17 @@ import {
 
 /** Icon keys referenced from content/site.ts */
 const icons: Record<string, Icon> = {
+  addressBook: IconAddressBook,
+  alert: IconAlertTriangle,
+  bell: IconBellRinging,
+  gauge: IconGauge,
+  kanban: IconLayoutKanban,
+  report: IconReportAnalytics,
+  shield: IconShieldCheck,
+  timeline: IconTimeline,
   bolt: IconBolt,
   book: IconBook,
+  brandTelegram: IconBrandTelegram,
   brandWhatsapp: IconBrandWhatsapp,
   briefcase: IconBriefcase,
   building: IconBuildingFactory2,
