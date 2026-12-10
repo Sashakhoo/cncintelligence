@@ -119,7 +119,7 @@ export default async function LandingPageRoute({ params }: Props) {
           </nav>
           <div className="max-w-3xl">
             <Eyebrow>{page.eyebrow}</Eyebrow>
-            <h1 className="text-4xl leading-[1.08] font-semibold md:text-[3.4rem]">{page.h1}</h1>
+            <h1 className="text-5xl leading-none md:text-[4.5rem]">{page.h1}</h1>
             {page.intro.map((p) => (
               <p key={p} className="text-muted mt-5 text-lg leading-relaxed">
                 {p}
@@ -135,7 +135,7 @@ export default async function LandingPageRoute({ params }: Props) {
 
         <section className="border-line bg-panel border-y py-16 md:py-20">
           <div className="container-site">
-            <h2 className="text-3xl font-semibold">{page.highlightsTitle}</h2>
+            <h2 className="text-4xl md:text-5xl">{page.highlightsTitle}</h2>
             <ul className="mt-8 grid gap-x-14 md:grid-cols-2">
               {page.highlights.map((h) => (
                 <li key={h.title} className="border-line flex gap-3 border-t py-6">
@@ -156,7 +156,7 @@ export default async function LandingPageRoute({ params }: Props) {
 
         <section className="container-site py-16 md:py-20">
           <div className="max-w-3xl">
-            <h2 className="text-3xl font-semibold">{page.bodyTitle}</h2>
+            <h2 className="text-4xl md:text-5xl">{page.bodyTitle}</h2>
             {page.body.map((p) => (
               <p key={p} className="text-muted mt-4 text-lg leading-relaxed">
                 {p}
@@ -164,7 +164,7 @@ export default async function LandingPageRoute({ params }: Props) {
             ))}
           </div>
 
-          <h2 className="mt-16 text-3xl font-semibold">Frequently asked questions</h2>
+          <h2 className="mt-16 text-4xl md:text-5xl">Frequently asked questions</h2>
           <dl className="mt-6 max-w-3xl">
             {page.faq.map((f) => (
               <div key={f.q} className="border-line border-t py-5">
@@ -175,7 +175,7 @@ export default async function LandingPageRoute({ params }: Props) {
           </dl>
 
           <div className="bg-panel mt-16 rounded-[22px] border-2 border-[#ffc857] p-7 sm:p-10">
-            <h2 className="text-3xl font-semibold">{page.ctaTitle}</h2>
+            <h2 className="text-4xl md:text-5xl">{page.ctaTitle}</h2>
             <p className="text-muted mt-3 text-lg">{page.ctaText}</p>
             <LinkButton href={href} external size="lg" className="mt-6">
               {hasWhatsapp && <IconBrandWhatsapp size={20} aria-hidden="true" />}

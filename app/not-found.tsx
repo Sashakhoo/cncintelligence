@@ -26,7 +26,7 @@ export default function NotFound() {
         <div className="p-7 sm:p-9">
           <Logo label={t.a11y.home} />
           <p className="text-mint mt-8 font-mono text-6xl font-bold">{t.notFound.code}</p>
-          <h1 className="mt-3 text-2xl font-semibold">{t.notFound.title}</h1>
+          <h1 className="mt-3 text-4xl">{t.notFound.title}</h1>
           <p className="text-muted mt-2">{t.notFound.text}</p>
           <LinkButton href="/" size="lg" className="mt-8">
             <IconArrowLeft size={18} aria-hidden="true" />

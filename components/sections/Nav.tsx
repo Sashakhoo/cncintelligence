@@ -167,7 +167,7 @@ export function Nav({ nav, a11y }: NavProps) {
                 <a
                   href={link.href}
                   onClick={close}
-                  className="font-display flex min-h-14 items-center text-xl font-medium"
+                  className="font-display flex min-h-14 items-center text-3xl"
                 >
                   {link.label}
                 </a>

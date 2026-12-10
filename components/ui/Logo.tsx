@@ -25,7 +25,7 @@ export function Logo({ label, className }: { label: string; className?: string }
       className={cn("inline-flex min-h-11 items-center gap-2.5 rounded-md", className)}
     >
       <LogoMark />
-      <span className="font-display text-[17px] font-semibold tracking-tight whitespace-nowrap">
+      <span className="font-sans text-[17px] font-semibold tracking-tight whitespace-nowrap">
         {brand.short} <span className="text-mint">{brand.accent}</span>
       </span>
     </Link>

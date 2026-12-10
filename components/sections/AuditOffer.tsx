@@ -13,7 +13,7 @@ export function AuditOffer({ audit }: { audit: SiteContent["audit"] }) {
     whatsappLink(audit.message) ??
     `mailto:${brand.email}?subject=${encodeURIComponent("Free AI audit")}&body=${encodeURIComponent(audit.message)}`;
   const hasWhatsapp = href.startsWith("https://wa.me");
-  const label = "text-muted text-sm font-semibold";
+  const label = "label-mono text-muted";
 
   return (
     <section
@@ -24,26 +24,27 @@ export function AuditOffer({ audit }: { audit: SiteContent["audit"] }) {
     >
       <div className="container-site">
         <Reveal>
-          <div className="bg-panel rounded-[22px] border-2 border-[#ffc857] p-6 sm:p-10 lg:p-14">
+          <div className="bg-panel/80 rounded-[var(--radius-card)] border border-[#d9a441] p-6 shadow-[0_24px_60px_-40px_#17212b55] sm:p-10 lg:p-14">
             <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
               <div>
-                <Eyebrow>{audit.eyebrow}</Eyebrow>
+                <Eyebrow align="start">{audit.eyebrow}</Eyebrow>
                 <h2
                   id="free-audit-title"
-                  className="font-display text-[3.4rem] leading-[0.92] font-bold tracking-tight sm:text-7xl lg:text-[6.2rem]"
+                  className="text-[4rem] leading-[0.9] tracking-[-0.035em] sm:text-[6rem] lg:text-[7.5rem]"
                 >
-                  <span className="text-amber block">FREE</span>
-                  <span className="block">AI AUDIT</span>
+                  <em className="text-amber block">Free</em>
+                  <span className="block">AI audit</span>
                 </h2>
                 <p className="text-muted mt-6 max-w-lg text-lg leading-relaxed sm:text-xl">
                   {audit.subtitle}
                 </p>
 
-                <div className="mt-8 flex items-center gap-4">
-                  <span className="border-amber text-amber inline-flex size-24 shrink-0 -rotate-6 items-center justify-center rounded-full border-[3px] text-2xl font-bold sm:size-28 sm:text-3xl">
-                    {audit.badge}
-                  </span>
-                  <p className="font-medium">{audit.badgeNote}</p>
+                <div className="border-line mt-8 flex items-end gap-5 border-t pt-6">
+                  <p className="font-display text-fg text-[5rem] leading-[0.8] tracking-[-0.04em]">
+                    {audit.badge.replace(/^RM\s*/, "")}
+                    <span className="text-muted ml-1 text-2xl">RM</span>
+                  </p>
+                  <p className="text-muted pb-1 font-medium">{audit.badgeNote}</p>
                 </div>
 
                 <LinkButton
@@ -81,7 +82,7 @@ export function AuditOffer({ audit }: { audit: SiteContent["audit"] }) {
                 <ol className="mt-4 grid gap-2.5">
                   {audit.steps.map((step, i) => (
                     <li key={step} className="flex items-center gap-3">
-                      <span className="border-line inline-flex size-7 shrink-0 items-center justify-center rounded-full border text-sm font-semibold">
+                      <span className="border-line label-mono inline-flex size-7 shrink-0 items-center justify-center rounded-[3px] border">
                         {i + 1}
                       </span>
                       <span>{step}</span>

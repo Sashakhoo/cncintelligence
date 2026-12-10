@@ -9,7 +9,7 @@ export function Products({ products }: { products: SiteContent["products"] }) {
         {products.items.map((p, i) => (
           <Reveal as="li" key={p.title} delay={i * 0.08} className="h-full">
             <article className="border-line bg-panel flex h-full flex-col rounded-[var(--radius-card)] border p-7 md:p-8">
-              <p className="text-amber text-sm font-medium">{products.badge}</p>
+              <p className="label-mono text-amber">{products.badge}</p>
               <h3 className="mt-3 text-2xl font-semibold">{p.title}</h3>
               <p className="text-muted mt-3 text-[17px] leading-relaxed">{p.text}</p>
             </article>

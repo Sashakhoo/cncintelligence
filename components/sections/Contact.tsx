@@ -19,7 +19,13 @@ export function Contact({ contact }: { contact: SiteContent["contact"] }) {
   const linkFor = (message: string) => whatsappLink(message) ?? mailto(message);
 
   return (
-    <Section id="contact" eyebrow={contact.eyebrow} title={contact.title} intro={contact.intro}>
+    <Section
+      id="contact"
+      tone="navy"
+      eyebrow={contact.eyebrow}
+      title={contact.title}
+      intro={contact.intro}
+    >
       <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
         <Reveal>
           <div className="border-line bg-panel shadow-deep rounded-[var(--radius-card)] border p-5 sm:p-7">

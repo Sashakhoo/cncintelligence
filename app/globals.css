@@ -3,14 +3,14 @@
 /* Design tokens — change brand colours here. */
 @theme static {
   /* Light theme. Text colours keep at least 4.5:1 contrast on white. */
-  --color-bg: #ffffff;
-  --color-panel: #f5f8f7;
-  --color-panel-2: #ecf1ef;
-  --color-line: #dde5e2;
-  --color-fg: #0f1a19;
-  --color-muted: #52605d;
-  --color-mint: #00806a;
-  --color-mint-tint: #00806a14;
+  --color-bg: #eceef0;
+  --color-panel: #f7f8f9;
+  --color-panel-2: #e3e7ea;
+  --color-line: #cdd4da;
+  --color-fg: #17212b;
+  --color-muted: #4d5966;
+  --color-mint: #00705d;
+  --color-mint-tint: #00705d14;
   --color-on-mint: #ffffff;
   --color-danger: #c53030;
 
@@ -22,11 +22,11 @@
   --color-orange: #c2410c;
 
   --font-sans: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-card: 14px;
-  --radius-control: 10px;
+  --radius-card: 6px;
+  --radius-control: 4px;
 
   --shadow-deep: 0 1px 2px #0f1a190f, 0 16px 40px -20px #0f1a1940;
   --shadow-glow: 0 0 0 1px #00806a33, 0 12px 32px -14px #00806a55;
@@ -44,6 +44,8 @@
 
   body {
     background-color: var(--color-bg);
+    /* Fine paper grain over the cool grey. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     color: var(--color-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -52,11 +54,18 @@
   }
 
   h1,
-  h2,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
   h3,
   h4 {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
@@ -266,7 +275,6 @@
   animation-delay: var(--d, 0s);
 }
 
-
 /* Mobile drawer */
 @keyframes drawer-in {
   from {
@@ -367,6 +375,57 @@
 }
 
 /* Free AI audit: announcement bar, gradient frame and stamp */
+
+/* Serif section headline. */
+@utility heading-section {
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  line-height: 1;
+}
+
+/* Small uppercase mono label used for captions, tags and meta. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Caption sitting on a hairline: ——— TEXT ——— */
+@utility rule-caption {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  &::before,
+  &::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--color-line);
+  }
+}
+
+/* Deep navy band for the story sections. */
+.theme-navy {
+  --color-bg: #172331;
+  --color-panel: #1c2a3a;
+  --color-panel-2: #223244;
+  --color-line: #33475c;
+  --color-fg: #e6ecf1;
+  --color-muted: #a3b2c0;
+  --color-mint: #4fd8bb;
+  --color-mint-tint: #4fd8bb1f;
+  --color-on-mint: #06231d;
+  --color-sky: #6cc6ee;
+  --color-amber: #f2c063;
+  --color-coral: #ff8f98;
+  --color-lime: #b3df7a;
+  --color-orange: #ffab6e;
+  background-color: var(--color-bg);
+  background-image: radial-gradient(ellipse 70% 50% at 50% 0%, #2a3e55 0%, transparent 70%);
+  color: var(--color-fg);
+  color-scheme: dark;
+}
 
 /* Dark island: the hero "app window" keeps the original dark IDE palette. */
 .theme-dark {

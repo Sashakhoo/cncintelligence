@@ -10,11 +10,11 @@ import { Section } from "@/components/ui/Section";
 export function Faq({ faq }: { faq: SiteContent["faq"] }) {
   return (
     <Section id="faq" eyebrow={faq.eyebrow} title={faq.title} intro={faq.intro}>
-      <Reveal className="border-line divide-line bg-panel max-w-3xl divide-y rounded-[var(--radius-card)] border">
+      <Reveal className="border-line divide-line bg-panel mx-auto max-w-3xl divide-y rounded-[var(--radius-card)] border">
         {faq.items.map((item, i) => (
           <details key={item.q} className="group" open={i === 0}>
             <summary className="hover:text-mint flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors sm:px-6 [&::-webkit-details-marker]:hidden">
-              <h3 className="font-display text-[17px] font-medium">{item.q}</h3>
+              <h3 className="text-[17px] font-medium">{item.q}</h3>
               <IconPlus
                 size={20}
                 aria-hidden="true"

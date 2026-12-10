@@ -96,6 +96,15 @@ const en = {
     lead: "We're a small team in Johor Bahru. We build practical AI tools that read your WhatsApp orders, supplier invoices and Excel sheets, put the data where it belongs (AutoCount, SQL Account, Google Sheets), and tell you when something needs attention. Then we train your staff to run them.",
     primaryCta: { label: "Claim your FREE AI audit", href: "#free-audit" },
     secondaryCta: { label: "See services", href: "#services" },
+    /** Caption on the line under the hero frame. */
+    caption: "Practical AI for Malaysian and Singapore businesses",
+    /** Corner notes around the hero diagram. Facts about the offer only, never invented stats. */
+    facts: [
+      { value: "RM 0", label: "AI audit, no obligation" },
+      { value: "45 min", label: "online or at your office" },
+      { value: "3 days", label: "to your written report" },
+      { value: "MY + SG", label: "all states, plus Singapore" },
+    ],
     diagram: {
       windowTitle: "workflow.agent — running",
       ariaLabel:

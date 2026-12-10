@@ -33,7 +33,7 @@ export function Footer({ footer, nav, a11y }: FooterProps) {
           </address>
         </div>
         <nav aria-label={footer.linksTitle}>
-          <h2 className="text-fg mb-3 text-sm font-semibold">{footer.linksTitle}</h2>
+          <h2 className="label-mono text-muted mb-4">{footer.linksTitle}</h2>
           <ul>
             {nav.links.map((l) => (
               <li key={l.href}>
@@ -50,7 +50,7 @@ export function Footer({ footer, nav, a11y }: FooterProps) {
           </ul>
         </nav>
         <nav aria-label={footer.areasTitle}>
-          <h2 className="text-fg mb-3 text-sm font-semibold">{footer.areasTitle}</h2>
+          <h2 className="label-mono text-muted mb-4">{footer.areasTitle}</h2>
           <ul>
             {landingPages.map((p) => (
               <li key={p.slug}>
@@ -62,7 +62,7 @@ export function Footer({ footer, nav, a11y }: FooterProps) {
           </ul>
         </nav>
         <div>
-          <h2 className="text-fg mb-3 text-sm font-semibold">{footer.companyTitle}</h2>
+          <h2 className="label-mono text-muted mb-4">{footer.companyTitle}</h2>
           <ul>
             <li>
               <Link href="/#contact" className={linkCls}>

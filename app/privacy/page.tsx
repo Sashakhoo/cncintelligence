@@ -26,12 +26,12 @@ export default function PrivacyPage() {
       <Nav nav={homeNav} a11y={t.a11y} />
       <main id="main" className="container-site max-w-3xl py-16 md:py-24">
         <Eyebrow>PDPA 2010</Eyebrow>
-        <h1 className="text-4xl font-semibold md:text-5xl">{t.privacy.title}</h1>
+        <h1 className="text-5xl md:text-6xl">{t.privacy.title}</h1>
         <p className="text-muted mt-3 font-mono text-sm">{t.privacy.updated}</p>
         <div className="mt-12 space-y-10">
           {t.privacy.sections.map((s) => (
             <section key={s.heading}>
-              <h2 className="text-2xl font-semibold">{s.heading}</h2>
+              <h2 className="text-3xl">{s.heading}</h2>
               {s.body.map((p) => (
                 <p key={p} className="text-muted mt-3 text-[17px] leading-relaxed">
                   {p}

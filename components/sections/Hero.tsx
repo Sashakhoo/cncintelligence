@@ -12,40 +12,78 @@ function Title({ text, highlight }: { text: string; highlight: string }) {
   return (
     <>
       {text.slice(0, i)}
-      <span className="text-mint">{highlight}</span>
+      <em className="text-mint">{highlight}</em>
       {text.slice(i + highlight.length)}
     </>
   );
 }
 
+function Fact({
+  fact,
+  align,
+}: {
+  fact: SiteContent["hero"]["facts"][number];
+  align: "start" | "end";
+}) {
+  return (
+    <div className={align === "end" ? "text-right" : ""}>
+      <p className="label-mono text-fg">( {fact.value} )</p>
+      <p className="text-muted mt-1 text-sm">{fact.label}</p>
+    </div>
+  );
+}
+
 export function Hero({ hero }: { hero: SiteContent["hero"] }) {
+  const [a, b, c, d] = hero.facts;
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div className="container-site relative grid items-center gap-12 pt-14 pb-20 md:pt-20 md:pb-28 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
-        <div>
-          <p className="rise-in text-muted text-[15px]">{hero.tag}</p>
+      <div className="container-site flex flex-col pt-10 pb-20 md:pt-14 md:pb-28">
+        {/* Framed "exhibit": the diagram with offer facts in the corners */}
+        <div className="rise-in order-2 mt-16 md:mt-20" style={delay("0.1s")}>
+          <div className="border-line relative rounded-[var(--radius-card)] border px-4 pt-5 pb-6 sm:px-6 lg:px-8 lg:pt-7">
+            <div className="grid grid-cols-2 gap-6 lg:grid-cols-[1fr_minmax(0,40rem)_1fr] lg:gap-10">
+              <div className="flex flex-col justify-between gap-6 lg:row-span-2 lg:py-2">
+                {a && <Fact fact={a} align="start" />}
+                {c && <Fact fact={c} align="start" />}
+              </div>
+              <div className="col-span-2 row-start-2 lg:col-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                <HeroDiagram d={hero.diagram} />
+              </div>
+              <div className="col-start-2 row-start-1 flex flex-col justify-between gap-6 lg:col-start-3 lg:row-span-2 lg:py-2">
+                {b && <Fact fact={b} align="end" />}
+                {d && <Fact fact={d} align="end" />}
+              </div>
+            </div>
+            <p className="label-mono text-muted bg-bg absolute -bottom-2 left-1/2 max-w-[85%] -translate-x-1/2 truncate px-3">
+              {hero.caption}
+            </p>
+          </div>
+        </div>
+
+        <div className="order-1 mx-auto max-w-4xl text-center">
           <a
             href="#free-audit"
-            className="rise-in group mt-6 flex w-fit items-center gap-3 rounded-xl border-2 border-[#ffc857] px-4 py-2.5"
+            className="rise-in group mx-auto flex w-fit items-center gap-3 rounded-[var(--radius-control)] border border-[#d9a441] bg-[#fff6e0] px-4 py-2"
           >
-            <span className="font-display text-amber text-2xl font-bold tracking-tight sm:text-3xl">
-              {hero.offer}
-            </span>
-            <span className="text-fg hidden text-sm font-medium sm:inline">{hero.offerNote}</span>
+            <span className="label-mono text-amber font-bold">{hero.offer}</span>
+            <span className="text-fg hidden text-sm sm:inline">{hero.offerNote}</span>
             <IconArrowRight
-              size={20}
+              size={16}
               aria-hidden="true"
               className="text-amber transition-transform duration-200 group-hover:translate-x-1"
             />
           </a>
           <h1
             id="hero-title"
-            className="mt-6 text-[2.5rem] leading-[1.05] font-semibold sm:text-5xl lg:text-[3.6rem]"
+            className="mt-7 text-[clamp(2.75rem,1.4rem+5.6vw,5.75rem)] leading-[0.98] tracking-[-0.03em]"
           >
             <Title text={hero.title} highlight={hero.titleHighlight} />
           </h1>
-          <p className="text-muted mt-6 max-w-xl text-lg leading-relaxed">{hero.lead}</p>
-          <div className="rise-in mt-9 flex flex-col gap-3 sm:flex-row" style={delay("0.25s")}>
+          <p className="text-muted mx-auto mt-7 max-w-2xl text-lg leading-relaxed">{hero.lead}</p>
+          <div
+            className="rise-in mt-9 flex flex-col justify-center gap-3 sm:flex-row"
+            style={delay("0.25s")}
+          >
             <LinkButton href={hero.primaryCta.href} size="lg">
               {hero.primaryCta.label}
               <IconArrowRight
@@ -58,9 +96,6 @@ export function Hero({ hero }: { hero: SiteContent["hero"] }) {
               {hero.secondaryCta.label}
             </LinkButton>
           </div>
-        </div>
-        <div className="rise-in" style={delay("0.15s")}>
-          <HeroDiagram d={hero.diagram} />
         </div>
       </div>
     </section>

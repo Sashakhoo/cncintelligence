@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Mono, Syne } from "next/font/google";
+import { Instrument_Serif, Space_Mono, Syne } from "next/font/google";
 import type { ReactNode } from "react";
 import { brand, defaultLocale, getContent } from "@/content/site";
 import { siteUrl } from "@/lib/site";
@@ -7,7 +7,7 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import "./globals.css";
 
-/* Same typefaces as codencode.my: Syne for text and headings, Space Mono for labels. */
+/* Syne for text and Space Mono for labels (as on codencode.my); Instrument Serif for big headlines. */
 const syne = Syne({
   subsets: ["latin"],
   variable: "--font-syne",
@@ -19,6 +19,14 @@ const spaceMono = Space_Mono({
   variable: "--font-space-mono",
   display: "swap",
   weight: ["400", "700"],
+});
+
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const t = getContent();
@@ -60,7 +68,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#eceef0",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -70,7 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang={defaultLocale === "en" ? "en-MY" : defaultLocale}
-      className={`${syne.variable} ${spaceMono.variable}`}
+      className={`${syne.variable} ${spaceMono.variable} ${serif.variable}`}
     >
       <body className="min-h-dvh">
         <a

@@ -5,7 +5,7 @@ import { Reveal } from "./Reveal";
 
 type SectionProps = {
   id: string;
-  tone?: "bg" | "panel";
+  tone?: "bg" | "panel" | "navy";
   eyebrow?: string;
   title?: string;
   intro?: string;
@@ -13,7 +13,7 @@ type SectionProps = {
   className?: string;
 };
 
-/** Full-width band with a centered 1240px container and an optional heading block. */
+/** Full-width band with a centred container and an editorial, centred heading block. */
 export function Section({
   id,
   tone = "bg",
@@ -30,19 +30,20 @@ export function Section({
       aria-labelledby={title ? headingId : undefined}
       style={accentStyle(sectionAccents[id] ?? "mint")}
       className={cn(
-        "border-line relative py-20 md:py-28",
-        tone === "panel" ? "bg-panel border-y" : "bg-bg",
+        "relative py-24 md:py-32",
+        tone === "navy" && "theme-navy",
+        tone === "panel" && "border-line border-y",
         className,
       )}
     >
       <div className="container-site relative">
         {title && (
-          <Reveal className="mb-12 max-w-2xl md:mb-14">
+          <Reveal className="mx-auto mb-14 max-w-3xl text-center md:mb-20">
             {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-            <h2 id={headingId} className="text-3xl font-semibold md:text-[2.5rem] md:leading-[1.1]">
+            <h2 id={headingId} className="heading-section">
               {title}
             </h2>
-            {intro && <p className="text-muted mt-4 text-lg leading-relaxed">{intro}</p>}
+            {intro && <p className="text-muted mx-auto mt-6 text-lg leading-relaxed">{intro}</p>}
           </Reveal>
         )}
         {children}
@@ -51,6 +52,22 @@ export function Section({
   );
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="accent-text mb-3 text-sm font-semibold">{children}</p>;
+/** Small mono caption on a hairline, set above a section headline. */
+export function Eyebrow({
+  children,
+  align = "center",
+}: {
+  children: ReactNode;
+  align?: "center" | "start";
+}) {
+  return (
+    <p
+      className={cn(
+        "label-mono text-muted mb-6 max-w-none",
+        align === "center" ? "rule-caption" : "",
+      )}
+    >
+      {children}
+    </p>
+  );
 }

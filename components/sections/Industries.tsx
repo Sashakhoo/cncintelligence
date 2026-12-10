@@ -1,4 +1,5 @@
 import type { SiteContent } from "@/content/site";
+import { getIcon } from "@/lib/icons";
 import { Photo, photoExists } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -8,7 +9,6 @@ export function Industries({ industries }: { industries: SiteContent["industries
   return (
     <Section
       id="industries"
-      tone="panel"
       eyebrow={industries.eyebrow}
       title={industries.title}
       intro={industries.intro}
@@ -28,15 +28,29 @@ export function Industries({ industries }: { industries: SiteContent["industries
           ))}
         </div>
       )}
+      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {industries.items.map((item, i) => {
+          const Icon = getIcon(item.icon);
+          return (
+            <Reveal
+              as="li"
+              key={item.label}
+              delay={(i % 4) * 0.05}
+              className="border-line bg-panel/70 flex aspect-[4/3] flex-col items-center justify-between rounded-[var(--radius-card)] border p-4 text-center sm:p-6"
+            >
+              <h3 className="text-[15px] font-semibold sm:text-base">{item.label}</h3>
+              <Icon
+                size={56}
+                stroke={0.9}
+                aria-hidden="true"
+                className="text-fg/70 my-auto pt-3 sm:size-[72px]"
+              />
+            </Reveal>
+          );
+        })}
+      </ul>
       <Reveal>
-        <ul className="grid max-w-4xl gap-x-10 text-lg sm:grid-cols-2 lg:grid-cols-3">
-          {industries.items.map((item) => (
-            <li key={item.label} className="border-line border-b py-3">
-              {item.label}
-            </li>
-          ))}
-        </ul>
-        <p className="text-muted mt-8 max-w-2xl">{industries.note}</p>
+        <p className="text-muted mx-auto mt-10 max-w-2xl text-center">{industries.note}</p>
       </Reveal>
     </Section>
   );
