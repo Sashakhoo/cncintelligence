@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { SiteContent } from "@/content/site";
 import { brand } from "@/content/site";
+import { check } from "@/content/assessment";
 import { landingPages } from "@/content/landing";
 import { Logo } from "@/components/ui/Logo";
 
@@ -52,6 +53,11 @@ export function Footer({ footer, nav, a11y }: FooterProps) {
         <nav aria-label={footer.areasTitle}>
           <h2 className="label-mono text-muted mb-4">{footer.areasTitle}</h2>
           <ul>
+            <li>
+              <Link href={`/${check.slug}`} className={linkCls}>
+                AI adoption check
+              </Link>
+            </li>
             {landingPages.map((p) => (
               <li key={p.slug}>
                 <Link href={`/${p.slug}`} className={linkCls}>

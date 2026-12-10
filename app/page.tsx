@@ -10,6 +10,7 @@ import { Industries } from "@/components/sections/Industries";
 import { Nav } from "@/components/sections/Nav";
 import { Process } from "@/components/sections/Process";
 import { Products } from "@/components/sections/Products";
+import { SelfCheckBand } from "@/components/sections/SelfCheckBand";
 import { Services } from "@/components/sections/Services";
 import { TopBar } from "@/components/sections/TopBar";
 import { Training } from "@/components/sections/Training";
@@ -28,6 +29,7 @@ export default function HomePage() {
         <Process process={t.process} />
         <About about={t.about} />
         <Industries industries={t.industries} />
+        <SelfCheckBand />
         <Products products={t.products} />
         {/*
           Testimonials slot — add only real, permissioned client quotes.

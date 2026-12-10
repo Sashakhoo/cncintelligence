@@ -118,7 +118,7 @@ export default async function LandingPageRoute({ params }: Props) {
             <span aria-current="page">{page.eyebrow}</span>
           </nav>
           <div className="max-w-3xl">
-            <Eyebrow>{page.eyebrow}</Eyebrow>
+            <Eyebrow align="start">{page.eyebrow}</Eyebrow>
             <h1 className="text-5xl leading-none md:text-[4.5rem]">{page.h1}</h1>
             {page.intro.map((p) => (
               <p key={p} className="text-muted mt-5 text-lg leading-relaxed">

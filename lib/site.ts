@@ -11,3 +11,9 @@ export function whatsappLink(message?: string): string | null {
   const text = message ? `?text=${encodeURIComponent(message)}` : "";
   return `https://wa.me/${whatsappNumber}${text}`;
 }
+
+/**
+ * Where the AI adoption check posts an email request (a Google Apps Script web app URL,
+ * see docs/lead-capture.md). Empty = the email form is hidden and WhatsApp is used instead.
+ */
+export const leadEndpoint = process.env.NEXT_PUBLIC_LEAD_ENDPOINT || "";

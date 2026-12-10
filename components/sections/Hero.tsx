@@ -2,7 +2,8 @@ import { IconArrowRight } from "@tabler/icons-react";
 import type { CSSProperties } from "react";
 import type { SiteContent } from "@/content/site";
 import { LinkButton } from "@/components/ui/Button";
-import { HeroDiagram } from "./HeroDiagram";
+import { RetroComputer } from "./RetroComputer";
+import { TerminalAgent } from "./TerminalAgent";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
 
@@ -40,14 +41,20 @@ export function Hero({ hero }: { hero: SiteContent["hero"] }) {
       <div className="container-site flex flex-col pt-10 pb-20 md:pt-14 md:pb-28">
         {/* Framed "exhibit": the diagram with offer facts in the corners */}
         <div className="rise-in order-2 mt-16 md:mt-20" style={delay("0.1s")}>
-          <div className="border-line relative rounded-[var(--radius-card)] border px-4 pt-5 pb-6 sm:px-6 lg:px-8 lg:pt-7">
-            <div className="grid grid-cols-2 gap-6 lg:grid-cols-[1fr_minmax(0,40rem)_1fr] lg:gap-10">
+          <div className="border-line relative rounded-[var(--radius-card)] border bg-[radial-gradient(ellipse_55%_60%_at_50%_45%,#dbe4ee_0%,transparent_70%)] px-4 pt-6 pb-8 sm:px-6 lg:px-8 lg:pt-10 lg:pb-10">
+            <div className="grid grid-cols-2 gap-6 lg:grid-cols-[1fr_minmax(0,50rem)_1fr] lg:gap-10">
               <div className="flex flex-col justify-between gap-6 lg:row-span-2 lg:py-2">
                 {a && <Fact fact={a} align="start" />}
                 {c && <Fact fact={c} align="start" />}
               </div>
               <div className="col-span-2 row-start-2 lg:col-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-                <HeroDiagram d={hero.diagram} />
+                <RetroComputer>
+                  <TerminalAgent
+                    t={hero.terminal}
+                    label={hero.diagram.ariaLabel}
+                    caption={hero.diagram.caption}
+                  />
+                </RetroComputer>
               </div>
               <div className="col-start-2 row-start-1 flex flex-col justify-between gap-6 lg:col-start-3 lg:row-span-2 lg:py-2">
                 {b && <Fact fact={b} align="end" />}

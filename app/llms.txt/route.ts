@@ -1,5 +1,6 @@
 import { brand, getContent } from "@/content/site";
 import { siteUrl, whatsappNumber } from "@/lib/site";
+import { check } from "@/content/assessment";
 import { landingPages } from "@/content/landing";
 
 export const dynamic = "force-static";
@@ -20,6 +21,7 @@ export function GET() {
     "## Pages",
     `- [Home](${siteUrl}/): services, free AI audit, process, about, industries, products, training and FAQ`,
     ...landingPages.map((p) => `- [${p.metaTitle}](${siteUrl}/${p.slug}): ${p.description}`),
+    `- [${check.metaTitle}](${siteUrl}/${check.slug}): ${check.description}`,
     `- [Privacy policy](${siteUrl}/privacy): PDPA notice`,
     `- [Codencode Academy](${brand.academy.url}): HRD Corp registered training provider (sister company)`,
     "",

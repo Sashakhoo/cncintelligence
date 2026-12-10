@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { IconBrandWhatsapp, IconCircleCheck } from "@tabler/icons-react";
 import type { SiteContent } from "@/content/site";
 import { brand } from "@/content/site";
@@ -58,6 +59,15 @@ export function AuditOffer({ audit }: { audit: SiteContent["audit"] }) {
                   <span className="sr-only">(opens {hasWhatsapp ? "WhatsApp" : "email"})</span>
                 </LinkButton>
                 <p className="text-muted mt-3 text-sm">{audit.fineprint}</p>
+                <p className="mt-6 text-[15px]">
+                  <span className="text-muted">{audit.selfCheck.text} </span>
+                  <Link
+                    href={audit.selfCheck.href}
+                    className="hover:text-mint font-medium underline underline-offset-4"
+                  >
+                    {audit.selfCheck.label}
+                  </Link>
+                </p>
               </div>
 
               <div>

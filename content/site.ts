@@ -95,7 +95,7 @@ const en = {
     titleHighlight: "a computer can do",
     lead: "We're a small team in Johor Bahru. We build practical AI tools that read your WhatsApp orders, supplier invoices and Excel sheets, put the data where it belongs (AutoCount, SQL Account, Google Sheets), and tell you when something needs attention. Then we train your staff to run them.",
     primaryCta: { label: "Claim your FREE AI audit", href: "#free-audit" },
-    secondaryCta: { label: "See services", href: "#services" },
+    secondaryCta: { label: "Take the 2-minute AI check", href: "/ai-adoption-check" },
     /** Caption on the line under the hero frame. */
     caption: "Practical AI for Malaysian and Singapore businesses",
     /** Corner notes around the hero diagram. Facts about the offer only, never invented stats. */
@@ -105,10 +105,49 @@ const en = {
       { value: "3 days", label: "to your written report" },
       { value: "MY + SG", label: "all states, plus Singapore" },
     ],
+    /**
+     * The retro terminal on the hero computer: three example jobs that loop.
+     * stage: 0 input · 1 AI reading · 2 system · 3 people (lights the strip at the bottom).
+     * kind: cmd (prompt line) · out · ok · warn · dim.
+     */
+    terminal: {
+      title: "CNC-1 AGENT",
+      status: "ONLINE",
+      stages: ["INPUT", "AI", "SYSTEM", "PEOPLE"],
+      jobs: [
+        [
+          { kind: "cmd", stage: 0, text: "> incoming  whatsapp  +60 12-*** 4471" },
+          { kind: "out", stage: 0, text: '  "Boss, 20 ctn A4, 5 ctn tape, hantar Khamis ya"' },
+          { kind: "cmd", stage: 1, text: "> reading message ............ done" },
+          { kind: "out", stage: 1, text: "  A4 paper     20 ctn" },
+          { kind: "out", stage: 1, text: "  Tape          5 ctn" },
+          { kind: "out", stage: 1, text: "  Deliver      Thursday" },
+          { kind: "cmd", stage: 2, text: "> autocount  sales order SO-0187 created" },
+          { kind: "ok", stage: 3, text: "✓ pick list sent to warehouse" },
+        ],
+        [
+          { kind: "cmd", stage: 0, text: "> incoming  email  INV-88213.pdf" },
+          { kind: "cmd", stage: 1, text: "> reading invoice ............ done" },
+          { kind: "out", stage: 1, text: "  ABC Packaging Sdn Bhd" },
+          { kind: "out", stage: 1, text: "  Total  RM 4,812.50   due 31 Dec" },
+          { kind: "cmd", stage: 2, text: "> matching against PO-1187 ..." },
+          { kind: "warn", stage: 2, text: "! line 3 price higher than PO" },
+          { kind: "ok", stage: 3, text: "✓ purchasing alerted: check before paying" },
+        ],
+        [
+          { kind: "cmd", stage: 0, text: "> 18:00  daily summary" },
+          { kind: "cmd", stage: 1, text: "> collecting today's data ..... done" },
+          { kind: "out", stage: 2, text: "  orders    [##########..]" },
+          { kind: "out", stage: 2, text: "  invoices  [######......]" },
+          { kind: "out", stage: 2, text: "  late      [##..........]" },
+          { kind: "ok", stage: 3, text: "✓ summary sent to boss on WhatsApp" },
+        ],
+      ],
+    },
     diagram: {
       windowTitle: "workflow.agent — running",
       ariaLabel:
-        "Diagram: messages from WhatsApp, PDFs and email, and spreadsheets or ERP flow into an AI agent that reads, decides and acts, then updates a dashboard and sends an alert to a manager.",
+        "Illustration: an old computer screen where an AI agent reads a WhatsApp order, enters it into AutoCount and notifies the warehouse; checks a supplier invoice against the purchase order and alerts purchasing; and sends the boss a daily summary.",
       inputs: ["WhatsApp", "PDF / email", "Sheets / ERP"],
       core: { title: "AI agent", subtitle: "read · decide · act" },
       outputs: { dashboard: "Dashboard", alert: "Alert sent", alertSub: "to manager" },
@@ -162,6 +201,11 @@ const en = {
       "Hi CNC Intelligence, I'd like to claim a FREE AI audit for my business.\n\nCompany:\nIndustry:\nWhat takes up the most time:",
     fineprint:
       "For businesses in Malaysia and Singapore. No obligation to work with us afterwards.",
+    selfCheck: {
+      text: "Not ready to talk yet?",
+      label: "Do the free AI adoption check first",
+      href: "/ai-adoption-check",
+    },
   },
 
   services: {
@@ -499,7 +543,8 @@ const en = {
       {
         heading: "What we collect",
         body: [
-          "This website has no forms and does not ask you to type in personal data. When you contact us by WhatsApp or email, we receive what you send, such as your name, phone number or email address, company and message.",
+          "When you contact us by WhatsApp or email, we receive what you send, such as your name, phone number or email address, company and message.",
+          "If you use the AI adoption check, your answers stay in your browser. They reach us only if you choose to send your report by WhatsApp, or ask us to email it to you, in which case we receive your email address, company name (if given) and your answers.",
           "Our hosting provider may process technical data such as IP address and browser type to serve the site securely. We do not use advertising or tracking cookies.",
         ],
       },
