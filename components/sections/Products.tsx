@@ -28,7 +28,7 @@ export function Products({ products }: { products: SiteContent["products"] }) {
                   id={`product-${p.id}`}
                   className="font-display mt-4 flex items-center gap-3 text-4xl leading-none sm:gap-4 sm:text-5xl md:text-6xl"
                 >
-                  <span className="border-line bg-panel text-mint flex size-11 shrink-0 sm:size-14 items-center justify-center rounded-[var(--radius-card)] border">
+                  <span className="border-line bg-panel text-mint flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-card)] border sm:size-14">
                     <Icon size={30} stroke={1.4} aria-hidden="true" />
                   </span>
                   {p.title}
@@ -68,7 +68,10 @@ export function Products({ products }: { products: SiteContent["products"] }) {
                 </a>
               </Reveal>
 
-              <Reveal delay={0.1} className={`min-w-0 lg:sticky lg:top-28 ${i % 2 ? "lg:order-1" : ""}`}>
+              <Reveal
+                delay={0.1}
+                className={`min-w-0 lg:sticky lg:top-28 ${i % 2 ? "lg:order-1" : ""}`}
+              >
                 {p.id === "leads" ? (
                   <LeadDemo demo={products.leadDemo} note={products.demoNote} />
                 ) : p.id === "receipts" ? (
