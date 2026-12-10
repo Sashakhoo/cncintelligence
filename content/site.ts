@@ -72,6 +72,7 @@ const en = {
     links: [
       { label: "Services", href: "#services" },
       { label: "How we work", href: "#how-we-work" },
+      { label: "Clients", href: "#clients" },
       { label: "Industries", href: "#industries" },
       { label: "Training", href: "#training" },
       { label: "About", href: "#about" },
@@ -355,6 +356,73 @@ const en = {
     signoff: "Sasha",
   },
 
+  /**
+   * Real client work, from the Codencode Academy company profile.
+   * Only add a company here with its permission; never add results that weren't measured.
+   */
+  cases: {
+    eyebrow: "Client work",
+    title: "Manufacturers, distributors and growing SMEs",
+    intro:
+      "Teams we've worked with through Codencode Academy. Each project started from their real files and bottlenecks.",
+    challengeLabel: "The challenge",
+    solutionLabel: "What we did",
+    tag: "Training delivered",
+    featured: [
+      {
+        name: "Apex Industrial Supply",
+        sector: "Manufacturing · aluminium furnaces",
+        challenge: [
+          "About 20 staff, no ERP: only AutoCount and home-made Excel sheets",
+          "Stock, old prices and past customers looked up by hand for every quote",
+          "A furnace that takes 1.5 months often slipped to 2.5 months or more",
+        ],
+        solution: [
+          "Phased training: each department fixes 2–3 concrete pain points first",
+          "AI for quotations and client presentations built from past data",
+          "Project tracking so furnace builds follow the plan",
+        ],
+      },
+      {
+        name: "White Feathers",
+        sector: "Furniture export · sofa manufacturing",
+        challenge: [
+          "Container loading planned in a 2011 version of Cube IQ on Windows XP",
+          "The software doesn't load by sofa set: 25 sets ordered, only 21 fitted",
+          "Stacking rules were known only to the original R&D staff",
+        ],
+        solution: [
+          "Loading rules and SOPs written as AI Skills any staff member can use",
+          "A standalone set-based loading checker that works alongside Cube IQ",
+          "Email summaries, daily briefings and task routing to departments",
+        ],
+      },
+      {
+        name: "LVC Ecopack Sdn Bhd",
+        sector: "Packaging, manufacturing & logistics",
+        challenge: [
+          "Manual production planning and order tracking across packaging lines",
+          "Updates between sales, production and logistics lost in spreadsheets and messages",
+          "No single, timely view of order status, capacity and delivery risk",
+        ],
+        solution: [
+          "An AI automation programme designed around their own workflows",
+          "Team trained on Claude Chat, Claude Code and Cowork for real tasks",
+          "Prototype AI workflows for order tracking, updates and management reports",
+        ],
+      },
+    ],
+    allTitle: "Companies we work with",
+    all: [
+      { name: "Syspex Technologies (M) Sdn Bhd", sector: "Packaging" },
+      { name: "Apex Industrial Supply", sector: "Aluminium furnaces" },
+      { name: "White Feathers", sector: "Sofa manufacturing" },
+      { name: "LVC Ecopack Sdn Bhd", sector: "Packaging, manufacturing & logistics" },
+      { name: "Rock Powder Sdn Bhd", sector: "Mineral powder manufacturing" },
+      { name: "Mozace Jaya", sector: "Construction" },
+    ],
+  },
+
   products: {
     eyebrow: "Products",
     title: "Things we're building",
@@ -380,10 +448,34 @@ const en = {
     eyebrow: "Training",
     title: "We train your team, not just hand over a system",
     body: [
-      "Our sister company, Codencode Academy, is an HRD Corp registered training provider. That means eligible employers can claim training through HRD Corp.",
+      "Our sister company, Codencode Academy, is an HRD Corp registered training provider. Every programme starts from your team's real files, tools and bottlenecks, and each one ends with something that works.",
       "Every system we deliver comes with hands-on training for your team, in English, Mandarin or Bahasa Malaysia.",
     ],
     languages: ["English", "中文 Mandarin", "Bahasa Malaysia"],
+    /** Facts from the Codencode Academy company profile. Update the numbers there first. */
+    facts: [
+      { value: "150", label: "staff trained to date" },
+      { value: "6", label: "corporate programmes" },
+      { value: "3", label: "teaching languages" },
+    ],
+    hrd: {
+      title: "HRD Corp claimable, no upfront payment",
+      note: "For eligible Malaysian employers, subject to scheme terms and programme approval.",
+      steps: [
+        {
+          title: "We quote",
+          text: "You get a quotation, course content and trainer profile ready for your HRD Corp application.",
+        },
+        {
+          title: "You apply",
+          text: "Submit under SBL-Khas, using the documents we prepare for you.",
+        },
+        {
+          title: "We claim",
+          text: "After training, we claim the fee directly from HRD Corp.",
+        },
+      ],
+    },
     /** Photo beside the training text (public/photos/training.jpg). Hidden if the file is missing. */
     photo: {
       src: "/photos/training.jpg",
@@ -391,22 +483,79 @@ const en = {
       caption: "Hands-on, in your team's language",
       accent: "lime",
     },
-    programmesTitle: "Programmes",
+    programmesTitle: "Six programmes, each with a working deliverable",
+    leavesWith: "Your team leaves with",
     programmes: [
       {
-        icon: "briefcase",
-        title: "AI for Workplace & Productivity",
-        text: "Use AI tools safely and effectively for everyday office work.",
+        code: "CCA-001",
+        title: "AI for Workplace Productivity",
+        length: "1 day · 7 h",
+        deliverable: "AI Workplace Productivity Toolkit",
       },
       {
-        icon: "brandWhatsapp",
-        title: "WhatsApp + n8n Automation",
-        text: "Build real automations that connect WhatsApp, email and spreadsheets.",
+        code: "CCA-002",
+        title: "AI Strategy for Management & C-Suite",
+        length: "1 day · 7 h",
+        deliverable: "90-Day AI Adoption Roadmap",
       },
       {
-        icon: "code",
-        title: "Vibe Coding & Python",
-        text: "Go from idea to working script with AI-assisted coding and Python basics.",
+        code: "CCA-003",
+        title: "AI Automation & Business Process Optimisation",
+        length: "2 days · 14 h",
+        deliverable: "Automation prototype and 30-day implementation plan",
+      },
+      {
+        code: "CCA-004",
+        title: "AI Agents & Vibe Coding for Business",
+        length: "2 days · 14 h",
+        deliverable: "Functional business application prototype",
+      },
+      {
+        code: "CCA-005",
+        title: "AI for Sales & Digital Marketing",
+        length: "2 days · 14 h",
+        deliverable: "AI-assisted marketing campaign toolkit",
+      },
+      {
+        code: "CCA-006",
+        title: "AI for HR & Recruitment Automation",
+        length: "2 days · 14 h",
+        deliverable: "HR automation prototype and implementation checklist",
+      },
+    ],
+    formats:
+      "In-house at your premises, live online, or a workshop built around one department. Formats run from a 4-hour discovery workshop to a 2-day bootcamp, plus owner coaching and implementation support.",
+    trainersTitle: "Practitioners who teach in three languages",
+    trainers: [
+      {
+        initials: "SK",
+        name: "Sasha Khoo",
+        role: "Lead Trainer & Managing Director",
+        note: "Leads corporate AI programmes and client consultations",
+      },
+      {
+        initials: "LZ",
+        name: "Lee Zi Qian",
+        role: "Python & ML Trainer",
+        note: "BSc (Hons) Computer Science, Asia Pacific University",
+      },
+      {
+        initials: "NA",
+        name: "Nurin Aisyah Najwa",
+        role: "AI & Coding Trainer",
+        note: "BSc Computer Science (Artificial Intelligence), Universiti Kebangsaan Malaysia",
+      },
+      {
+        initials: "DT",
+        name: "Darren Teoh",
+        role: "Data Science Trainer",
+        note: "MSc Data Science, Universiti Sains Malaysia",
+      },
+      {
+        initials: "TR",
+        name: "Tan Rou Ka",
+        role: "Python Trainer",
+        note: "Python courses for adults and young learners",
       },
     ],
     cta: { label: "Visit codencode.my", href: "https://codencode.my" },
@@ -496,7 +645,7 @@ const en = {
       },
       {
         q: "Is AI training HRD Corp claimable?",
-        a: "Training is delivered through our sister company, Codencode Academy (codencode.my), an HRD Corp registered training provider. Eligible Malaysian employers can claim the training through HRD Corp. Programmes include AI for Workplace & Productivity, WhatsApp + n8n Automation, and Vibe Coding & Python.",
+        a: "Training is delivered through our sister company, Codencode Academy (codencode.my), an HRD Corp registered training provider. Eligible Malaysian employers can claim it, subject to scheme terms and programme approval: we prepare the quotation, course content and trainer profile, you apply under SBL-Khas, and after training we claim the fee directly from HRD Corp, so there is no upfront payment. The six corporate programmes cover workplace productivity, AI strategy for management, automation and process optimisation, AI agents and vibe coding, sales and digital marketing, and HR and recruitment.",
       },
       {
         q: "Which languages do you support?",
