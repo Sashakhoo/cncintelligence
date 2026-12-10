@@ -7,6 +7,8 @@ export function JsonLd() {
   const orgId = `${siteUrl}/#organization`;
   const address = {
     "@type": "PostalAddress",
+    streetAddress: `${brand.address.street}, ${brand.address.area}`,
+    postalCode: brand.address.postcode,
     addressLocality: brand.city,
     addressRegion: brand.region,
     addressCountry: brand.country,
@@ -60,6 +62,7 @@ export function JsonLd() {
         email: brand.email,
         image: `${siteUrl}/opengraph-image.png`,
         address,
+        hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.footer.address)}`,
         geo: {
           "@type": "GeoCoordinates",
           latitude: brand.geo.latitude,

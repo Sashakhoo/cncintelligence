@@ -20,7 +20,14 @@ export function Footer({ footer, nav, a11y }: FooterProps) {
           <Logo label={a11y.home} />
           <p className="text-muted mt-4 max-w-sm leading-relaxed">{footer.tagline}</p>
           <address className="text-muted mt-4 space-y-1 text-sm leading-relaxed not-italic">
-            <span className="block">{footer.address}</span>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(footer.address)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-fg block underline underline-offset-4"
+            >
+              {footer.address}
+            </a>
             <span className="block">{footer.hours}</span>
             <span className="block">{footer.serviceAreas}</span>
           </address>

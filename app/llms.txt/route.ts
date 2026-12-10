@@ -12,7 +12,7 @@ export function GET() {
     "",
     `> ${t.meta.description}`,
     "",
-    `${brand.name} (by ${brand.parent}) is based in ${brand.city}, Johor, Malaysia, and serves businesses across Malaysia and Singapore. Working languages: ${brand.languages.join(", ")}. Hours: ${t.footer.hours}. Founder: ${t.about.name}.`,
+    `${brand.name} (by ${brand.parent}) is based in ${brand.city}, Johor, Malaysia, and serves businesses across Malaysia and Singapore. Working languages: ${brand.languages.join(", ")}. Address: ${t.footer.address}. Hours: ${t.footer.hours}. Founder: ${t.about.name}.`,
     "",
     "## Free AI audit",
     `${t.audit.subtitle} Free, no obligation. Includes: ${t.audit.includes.map((i) => `${i.title} (${i.text})`).join("; ")}. Steps: ${t.audit.steps.join(" → ")}.`,

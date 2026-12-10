@@ -17,11 +17,17 @@ export const brand = {
   parent: "Code N Code",
   email: "hello@cncintelligence.my",
   domain: "cncintelligence.my",
+  /** Office address: keep identical to the Google Business Profile. */
+  address: {
+    street: "1st Floor - Room 10, 117, Jalan Mutiara Emas 10/19",
+    area: "Taman Mount Austin",
+    postcode: "81100",
+  },
   city: "Johor Bahru",
   region: "Johor",
   country: "MY",
-  /** Approximate city-centre coordinates (Johor Bahru). Replace with your office if you have one. */
-  geo: { latitude: 1.4927, longitude: 103.7414 },
+  /** Approximate office coordinates (Taman Mount Austin). Copy exact ones from Google Maps if needed. */
+  geo: { latitude: 1.5596, longitude: 103.7787 },
   /** Places we serve — used in JSON-LD, geo targeting and llms.txt. */
   areaServed: {
     countries: [
@@ -397,7 +403,7 @@ const en = {
       emailLabel: "Email",
       emailCta: "Email us",
       locationLabel: "Location",
-      location: "Johor Bahru, Malaysia · serving all of Malaysia & Singapore",
+      location: "Taman Mount Austin, Johor Bahru · serving all of Malaysia & Singapore",
       reply: "We reply within one working day.",
     },
     floating: {
@@ -463,8 +469,8 @@ const en = {
     privacy: "Privacy policy",
     faq: "FAQ",
     serviceAreas: "Serving all of Malaysia and Singapore",
-    /** Replace with your full office address when ready. */
-    address: "Johor Bahru, Johor, Malaysia",
+    address:
+      "1st Floor - Room 10, 117, Jalan Mutiara Emas 10/19, Taman Mount Austin, 81100 Johor Bahru, Johor, Malaysia",
     hours: "Monday to Friday, 9am to 6pm",
     /** Company registration, e.g. "SSM 202401234567 (1234567-X)". Hidden while empty. */
     registration: "" as string,
