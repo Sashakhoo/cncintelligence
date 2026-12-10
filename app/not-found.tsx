@@ -14,7 +14,7 @@ export default function NotFound() {
       id="main"
       className="bg-grid relative flex min-h-dvh items-center justify-center px-5 py-16"
     >
-      <div className="border-line bg-panel shadow-deep w-full max-w-lg overflow-hidden rounded-[var(--radius-card)] border">
+      <div className="theme-dark border-line bg-panel shadow-deep w-full max-w-lg overflow-hidden rounded-[var(--radius-card)] border">
         <div className="border-line bg-panel-2 flex items-center gap-3 border-b px-4 py-3">
           <span aria-hidden="true" className="flex gap-1.5">
             <span className="size-2.5 rounded-full bg-[#ff5f57]/80" />

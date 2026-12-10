@@ -42,7 +42,7 @@ const fade = (i: number) => ({
 
 export function HeroDiagram({ d }: { d: DiagramContent }) {
   return (
-    <div className="border-line bg-panel shadow-deep relative overflow-hidden rounded-[var(--radius-card)] border">
+    <div className="theme-dark border-line bg-panel shadow-deep relative overflow-hidden rounded-[var(--radius-card)] border">
       {/* Window chrome */}
       <div className="border-line bg-panel-2 flex items-center gap-3 border-b px-4 py-3">
         <span aria-hidden="true" className="flex gap-1.5">
