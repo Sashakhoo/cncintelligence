@@ -4,6 +4,7 @@ import { getIcon } from "@/lib/icons";
 import { accentStyle } from "@/lib/accents";
 import { LinkButton } from "@/components/ui/Button";
 import { IconTile } from "@/components/ui/IconTile";
+import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow, Section } from "@/components/ui/Section";
 import { SpotlightGroup } from "@/components/ui/SpotlightGroup";
@@ -51,6 +52,11 @@ export function Training({ training }: { training: SiteContent["training"] }) {
         </Reveal>
 
         <div>
+          <Photo
+            photo={training.photo}
+            className="mb-6 aspect-[16/9]"
+            sizes="(min-width: 1024px) 600px, 100vw"
+          />
           <h3 className="text-muted mb-4 font-mono text-xs tracking-[0.14em] uppercase">
             {training.programmesTitle}
           </h3>

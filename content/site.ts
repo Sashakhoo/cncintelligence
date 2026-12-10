@@ -175,6 +175,30 @@ const en = {
     title: "Built for businesses that run on paperwork and people",
     intro:
       "We work best with operations-heavy teams where documents, messages and spreadsheets pile up.",
+    /**
+     * Photos shown above the industry chips. Put the files in public/photos/ (see the README there).
+     * A photo whose file is missing is simply not shown.
+     */
+    photos: [
+      {
+        src: "/photos/manufacturing.jpg",
+        alt: "Workers operating machinery on a factory floor",
+        caption: "Manufacturing",
+        accent: "mint",
+      },
+      {
+        src: "/photos/construction.jpg",
+        alt: "Construction workers on a building site",
+        caption: "Construction",
+        accent: "amber",
+      },
+      {
+        src: "/photos/logistics.jpg",
+        alt: "Warehouse shelves stacked with boxes ready for delivery",
+        caption: "Packaging & logistics",
+        accent: "sky",
+      },
+    ],
     items: [
       { icon: "building", label: "Manufacturing" },
       { icon: "crane", label: "Construction" },
@@ -216,6 +240,13 @@ const en = {
       "Every system we deliver comes with hands-on training for your team, in English, Mandarin or Bahasa Malaysia.",
     ],
     languages: ["English", "中文 Mandarin", "Bahasa Malaysia"],
+    /** Photo beside the training text (public/photos/training.jpg). Hidden if the file is missing. */
+    photo: {
+      src: "/photos/training.jpg",
+      alt: "A small group learning together around a laptop in a workshop",
+      caption: "Hands-on, in your team's language",
+      accent: "lime",
+    },
     programmesTitle: "Programmes",
     programmes: [
       {

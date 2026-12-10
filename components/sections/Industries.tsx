@@ -1,10 +1,12 @@
 import type { SiteContent } from "@/content/site";
 import { getIcon } from "@/lib/icons";
 import { accentStyle } from "@/lib/accents";
+import { Photo, photoExists } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 
 export function Industries({ industries }: { industries: SiteContent["industries"] }) {
+  const photos = industries.photos.filter((p) => photoExists(p.src));
   return (
     <Section
       id="industries"
@@ -13,6 +15,21 @@ export function Industries({ industries }: { industries: SiteContent["industries
       title={industries.title}
       intro={industries.intro}
     >
+      {photos.length > 0 && (
+        <div
+          className={`mb-10 grid gap-4 ${photos.length >= 3 ? "md:grid-cols-3" : photos.length === 2 ? "md:grid-cols-2" : ""}`}
+        >
+          {photos.map((photo, i) => (
+            <Reveal key={photo.src} delay={i * 0.08}>
+              <Photo
+                photo={photo}
+                className="aspect-[4/3]"
+                sizes="(min-width: 768px) 400px, 100vw"
+              />
+            </Reveal>
+          ))}
+        </div>
+      )}
       <ul className="flex flex-wrap gap-3">
         {industries.items.map((item, i) => {
           const I = getIcon(item.icon);
