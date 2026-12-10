@@ -2,7 +2,6 @@ import { getContent } from "@/content/site";
 import { JsonLd } from "@/components/JsonLd";
 import { About } from "@/components/sections/About";
 import { AuditOffer } from "@/components/sections/AuditOffer";
-import { Cases } from "@/components/sections/Cases";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
 import { Footer } from "@/components/sections/Footer";
@@ -29,7 +28,6 @@ export default function HomePage() {
         <Services services={t.services} />
         <Process process={t.process} />
         <About about={t.about} />
-        <Cases cases={t.cases} />
         <Industries industries={t.industries} />
         <SelfCheckBand />
         <Products products={t.products} />

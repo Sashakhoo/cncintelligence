@@ -457,3 +457,65 @@
     color: #17212b;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Industry flip cards: front (industry) and back (problem → solution) */
+/* share one grid cell, so the card is as tall as its longest face.    */
+/* ------------------------------------------------------------------ */
+.flip-card {
+  perspective: 1400px;
+}
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.flip-front,
+.flip-back {
+  grid-area: 1 / 1;
+  min-height: 15rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+  box-shadow: 0 18px 40px -24px rgb(23 33 43 / 0.6);
+}
+.flip-card[data-flipped="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-plus {
+  transition: transform 0.3s ease;
+}
+@media (hover: hover) {
+  .flip-card[data-flipped="false"]:hover .flip-inner {
+    transform: rotateY(-10deg) translateY(-4px);
+  }
+  .flip-card:hover .flip-plus {
+    transform: rotate(90deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner,
+  .flip-card[data-flipped] .flip-inner {
+    transform: none !important;
+    transition: none;
+  }
+  .flip-back {
+    transform: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .flip-card[data-flipped="true"] .flip-back {
+    opacity: 1;
+    visibility: visible;
+  }
+  .flip-card[data-flipped="true"] .flip-front {
+    visibility: hidden;
+  }
+}
+@media print {
+  .flip-back {
+    display: none;
+  }
+}

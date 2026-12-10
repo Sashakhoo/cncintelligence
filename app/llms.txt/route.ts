@@ -35,11 +35,11 @@ export function GET() {
     "## How we work",
     ...t.process.steps.map((s) => `- **${s.title}** (${s.meta}): ${s.text}`),
     "",
-    "## Client work (through Codencode Academy)",
-    ...t.cases.all.map((c) => `- ${c.name}: ${c.sector}`),
-    "",
     "## Industries",
-    ...t.industries.items.map((i) => `- ${i.label}`),
+    ...t.industries.items.map(
+      (i) =>
+        `- **${i.label}**${i.real ? " (real project)" : ""}: ${i.problem} ${i.real ? "We proposed" : "We'd propose"}: ${i.solution}`,
+    ),
     "",
     `## Products (${t.products.badge.toLowerCase()})`,
     ...t.products.items.map((p) => `- **${p.title}**: ${p.text}`),

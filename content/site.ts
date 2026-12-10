@@ -72,7 +72,6 @@ const en = {
     links: [
       { label: "Services", href: "#services" },
       { label: "How we work", href: "#how-we-work" },
-      { label: "Clients", href: "#clients" },
       { label: "Industries", href: "#industries" },
       { label: "Training", href: "#training" },
       { label: "About", href: "#about" },
@@ -325,15 +324,94 @@ const en = {
         accent: "sky",
       },
     ],
+    /** Shown above the cards. */
+    hint: "Tap a card to see the problem and what we proposed",
+    labels: {
+      real: "From a real project",
+      typical: "Common problem",
+      problem: "Problem",
+      solution: "What we proposed",
+      typicalSolution: "What we'd propose",
+      open: "See the problem and solution",
+      close: "Back",
+    },
+    /**
+     * real: true = taken from actual client work (Codencode Academy profile), shown without
+     * company names. real: false = a common problem in that industry, not a client claim.
+     */
     items: [
-      { icon: "building", label: "Manufacturing" },
-      { icon: "crane", label: "Construction" },
-      { icon: "sofa", label: "Furniture & interior design" },
-      { icon: "truck", label: "Packaging & logistics" },
-      { icon: "scale", label: "Legal & conveyancing" },
-      { icon: "home", label: "Property" },
-      { icon: "calculator", label: "Accounting & HR bureaus" },
-      { icon: "book", label: "Education" },
+      {
+        icon: "building",
+        label: "Manufacturing",
+        real: true,
+        problem:
+          "An aluminium furnace maker looked up stock, old prices and past customers by hand for every quote. Builds planned for 1.5 months slipped to 2.5.",
+        solution:
+          "Phased training per department, AI quotations built from past data, and project tracking so builds follow the plan.",
+      },
+      {
+        icon: "crane",
+        label: "Construction",
+        real: true,
+        problem:
+          "Quotations, site reports and project documents were prepared by hand and scattered across teams and projects.",
+        solution:
+          "The team learned to use AI every day, and built reusable tools for quotations, site reports and project documents.",
+      },
+      {
+        icon: "sofa",
+        label: "Furniture & interior design",
+        real: true,
+        problem:
+          "A sofa exporter's 2011 loading software couldn't plan by sofa set: 25 sets ordered, only 21 fitted. The stacking rules lived in one person's head.",
+        solution:
+          "Loading rules written as AI Skills any staff member can use, plus a set-based loading checker beside the old software.",
+      },
+      {
+        icon: "truck",
+        label: "Packaging & logistics",
+        real: true,
+        problem:
+          "Updates between sales, production and logistics got lost in spreadsheets and chats, with no single view of order status or delivery risk.",
+        solution:
+          "An AI automation programme around their own workflows, with prototype order tracking and management reports.",
+      },
+      {
+        icon: "scale",
+        label: "Legal & conveyancing",
+        real: false,
+        problem:
+          "Staff retype names, IC numbers and property details from documents into letters, forms and checklists.",
+        solution:
+          "AI that reads the documents, fills your templates and flags anything missing, for a lawyer to check.",
+      },
+      {
+        icon: "home",
+        label: "Property",
+        real: false,
+        problem:
+          "Enquiries arrive on WhatsApp at all hours, and leads go cold before anyone replies.",
+        solution:
+          "A WhatsApp assistant that answers common questions, qualifies leads and passes the serious ones to your agents.",
+      },
+      {
+        icon: "calculator",
+        label: "Accounting & HR bureaus",
+        real: false,
+        problem:
+          "Clients send receipts, invoices and claims as photos and PDFs, and staff key them in by hand.",
+        solution:
+          "AI that reads them into your accounting or payroll system and flags anything that doesn't match.",
+      },
+      {
+        icon: "book",
+        label: "Education",
+        real: false,
+        problem:
+          "Admin answers the same parent questions every day and builds attendance and progress reports by hand.",
+        solution:
+          "A chatbot that answers from your own handbook, and reports generated from your student records.",
+      },
     ],
   },
 
@@ -354,73 +432,6 @@ const en = {
       "We're a small team. You deal with me directly, and we're close enough to come to your office or site in Johor or Singapore.",
     ],
     signoff: "Sasha",
-  },
-
-  /**
-   * Real client work, from the Codencode Academy company profile.
-   * Only add a company here with its permission; never add results that weren't measured.
-   */
-  cases: {
-    eyebrow: "Client work",
-    title: "Manufacturers, distributors and growing SMEs",
-    intro:
-      "Teams we've worked with through Codencode Academy. Each project started from their real files and bottlenecks.",
-    challengeLabel: "The challenge",
-    solutionLabel: "What we did",
-    tag: "Training delivered",
-    featured: [
-      {
-        name: "Apex Industrial Supply",
-        sector: "Manufacturing · aluminium furnaces",
-        challenge: [
-          "About 20 staff, no ERP: only AutoCount and home-made Excel sheets",
-          "Stock, old prices and past customers looked up by hand for every quote",
-          "A furnace that takes 1.5 months often slipped to 2.5 months or more",
-        ],
-        solution: [
-          "Phased training: each department fixes 2–3 concrete pain points first",
-          "AI for quotations and client presentations built from past data",
-          "Project tracking so furnace builds follow the plan",
-        ],
-      },
-      {
-        name: "White Feathers",
-        sector: "Furniture export · sofa manufacturing",
-        challenge: [
-          "Container loading planned in a 2011 version of Cube IQ on Windows XP",
-          "The software doesn't load by sofa set: 25 sets ordered, only 21 fitted",
-          "Stacking rules were known only to the original R&D staff",
-        ],
-        solution: [
-          "Loading rules and SOPs written as AI Skills any staff member can use",
-          "A standalone set-based loading checker that works alongside Cube IQ",
-          "Email summaries, daily briefings and task routing to departments",
-        ],
-      },
-      {
-        name: "LVC Ecopack Sdn Bhd",
-        sector: "Packaging, manufacturing & logistics",
-        challenge: [
-          "Manual production planning and order tracking across packaging lines",
-          "Updates between sales, production and logistics lost in spreadsheets and messages",
-          "No single, timely view of order status, capacity and delivery risk",
-        ],
-        solution: [
-          "An AI automation programme designed around their own workflows",
-          "Team trained on Claude Chat, Claude Code and Cowork for real tasks",
-          "Prototype AI workflows for order tracking, updates and management reports",
-        ],
-      },
-    ],
-    allTitle: "Companies we work with",
-    all: [
-      { name: "Syspex Technologies (M) Sdn Bhd", sector: "Packaging" },
-      { name: "Apex Industrial Supply", sector: "Aluminium furnaces" },
-      { name: "White Feathers", sector: "Sofa manufacturing" },
-      { name: "LVC Ecopack Sdn Bhd", sector: "Packaging, manufacturing & logistics" },
-      { name: "Rock Powder Sdn Bhd", sector: "Mineral powder manufacturing" },
-      { name: "Mozace Jaya", sector: "Construction" },
-    ],
   },
 
   products: {
