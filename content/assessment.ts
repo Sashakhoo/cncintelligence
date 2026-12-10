@@ -40,9 +40,9 @@ export const UNSURE = "unsure";
 
 export const check = {
   slug: "ai-adoption-check",
-  metaTitle: "Free AI Adoption Check for Malaysian & Singapore Businesses",
+  metaTitle: "Free AI Adoption Check for Businesses",
   description:
-    "Answer a few quick questions and get a free AI adoption report for your business: readiness by area, your best first AI projects and one step to take this week.",
+    "Answer a few quick questions and get a free AI adoption report: readiness by area, your best first AI projects and one step to take this week.",
   h1: "How ready is your business for AI?",
   intro:
     "A quick self-check for business owners in Malaysia and Singapore. No sign-up, no typing, and you choose how detailed it gets. You get a short report at the end.",

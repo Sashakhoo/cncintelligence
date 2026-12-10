@@ -20,7 +20,7 @@ Until it is set up, the form stays hidden and visitors send their report on What
 3. `OWNER_EMAIL` at the top is set to sashakhoo@codencode.my. Change it if leads should go elsewhere.
    Sign in with the Google account that should send the emails (the visitor sees it as the sender).
 4. Click **Deploy → New deployment**, choose type **Web app**, set
-   *Execute as*: **Me** and *Who has access*: **Anyone**, then **Deploy**.
+   _Execute as_: **Me** and _Who has access_: **Anyone**, then **Deploy**.
    Approve the permissions Google asks for (Sheets and sending email).
 5. Copy the **Web app URL** (it ends in `/exec`).
 6. In GitHub: **Settings → Secrets and variables → Actions → Variables → New repository

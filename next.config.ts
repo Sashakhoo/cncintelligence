@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   experimental: {
     optimizePackageImports: ["@tabler/icons-react", "framer-motion"],
+    // Put the (small) stylesheet inside each page so it doesn't block the first paint.
+    inlineCss: true,
   },
 };
 

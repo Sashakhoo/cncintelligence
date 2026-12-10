@@ -29,7 +29,7 @@ export type LandingPage = {
 export const landingPages: LandingPage[] = [
   {
     slug: "free-ai-audit",
-    metaTitle: "Free AI Audit for Businesses in Malaysia & Singapore",
+    metaTitle: "Free AI Audit | Malaysia & Singapore",
     description:
       "Book a free, no-obligation AI audit with CNC Intelligence. A 45-minute session and a written report with your top 3 AI opportunities, costs and quick wins.",
     eyebrow: "Free AI audit",
@@ -88,7 +88,7 @@ export const landingPages: LandingPage[] = [
   },
   {
     slug: "ai-consultant-malaysia",
-    metaTitle: "AI Consultant & AI Development Company in Malaysia",
+    metaTitle: "AI Consultant & Developer in Malaysia",
     description:
       "CNC Intelligence is a Malaysian AI consulting and development company. We build AI agents, automation and dashboards for businesses across Malaysia.",
     eyebrow: "Malaysia",
@@ -144,7 +144,7 @@ export const landingPages: LandingPage[] = [
   },
   {
     slug: "ai-consultant-johor-bahru",
-    metaTitle: "AI Consultant & AI Development in Johor Bahru",
+    metaTitle: "AI Consultant & Developer, Johor Bahru",
     description:
       "CNC Intelligence is an AI consulting and development company in Johor Bahru. We build AI agents, WhatsApp and invoice automation for Johor businesses.",
     eyebrow: "Johor Bahru",
