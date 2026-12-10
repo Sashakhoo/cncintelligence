@@ -54,10 +54,11 @@ export const brand = {
 
 const en = {
   meta: {
-    title: "CNC Intelligence | AI Consulting in Malaysia & Singapore",
+    title: "AI Consulting & Software Development Malaysia | CNC Intelligence",
     description:
-      "AI consulting from Johor Bahru for all of Malaysia and Singapore: AI agents, WhatsApp and invoice automation, dashboards and staff training. Free AI audit.",
-    ogAlt: "CNC Intelligence: stop doing by hand what a computer can do for you. Free AI audit.",
+      "CNC Intelligence provides AI consulting, custom software development, AI agents, business automation and system integration across Malaysia and Singapore.",
+    ogAlt:
+      "CNC Intelligence: AI consulting and custom software development. Intelligence. Engineered.",
   },
 
   a11y: {
@@ -71,12 +72,13 @@ const en = {
   nav: {
     links: [
       { label: "Services", href: "#services" },
-      { label: "How we work", href: "#how-we-work" },
       { label: "Industries", href: "#industries" },
-      { label: "Training", href: "#training" },
+      { label: "Portfolio", href: "#portfolio" },
+      { label: "Products", href: "#products" },
+      { label: "How we work", href: "#how-we-work" },
       { label: "About", href: "#about" },
     ],
-    cta: { label: "Free AI audit", href: "#free-audit" },
+    cta: { label: "Free AI consultation", href: "#free-audit" },
   },
 
   topBar: {
@@ -87,17 +89,18 @@ const en = {
   },
 
   hero: {
-    offer: "FREE AI AUDIT",
-    offerNote: "No cost · No obligation",
-    tag: "Johor Bahru · AI for businesses in Malaysia and Singapore",
-    title: "Stop doing by hand what a computer can do for you.",
+    eyebrow: "AI consulting · Software development · Automation",
+    title: "AI Consulting & Custom Software Development",
     /** Part of the title shown in the brand colour (must appear in `title`). */
-    titleHighlight: "a computer can do",
-    lead: "We're a small team in Johor Bahru. We build practical AI tools that read your WhatsApp orders, supplier invoices and Excel sheets, put the data where it belongs (AutoCount, SQL Account, Google Sheets), and tell you when something needs attention. Then we train your staff to run them.",
-    primaryCta: { label: "Claim your FREE AI audit", href: "#free-audit" },
-    secondaryCta: { label: "Take the 2-minute AI check", href: "/ai-adoption-check" },
+    titleHighlight: "Custom Software Development",
+    tagline: "Intelligence. Engineered.",
+    lead: "We help businesses solve complex operational challenges through AI consulting, custom software development, intelligent automation and system integration. From strategy to deployment, we build technology around the way your business works.",
+    primaryCta: { label: "Book a Free AI Consultation", href: "#free-audit" },
+    secondaryCta: { label: "Explore Our Services", href: "#services" },
+    trust: "Based in Johor Bahru · Serving Malaysia & Singapore",
+    selfCheck: { label: "Or take the 2-minute AI readiness check", href: "/ai-adoption-check" },
     /** Caption on the line under the hero frame. */
-    caption: "Practical AI for Malaysian and Singapore businesses",
+    caption: "Illustrative: an AI agent at work",
     /** Corner notes around the hero diagram. Facts about the offer only, never invented stats. */
     facts: [
       { value: "RM 0", label: "AI audit, no obligation" },
@@ -210,96 +213,100 @@ const en = {
 
   services: {
     eyebrow: "What we do",
-    title: "Six things we're good at",
+    title: "Johor Bahru's AI development & consulting company",
     intro:
-      "Most projects start small: one annoying task, automated properly. Then we grow from there.",
+      "From the first conversation to a system your team relies on every day. Each engagement is scoped after discovery.",
+    more: "Learn more",
+    /** Each item links to its page in content/services.ts (same slug). */
     items: [
       {
-        icon: "robot",
-        title: "AI Agents & Automation",
-        summary:
-          "For the jobs your staff repeat every day: reading orders from WhatsApp, keying in invoices, sending the same replies.",
-        bullets: [
-          "WhatsApp & email assistants",
-          "Invoice / receipt reading",
-          "n8n & API workflows",
-        ],
-      },
-      {
-        icon: "layoutDashboard",
-        title: "Custom Systems & Dashboards",
-        summary:
-          "Simple internal tools that fit how you already work, so the boss can see what's happening without asking around.",
-        bullets: ["Ops & project trackers", "Boss-view dashboards", "Document generation"],
-      },
-      {
         icon: "compass",
-        title: "AI Strategy & Consulting",
+        slug: "ai-consulting",
+        title: "AI Consulting & Strategy",
         summary:
-          "An honest view of where AI is worth the money for you, and where it isn't. Sometimes the answer is a better spreadsheet.",
-        bullets: ["AI readiness audit", "Use-case roadmap", "Vendor & tool selection"],
+          "Identify high-value AI opportunities, assess feasibility and readiness, prioritise use cases and build a practical implementation roadmap.",
+        bullets: ["Workflow assessment", "Use-case roadmap", "Tool evaluation"],
+      },
+      {
+        icon: "code",
+        slug: "software-development",
+        title: "Custom AI & Software Development",
+        summary:
+          "Business applications and AI-powered tools designed around your operations: internal platforms, portals, CRM systems, dashboards and workflow apps.",
+        bullets: ["Management portals", "CRM & workflow apps", "AI features"],
+      },
+      {
+        icon: "robot",
+        slug: "ai-agents-automation",
+        title: "AI Agents & Intelligent Automation",
+        summary:
+          "Assistants, document processing and automated workflows across sales, finance, HR and operations, with human review where it matters.",
+        bullets: ["Knowledge assistants", "Document processing", "Workflow automation"],
       },
       {
         icon: "database",
-        title: "Data & Integration",
+        slug: "system-integration",
+        title: "Enterprise System Integration",
         summary:
-          "Get your Excel files, accounting software and other systems talking to each other, so nobody copies and pastes between them.",
-        bullets: ["Excel / Sheets clean-up", "ERP & accounting links", "Reporting pipelines"],
+          "Connect applications, databases, spreadsheets, accounting platforms and ERP systems through supported APIs or authorised exports.",
+        bullets: ["Accounting & ERP links", "Data validation", "Reporting"],
       },
       {
-        icon: "messages",
-        title: "Chatbots & Knowledge Assistants",
+        icon: "rocket",
+        slug: "digital-transformation",
+        title: "Business Digital Transformation",
         summary:
-          "An assistant that answers questions from your own SOPs, price lists and policies, in English, Mandarin or BM.",
-        bullets: ["SOP & policy assistants", "Lead-capture bots", "Multilingual EN / 中文 / BM"],
-      },
-      {
-        icon: "school",
-        title: "Team Enablement",
-        summary: "Training so your people can use, adjust and trust what we build.",
-        bullets: ["Hands-on workshops", "HRD Corp claimable via Codencode", "Handover guides"],
+          "A phased move from paper, spreadsheets and chat threads to connected digital operations, with onboarding and change management to make it stick.",
+        bullets: ["Phased roadmap", "Legacy modernisation", "Adoption & handover"],
       },
     ],
   },
 
   process: {
     eyebrow: "How we work",
-    title: "How a project usually goes",
+    title: "From consultation to continuous improvement",
     intro:
-      "No big contract upfront. You see it working on your own data before you commit to anything.",
+      "A five-stage delivery model. As a guide, a first prototype often takes 1–2 weeks and a full roll-out 3–8 weeks, but timelines depend on scope and are agreed with you before work starts.",
     steps: [
       {
         icon: "search",
-        title: "Discover",
-        meta: "Free AI audit",
-        text: "We sit down with you, online or at your office, and find the task that wastes the most time.",
+        title: "Consult",
+        meta: "Discovery",
+        text: "Understand your business objectives, workflows, constraints and success criteria.",
+      },
+      {
+        icon: "compass",
+        title: "Design",
+        meta: "Scope",
+        text: "Define requirements, architecture, security and implementation scope.",
       },
       {
         icon: "flask",
-        title: "Prototype",
-        meta: "1–2 weeks",
-        text: "Within a week or two you see a working version on your real data. If it isn't useful, we stop there.",
+        title: "Develop",
+        meta: "Build & test",
+        text: "Prototype, build, test and validate with your stakeholders.",
       },
       {
         icon: "rocket",
-        title: "Build & launch",
-        meta: "3–8 weeks",
-        text: "We make it solid, connect it to your systems and roll it out to the people who will use it.",
+        title: "Deploy",
+        meta: "Roll-out",
+        text: "Integrate, run acceptance testing and roll out the agreed solution.",
       },
       {
         icon: "lifebuoy",
-        title: "Train & support",
+        title: "Optimise",
         meta: "Ongoing",
-        text: "We train your team in English, Mandarin or BM, and stay on WhatsApp for when things need changing.",
+        text: "Handover, support and ongoing improvements, as agreed.",
       },
     ],
   },
 
   industries: {
-    eyebrow: "Who we work with",
-    title: "Businesses that run on paperwork and people",
-    intro: "We focus on companies where documents, WhatsApp messages and spreadsheets pile up.",
-    note: "Not on the list? If your team spends hours on repetitive admin, we can probably help. Just ask.",
+    eyebrow: "Industries",
+    title: "Industry solutions for real business challenges",
+    intro:
+      "Operational visibility, business systems and decision support, designed around how each industry actually works.",
+    note: "Not on the list? Tell us about your operational challenge and we'll tell you honestly whether we can help.",
     /**
      * Photos shown above the industry chips. Put the files in public/photos/ (see the README there).
      * A photo whose file is missing is simply not shown.
@@ -425,18 +432,99 @@ const en = {
       src: "/photos/sasha.jpg",
       alt: "Sasha Khoo, founder of CNC Intelligence",
     },
-    title: "Hi, I'm Sasha. I started CNC Intelligence because I kept seeing the same problem.",
+    title: "Technology Built Around Real Business Challenges",
     body: [
-      "Through Codencode Academy, I spend a lot of time with teams from Johor businesses. The pattern is always the same: capable people spending their day retyping invoices, chasing updates in WhatsApp groups and fixing Excel sheets.",
-      "AI can take most of that off their plate, but off-the-shelf software rarely fits how a Johor factory or contractor actually works. So we build small, practical systems around the way you already work, and we teach your team to run them.",
-      "We're a small team. You deal with me directly, and we're close enough to come to your office or site in Johor or Singapore.",
+      "Founded by Sasha Khoo, CNC Intelligence brings together AI consulting, software development and practical business implementation. Our approach starts with understanding how an organisation operates, then designing technology that addresses its specific needs.",
+      "Through Codencode Academy, our team works closely with manufacturers, packaging and logistics companies, furniture makers and construction firms. That shapes how we build: start from the real workflow, the real documents and the real bottlenecks.",
+      "We work with businesses across Malaysia and Singapore, from initial discovery through implementation and adoption, on-site in Johor and Singapore or remotely.",
     ],
     signoff: "Sasha",
   },
 
+  /**
+   * Portfolio / selected use cases. status "engagement" = a real client engagement
+   * (delivered through Codencode Academy; not necessarily a completed software deployment).
+   * status "capability" = what we build, not a client case study. Add outcomes only when verified,
+   * and screenshots only when the client has approved them.
+   */
+  portfolio: {
+    eyebrow: "Portfolio",
+    title: "Selected use cases",
+    intro:
+      "Where we've worked with clients, and what we build. Each card says plainly whether it comes from a client engagement or is a capability example.",
+    statusLabels: {
+      engagement: "Client engagement",
+      capability: "Capability example",
+    },
+    statusNotes: {
+      engagement: "Real engagement · solution proposed with the client's team",
+      capability: "What we build · not a client case study",
+    },
+    problemLabel: "Challenge",
+    solutionLabel: "Solution",
+    capabilitiesLabel: "Capabilities",
+    items: [
+      {
+        status: "engagement",
+        icon: "building",
+        title: "Manufacturing intelligence",
+        sector: "Aluminium furnace manufacturer",
+        problem:
+          "Stock, old prices and past customers looked up by hand for every quote, and furnace builds planned for 1.5 months slipping to 2.5 months or more.",
+        solution:
+          "A phased plan, department by department: AI-assisted quotations from past data, then project tracking so builds follow the plan, with a management dashboard last.",
+        capabilities: ["Quotation assistance", "Stock visibility", "Production tracking"],
+      },
+      {
+        status: "engagement",
+        icon: "crane",
+        title: "Construction project intelligence",
+        sector: "Construction company",
+        problem:
+          "Quotations and project documents prepared by hand, with site reports and updates scattered across teams and projects.",
+        solution:
+          "AI used in everyday project work, and reusable tools for drafting quotations, compiling site reports and preparing project documents.",
+        capabilities: ["Site reporting", "Project documents", "Progress monitoring"],
+      },
+      {
+        status: "engagement",
+        icon: "sofa",
+        title: "Furniture loading planning",
+        sector: "Sofa manufacturer and exporter",
+        problem:
+          "Container loading software from 2011 couldn't plan by sofa set: 25 sets ordered, only 21 fitted. The stacking rules were known only to the original R&D staff.",
+        solution:
+          "Loading rules and SOPs written as AI Skills any staff member can use, and a standalone set-based loading checker alongside the existing software.",
+        capabilities: ["Set-based loading checks", "Operational rules", "Daily briefings"],
+      },
+      {
+        status: "capability",
+        icon: "messages",
+        title: "AI customer service",
+        sector: "Any business with high enquiry volume",
+        problem:
+          "Enquiries arrive on WhatsApp at all hours, the same questions get answered again and again, and good leads wait too long for a reply.",
+        solution:
+          "An assistant that answers from your own information, qualifies leads and escalates to a person with the full conversation.",
+        capabilities: ["WhatsApp enquiries", "Lead qualification", "Human escalation"],
+      },
+      {
+        status: "capability",
+        icon: "receipt",
+        title: "Intelligent document processing",
+        sector: "Finance, procurement and admin teams",
+        problem:
+          "Invoices, purchase orders and receipts keyed in by hand, with errors found only at month end.",
+        solution:
+          "Documents read automatically, checked against your records, and posted to your accounting system, with anything unusual sent for review.",
+        capabilities: ["Data extraction", "Validation", "Accounting integration"],
+      },
+    ],
+  },
+
   products: {
     eyebrow: "Products",
-    title: "Things we're building",
+    title: "Our Technology Products",
     intro:
       "Alongside client work, we're turning the problems we see again and again into products. Both are in development, and early users help shape them.",
     badge: "In development",
@@ -658,12 +746,26 @@ const en = {
     interest: "Interested in early access? Message us on WhatsApp.",
   },
 
+  /** Compact training block on the home page. Full details live on /training. */
+  enablement: {
+    eyebrow: "Adoption & training",
+    title: "Technology Implementation & Team Enablement",
+    body: "We help your team adopt and operate the systems we build. Corporate AI training is available through Codencode Academy, an HRD Corp registered training provider, with eligible programmes subject to applicable scheme terms and approval.",
+    points: [
+      "Onboarding in English, Bahasa Malaysia or Mandarin",
+      "Technical handover and documentation",
+      "Corporate AI programmes through Codencode Academy",
+    ],
+    cta: { label: "Explore Corporate Training", href: "https://codencode.my/" },
+    more: { label: "See programmes and trainers", href: "/training" },
+  },
+
   training: {
-    eyebrow: "Training",
-    title: "We train your team, not just hand over a system",
+    eyebrow: "Codencode Academy",
+    title: "Corporate AI Training through Codencode Academy",
     body: [
       "Our sister company, Codencode Academy, is an HRD Corp registered training provider. Every programme starts from your team's real files, tools and bottlenecks, and each one ends with something that works.",
-      "Every system we deliver comes with hands-on training for your team, in English, Mandarin or Bahasa Malaysia.",
+      "Training is delivered and invoiced by Codencode Academy. CNC Intelligence's consulting and software development services are separate and are not HRD Corp claimable.",
     ],
     languages: ["English", "中文 Mandarin", "Bahasa Malaysia"],
     /** Facts from the Codencode Academy company profile. Update the numbers there first. */
@@ -772,46 +874,58 @@ const en = {
         note: "Python courses for adults and young learners",
       },
     ],
-    cta: { label: "Visit codencode.my", href: "https://codencode.my" },
+    cta: { label: "Explore Corporate Training", href: "https://codencode.my/" },
   },
 
   contact: {
     eyebrow: "Contact",
-    title: "Tell us where your team loses time",
+    title: "Let's Discuss Your Next Business Challenge",
     intro:
-      "The fastest way to reach us is WhatsApp. Pick what you need and we'll reply within one working day to arrange a free call.",
+      "WhatsApp is the fastest way to reach us. Pick a topic and we'll reply within one working day to arrange a free consultation.",
     whatsapp: {
       title: "What do you need help with?",
       hint: "Opens WhatsApp with a message ready to send. Add a line about your business if you like.",
       /** Each option opens WhatsApp with its `message` pre-filled. */
       options: [
         {
-          icon: "robot",
-          label: "AI automation / agent",
-          message:
-            "Hi CNC Intelligence, I'd like a free AI audit. I'm interested in AI automation or an AI agent for my business.",
-        },
-        {
-          icon: "layoutDashboard",
-          label: "Custom system or dashboard",
-          message:
-            "Hi CNC Intelligence, I'd like a free AI audit. I'm interested in a custom system or dashboard for my team.",
-        },
-        {
           icon: "compass",
-          label: "AI strategy & consulting",
+          label: "AI consulting",
           message:
-            "Hi CNC Intelligence, I'd like a free AI audit. I'm interested in AI strategy and consulting.",
+            "Hi CNC Intelligence, I'd like a free consultation about AI consulting and strategy for my business.",
+        },
+        {
+          icon: "code",
+          label: "Custom software development",
+          message:
+            "Hi CNC Intelligence, I'd like a free consultation about custom software development for my business.",
+        },
+        {
+          icon: "robot",
+          label: "AI agents",
+          message:
+            "Hi CNC Intelligence, I'd like a free consultation about an AI agent for my business.",
+        },
+        {
+          icon: "rocket",
+          label: "Digital transformation",
+          message:
+            "Hi CNC Intelligence, I'd like a free consultation about workflow automation for my business.",
+        },
+        {
+          icon: "database",
+          label: "System integration",
+          message:
+            "Hi CNC Intelligence, I'd like a free consultation about data and system integration for my business.",
         },
         {
           icon: "school",
-          label: "Corporate AI training",
+          label: "Corporate training referral",
           message:
-            "Hi CNC Intelligence, I'm interested in corporate AI training for my team (HRD Corp claimable).",
+            "Hi CNC Intelligence, I'm interested in corporate AI training through Codencode Academy for my team.",
         },
       ],
       cta: "Chat on WhatsApp",
-      defaultMessage: "Hi CNC Intelligence, I'd like to ask about a free AI audit.",
+      defaultMessage: "Hi CNC Intelligence, I'd like to book a free AI consultation.",
       noNumber: "WhatsApp is not set up yet. Please email us instead.",
     },
     details: {
@@ -834,50 +948,53 @@ const en = {
     intro: "Straight answers for teams in Malaysia and Singapore thinking about AI.",
     items: [
       {
-        q: "Is the AI audit really free?",
-        a: "Yes. The CNC Intelligence AI audit costs nothing and comes with no obligation. It is a 45-minute session, online or in person at your office anywhere in Malaysia or Singapore, where we look at how your team works and then send a short written report with your top 3 AI opportunities, a rough cost and timeline for each, and quick wins you can start on straight away. Message us on WhatsApp to book.",
-      },
-      {
         q: "What does CNC Intelligence do?",
-        a: "CNC Intelligence is an AI development and consulting company based in Johor Bahru, Malaysia. We design, build and run practical AI systems for small and mid-sized businesses: AI agents that read WhatsApp messages, PDFs, emails and spreadsheets; workflow automation; custom dashboards; and knowledge chatbots. Every system comes with hands-on training for your team.",
+        a: "CNC Intelligence is an AI consulting and technology development company based in Johor Bahru, Malaysia, serving businesses across Malaysia and Singapore. We consult, design, develop, integrate and support technology: AI consulting and strategy, custom software development, AI agents, business process automation, and data and system integration. Corporate AI training is provided separately by our sister company, Codencode Academy.",
       },
       {
-        q: "Do you work with businesses in Singapore?",
-        a: "Yes. We are based in Johor Bahru, next to Singapore, and work with clients in Singapore and across Malaysia. Discovery calls, prototypes and most build work run remotely, and we can meet on-site when a project needs it.",
+        q: "Can CNC Intelligence develop custom business software?",
+        a: "Yes. We design and develop business applications around how your organisation works, such as internal platforms, management portals, CRM systems, dashboards and workflow applications. Each project starts with requirements and scope, and we agree deliverables, testing and handover before development begins.",
       },
       {
-        q: "What is an AI agent, and what can it automate for my business?",
-        a: "An AI agent is software that reads incoming information, decides what to do using rules and a language model, and takes an action. Typical examples are reading supplier invoices and logging them, answering routine WhatsApp enquiries, flagging late deliveries, and sending a daily summary to a manager. Agents are best for repetitive work involving documents, messages and spreadsheets.",
+        q: "What is the difference between AI consulting and AI development?",
+        a: "AI consulting decides what is worth doing: we assess your workflows, data and readiness, prioritise use cases and produce an implementation roadmap. AI development builds it: agents, assistants, document processing or AI features inside your software. Many clients start with consulting and move to development for the highest-value use case.",
       },
       {
-        q: "How long does an AI project take?",
-        a: "We start with a free discovery call. A working prototype on your real data usually takes 1–2 weeks, and building and launching the full system usually takes 3–8 weeks, depending on scope and the systems we need to connect. Training and support continue after launch.",
+        q: "Can you integrate AI with our existing business systems?",
+        a: "Usually, yes. We connect AI and software to WhatsApp, email, spreadsheets, accounting platforms and ERP systems through supported APIs or authorised exports. Compatibility depends on what each system allows, so we confirm feasibility during discovery before committing to an approach.",
       },
       {
-        q: "How much does it cost?",
-        a: "It depends on scope, so we quote after the free AI audit. The audit and discovery call are free, and the prototype stage lets you see results on your own data before committing to a full build.",
+        q: "Do you serve businesses in Malaysia and Singapore?",
+        a: "Yes. We are based in Johor Bahru, next to Singapore, and work with businesses across Malaysia and in Singapore. Discovery, design and most development run remotely, and we meet on-site when a project needs it.",
       },
       {
-        q: "Is AI training HRD Corp claimable?",
-        a: "Training is delivered through our sister company, Codencode Academy (codencode.my), an HRD Corp registered training provider. Eligible Malaysian employers can claim it, subject to scheme terms and programme approval: we prepare the quotation, course content and trainer profile, you apply under SBL-Khas, and after training we claim the fee directly from HRD Corp, so there is no upfront payment. The six corporate programmes cover workplace productivity, AI strategy for management, automation and process optimisation, AI agents and vibe coding, sales and digital marketing, and HR and recruitment.",
+        q: "How are projects scoped and priced?",
+        a: "We scope each project after a free consultation or AI audit, then quote based on the work involved, the systems to connect and the support you need. Larger systems can be phased. As a guide, a first prototype often takes 1–2 weeks and a full roll-out 3–8 weeks, but timelines depend on scope and are agreed before work starts.",
       },
       {
-        q: "Which languages do you support?",
-        a: "We work and train in English, Mandarin and Bahasa Malaysia, and we can build chatbots and assistants that answer in all three.",
+        q: "Is the free AI audit really free?",
+        a: "Yes. It costs nothing and comes with no obligation. It is a 45-minute session, online or at your office anywhere in Malaysia or Singapore, followed by a short written report with your top three AI opportunities, a rough cost and timeline for each, and quick wins you can start on straight away.",
       },
       {
-        q: "Can you connect AI to WhatsApp, Excel and our accounting or ERP system?",
-        a: "Yes. We connect AI workflows to WhatsApp, email, Excel and Google Sheets, and to accounting or ERP systems through their APIs or exports, using tools such as n8n and custom integrations.",
+        q: "How do you handle business data and privacy?",
+        a: "We design systems with Malaysia's Personal Data Protection Act 2010 and Singapore's Personal Data Protection Act 2012 in mind. We keep data in your own accounts where possible, give each workflow only the access it needs, and agree data handling with you before we start.",
       },
       {
-        q: "How do you handle our data and privacy?",
-        a: "We design systems with Malaysia's Personal Data Protection Act 2010 and Singapore's Personal Data Protection Act 2012 in mind. We keep data in your own accounts where possible, give access only to what each workflow needs, and agree data handling with you before we start.",
+        q: "Is corporate training available through Codencode Academy?",
+        a: "Yes. Corporate AI training is delivered by our sister company, Codencode Academy (codencode.my), an HRD Corp registered training provider. Eligible Malaysian employers may be able to claim eligible programmes, subject to scheme terms and approval. CNC Intelligence's consulting and software development services are separate and are not HRD Corp claimable.",
+      },
+      {
+        q: "Which languages do you work in?",
+        a: "English, Bahasa Malaysia and Mandarin. We can also build assistants and agents that work in all three.",
       },
     ],
   },
 
   footer: {
-    tagline: "Practical AI development & consulting for Malaysian businesses.",
+    tagline:
+      "Intelligence. Engineered. AI consulting and custom software development for Malaysia and Singapore.",
+    servicesTitle: "Services",
+    training: "Corporate training",
     copyright: "CNC Intelligence · by Code N Code",
     linksTitle: "Quick links",
     areasTitle: "Where we work",

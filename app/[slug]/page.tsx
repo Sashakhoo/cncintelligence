@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IconBrandWhatsapp, IconCircleCheck } from "@tabler/icons-react";
 import { brand, getContent } from "@/content/site";
-import { getLanding, landingPages } from "@/content/landing";
+import { getLanding, landingPages, type LandingPage } from "@/content/landing";
+import { getService, servicePages, type ServicePage } from "@/content/services";
 import { siteUrl, whatsappLink } from "@/lib/site";
 import { LinkButton } from "@/components/ui/Button";
 import { Footer } from "@/components/sections/Footer";
@@ -12,13 +13,19 @@ import { Nav } from "@/components/sections/Nav";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return landingPages.map((p) => ({ slug: p.slug }));
+  return [...landingPages, ...servicePages].map((p) => ({ slug: p.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
 
+function getPage(slug: string): LandingPage | ServicePage | undefined {
+  return getService(slug) ?? getLanding(slug);
+}
+
+const isService = (p: LandingPage | ServicePage): p is ServicePage => "deliverables" in p;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const page = getLanding((await params).slug);
+  const page = getPage((await params).slug);
   if (!page) return {};
   const url = `/${page.slug}`;
   return {
@@ -44,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LandingPageRoute({ params }: Props) {
-  const page = getLanding((await params).slug);
+  const page = getPage((await params).slug);
   if (!page) notFound();
   const t = getContent();
   const homeNav = {
@@ -75,7 +82,17 @@ export default async function LandingPageRoute({ params }: Props) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-          { "@type": "ListItem", position: 2, name: page.eyebrow, item: pageUrl },
+          ...(isService(page)
+            ? [
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Services",
+                  item: `${siteUrl}/#services`,
+                },
+                { "@type": "ListItem", position: 3, name: page.eyebrow, item: pageUrl },
+              ]
+            : [{ "@type": "ListItem", position: 2, name: page.eyebrow, item: pageUrl }]),
         ],
       },
       {
@@ -85,6 +102,9 @@ export default async function LandingPageRoute({ params }: Props) {
         url: pageUrl,
         provider: { "@id": `${siteUrl}/#organization` },
         ...(page.place ? { areaServed: { "@type": page.place.type, name: page.place.name } } : {}),
+        ...(isService(page)
+          ? { serviceType: page.name, category: "AI consulting and software development" }
+          : {}),
         ...(page.slug === "free-ai-audit"
           ? { offers: { "@type": "Offer", price: "0", priceCurrency: "MYR", url: pageUrl } }
           : {}),
@@ -152,6 +172,57 @@ export default async function LandingPageRoute({ params }: Props) {
           </div>
         </section>
 
+        {isService(page) && (
+          <section className="container-site py-16 md:py-20">
+            <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+              <div>
+                <h2 className="text-4xl md:text-5xl">{page.whoTitle}</h2>
+                <ul className="mt-6 space-y-3">
+                  {page.who.map((w) => (
+                    <li
+                      key={w}
+                      className="text-muted border-mint border-l-2 pl-4 text-lg leading-relaxed"
+                    >
+                      {w}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h2 className="text-4xl md:text-5xl">{page.deliverablesTitle}</h2>
+                <ul className="mt-6">
+                  {page.deliverables.map((d) => (
+                    <li key={d} className="border-line flex items-center gap-3 border-t py-3.5">
+                      <IconCircleCheck
+                        size={20}
+                        aria-hidden="true"
+                        className="text-mint shrink-0"
+                      />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <h2 className="mt-20 text-4xl md:text-5xl">{page.stepsTitle}</h2>
+            <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {page.steps.map((st, i) => (
+                <li
+                  key={st.title}
+                  className="border-line bg-panel rounded-[var(--radius-card)] border p-5"
+                >
+                  <p className="label-mono text-mint">
+                    {i + 1} / {page.steps.length}
+                  </p>
+                  <h3 className="mt-3 text-lg font-semibold">{st.title}</h3>
+                  <p className="text-muted mt-1.5 text-[15px] leading-relaxed">{st.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
         <section className="container-site py-16 md:py-20">
           <div className="max-w-3xl">
             <h2 className="text-4xl md:text-5xl">{page.bodyTitle}</h2>
@@ -181,6 +252,27 @@ export default async function LandingPageRoute({ params }: Props) {
               <span className="sr-only">(opens {hasWhatsapp ? "WhatsApp" : "email"})</span>
             </LinkButton>
           </div>
+          {isService(page) && (
+            <nav aria-labelledby="other-services" className="mt-16">
+              <h2 id="other-services" className="label-mono text-muted">
+                Other services
+              </h2>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {servicePages
+                  .filter((sp) => sp.slug !== page.slug)
+                  .map((sp) => (
+                    <li key={sp.slug}>
+                      <Link
+                        href={`/${sp.slug}`}
+                        className="border-line hover:border-fg block rounded-[var(--radius-card)] border p-4 font-semibold transition-colors"
+                      >
+                        {sp.name}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </nav>
+          )}
         </section>
       </main>
       <Footer footer={t.footer} nav={t.nav} a11y={t.a11y} />

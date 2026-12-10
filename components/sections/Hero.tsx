@@ -68,25 +68,15 @@ export function Hero({ hero }: { hero: SiteContent["hero"] }) {
         </div>
 
         <div className="order-1 mx-auto max-w-4xl text-center">
-          <a
-            href="#free-audit"
-            className="rise-in group mx-auto flex w-fit items-center gap-3 rounded-[var(--radius-control)] border border-[#d9a441] bg-[#fff6e0] px-4 py-2"
-          >
-            <span className="label-mono text-amber font-bold">{hero.offer}</span>
-            <span className="text-fg hidden text-sm sm:inline">{hero.offerNote}</span>
-            <IconArrowRight
-              size={16}
-              aria-hidden="true"
-              className="text-amber transition-transform duration-200 group-hover:translate-x-1"
-            />
-          </a>
+          <p className="rise-in label-mono text-mint mx-auto max-w-none">{hero.eyebrow}</p>
           <h1
             id="hero-title"
-            className="mt-7 text-[clamp(2.75rem,1.4rem+5.6vw,5.75rem)] leading-[0.98] tracking-[-0.03em]"
+            className="mt-6 text-[clamp(2.5rem,1.2rem+5vw,5.25rem)] leading-[0.98] tracking-[-0.03em]"
           >
             <Title text={hero.title} highlight={hero.titleHighlight} />
           </h1>
-          <p className="text-muted mx-auto mt-7 max-w-2xl text-lg leading-relaxed">{hero.lead}</p>
+          <p className="font-display mt-5 text-3xl md:text-4xl">{hero.tagline}</p>
+          <p className="text-muted mx-auto mt-6 max-w-2xl text-lg leading-relaxed">{hero.lead}</p>
           <div
             className="rise-in mt-9 flex flex-col justify-center gap-3 sm:flex-row"
             style={delay("0.25s")}
@@ -103,6 +93,16 @@ export function Hero({ hero }: { hero: SiteContent["hero"] }) {
               {hero.secondaryCta.label}
             </LinkButton>
           </div>
+          <p className="text-muted mx-auto mt-6 max-w-none text-sm">
+            {hero.trust}
+            <span aria-hidden="true"> · </span>
+            <a
+              href={hero.selfCheck.href}
+              className="text-fg hover:text-mint underline underline-offset-4"
+            >
+              {hero.selfCheck.label}
+            </a>
+          </p>
         </div>
       </div>
     </section>

@@ -12,7 +12,7 @@ export function Process({ process }: { process: SiteContent["process"] }) {
       title={process.title}
       intro={process.intro}
     >
-      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {process.steps.map((step, i) => (
           <Reveal
             as="li"
@@ -25,7 +25,7 @@ export function Process({ process }: { process: SiteContent["process"] }) {
             </p>
             <p
               aria-hidden="true"
-              className="font-display text-fg mt-6 text-[5.5rem] leading-none tracking-[-0.04em]"
+              className="font-display text-fg mt-6 text-[4.5rem] leading-none tracking-[-0.04em]"
             >
               {i + 1}
               <span className="text-muted text-3xl"> / {process.steps.length}</span>

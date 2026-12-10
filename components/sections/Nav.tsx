@@ -96,7 +96,7 @@ export function Nav({ nav, a11y }: NavProps) {
       <div className="container-site flex h-16 items-center justify-between gap-4">
         <Logo label={a11y.home} />
 
-        <nav aria-label={a11y.mainNav} className="hidden md:block">
+        <nav aria-label={a11y.mainNav} className="hidden lg:block">
           <ul ref={listRef} className="relative flex items-center gap-1">
             {nav.links.map((link) => {
               const isActive = !!active && link.href.endsWith(`#${active}`);
@@ -134,7 +134,7 @@ export function Nav({ nav, a11y }: NavProps) {
           <button
             ref={toggleRef}
             type="button"
-            className="border-line bg-panel text-fg inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] border md:hidden"
+            className="border-line bg-panel text-fg inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] border lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? a11y.closeMenu : a11y.openMenu}
@@ -158,7 +158,7 @@ export function Nav({ nav, a11y }: NavProps) {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="drawer-in border-line bg-bg/95 h-[calc(100dvh-4rem)] overflow-y-auto border-t backdrop-blur-md md:hidden"
+        className="drawer-in border-line bg-bg/95 h-[calc(100dvh-4rem)] overflow-y-auto border-t backdrop-blur-md lg:hidden"
       >
         <nav aria-label={a11y.mainNav} className="container-site py-6">
           <ul className="flex flex-col">

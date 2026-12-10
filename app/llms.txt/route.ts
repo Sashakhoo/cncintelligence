@@ -2,6 +2,7 @@ import { brand, getContent } from "@/content/site";
 import { siteUrl, whatsappNumber } from "@/lib/site";
 import { check } from "@/content/assessment";
 import { landingPages } from "@/content/landing";
+import { servicePages } from "@/content/services";
 
 export const dynamic = "force-static";
 
@@ -19,8 +20,10 @@ export function GET() {
     `${t.audit.subtitle} Free, no obligation. Includes: ${t.audit.includes.map((i) => `${i.title} (${i.text})`).join("; ")}. Steps: ${t.audit.steps.join(" → ")}.`,
     "",
     "## Pages",
-    `- [Home](${siteUrl}/): services, free AI audit, process, about, industries, products, training and FAQ`,
+    `- [Home](${siteUrl}/): services, industries, portfolio, how we work, products, free AI audit, about and FAQ`,
+    ...servicePages.map((p) => `- [${p.name}](${siteUrl}/${p.slug}): ${p.description}`),
     ...landingPages.map((p) => `- [${p.metaTitle}](${siteUrl}/${p.slug}): ${p.description}`),
+    `- [Corporate training via Codencode Academy](${siteUrl}/training)`,
     `- [${check.metaTitle}](${siteUrl}/${check.slug}): ${check.description}`,
     `- [Privacy policy](${siteUrl}/privacy): PDPA notice`,
     `- [Codencode Academy](${brand.academy.url}): HRD Corp registered training provider (sister company)`,

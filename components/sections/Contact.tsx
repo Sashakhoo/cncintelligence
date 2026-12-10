@@ -11,7 +11,7 @@ import { Section } from "@/components/ui/Section";
 
 /** Email fallback for when no WhatsApp number is configured. */
 const mailto = (body: string) =>
-  `mailto:${brand.email}?subject=${encodeURIComponent("Free AI audit")}&body=${encodeURIComponent(body)}`;
+  `mailto:${brand.email}?subject=${encodeURIComponent("Free AI consultation")}&body=${encodeURIComponent(body)}`;
 
 export function Contact({ contact }: { contact: SiteContent["contact"] }) {
   const wa = contact.whatsapp;

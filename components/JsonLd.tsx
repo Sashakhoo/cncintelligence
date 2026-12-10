@@ -90,11 +90,14 @@ export function JsonLd() {
           "Chatbots",
           "Data integration",
           "Dashboards",
-          "HRD Corp training",
+          "AI consulting",
+          "Custom software development",
+          "Enterprise system integration",
+          "Digital transformation",
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "AI development & consulting services",
+          name: "AI consulting & software development services",
           itemListElement: [
             {
               "@type": "Offer",
@@ -112,9 +115,11 @@ export function JsonLd() {
             },
             ...t.services.items.map((s) => ({
               "@type": "Offer",
+              url: `${siteUrl}/${s.slug}`,
               itemOffered: {
                 "@type": "Service",
                 name: s.title,
+                url: `${siteUrl}/${s.slug}`,
                 description: `${s.summary} Includes: ${s.bullets.join(", ")}.`,
                 provider: { "@id": orgId },
                 areaServed,

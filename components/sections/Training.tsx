@@ -5,15 +5,22 @@ import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow, Section } from "@/components/ui/Section";
 
-export function Training({ training }: { training: SiteContent["training"] }) {
+export function Training({
+  training,
+  asPage = false,
+}: {
+  training: SiteContent["training"];
+  asPage?: boolean;
+}) {
+  const Heading = asPage ? "h1" : "h2";
   return (
-    <Section id="training" tone="panel">
+    <Section id="training" tone={asPage ? "bg" : "panel"}>
       <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <Reveal>
           <Eyebrow align="start">{training.eyebrow}</Eyebrow>
-          <h2 id="training-title" className="heading-section">
+          <Heading id="training-title" className="heading-section">
             {training.title}
-          </h2>
+          </Heading>
           {training.body.map((para) => (
             <p key={para} className="text-muted mt-4 text-lg leading-relaxed">
               {para}

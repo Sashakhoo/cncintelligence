@@ -3,6 +3,7 @@ import type { SiteContent } from "@/content/site";
 import { brand } from "@/content/site";
 import { check } from "@/content/assessment";
 import { landingPages } from "@/content/landing";
+import { servicePages } from "@/content/services";
 import { Logo } from "@/components/ui/Logo";
 
 type FooterProps = {
@@ -16,7 +17,7 @@ export function Footer({ footer, nav, a11y }: FooterProps) {
   const linkCls = "text-muted hover:text-fg inline-flex min-h-10 items-center transition-colors";
   return (
     <footer className="border-line bg-panel relative border-t">
-      <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
         <div>
           <Logo label={a11y.home} />
           <p className="text-muted mt-4 max-w-sm leading-relaxed">{footer.tagline}</p>
@@ -46,6 +47,23 @@ export function Footer({ footer, nav, a11y }: FooterProps) {
             <li>
               <Link href="/#faq" className={linkCls}>
                 {footer.faq}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label={footer.servicesTitle}>
+          <h2 className="label-mono text-muted mb-4">{footer.servicesTitle}</h2>
+          <ul>
+            {servicePages.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/${p.slug}`} className={linkCls}>
+                  {p.name}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/training" className={linkCls}>
+                {footer.training}
               </Link>
             </li>
           </ul>

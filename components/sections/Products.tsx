@@ -19,16 +19,16 @@ export function Products({ products }: { products: SiteContent["products"] }) {
               aria-labelledby={`product-${p.id}`}
               className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16"
             >
-              <Reveal className={i % 2 ? "lg:order-2" : ""}>
+              <Reveal className={`min-w-0 ${i % 2 ? "lg:order-2" : ""}`}>
                 <p className="label-mono text-amber flex items-center gap-2">
                   <span className="bg-amber size-1.5 animate-pulse rounded-full" />
                   {p.status}
                 </p>
                 <h3
                   id={`product-${p.id}`}
-                  className="font-display mt-4 flex items-center gap-4 text-5xl leading-none md:text-6xl"
+                  className="font-display mt-4 flex items-center gap-3 text-4xl leading-none sm:gap-4 sm:text-5xl md:text-6xl"
                 >
-                  <span className="border-line bg-panel text-mint flex size-14 shrink-0 items-center justify-center rounded-[var(--radius-card)] border">
+                  <span className="border-line bg-panel text-mint flex size-11 shrink-0 sm:size-14 items-center justify-center rounded-[var(--radius-card)] border">
                     <Icon size={30} stroke={1.4} aria-hidden="true" />
                   </span>
                   {p.title}
@@ -68,7 +68,7 @@ export function Products({ products }: { products: SiteContent["products"] }) {
                 </a>
               </Reveal>
 
-              <Reveal delay={0.1} className={`lg:sticky lg:top-28 ${i % 2 ? "lg:order-1" : ""}`}>
+              <Reveal delay={0.1} className={`min-w-0 lg:sticky lg:top-28 ${i % 2 ? "lg:order-1" : ""}`}>
                 {p.id === "leads" ? (
                   <LeadDemo demo={products.leadDemo} note={products.demoNote} />
                 ) : p.id === "receipts" ? (
