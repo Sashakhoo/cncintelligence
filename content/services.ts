@@ -117,12 +117,12 @@ export const servicePages: ServicePage[] = [
     icon: "code",
     metaTitle: "Custom AI & Software Development in Malaysia",
     description:
-      "Custom AI and business software from Johor Bahru: internal platforms, portals, CRM systems, dashboards and AI-powered workflow applications built around you.",
+      "Custom software development company in Johor Bahru for Malaysia and Singapore: internal platforms, portals, CRM systems, dashboards and AI-powered applications.",
     eyebrow: "Custom AI & Software Development",
     h1: "Custom AI & Software Development",
     intro: [
       "Off-the-shelf software often fits the average business, not yours. We design and develop business applications around your operations: internal platforms, management portals, CRM systems, dashboards and workflow applications.",
-      "Projects start from your real processes and documents, and we agree requirements, scope, testing and handover before development begins.",
+      "Projects start from your real processes and documents, and we agree requirements, scope, testing and handover before development begins. We are a custom software development company based in Johor Bahru, building for businesses across Malaysia and Singapore, and we can meet you on site anywhere in Johor.",
     ],
     whoTitle: "Who it helps",
     who: [
@@ -194,12 +194,13 @@ export const servicePages: ServicePage[] = [
     icon: "robot",
     metaTitle: "AI Agents & Automation in Malaysia & Singapore",
     description:
-      "AI agents and intelligent automation from Johor Bahru: assistants, document processing and automated workflows across sales, finance, HR and operations.",
+      "AI agents and business automation company in Johor Bahru (JB), serving Malaysia and Singapore: assistants, document processing and automated workflows.",
     eyebrow: "AI Agents & Automation",
     h1: "AI Agents & Automation",
     intro: [
       "An AI agent reads incoming information, decides what to do using your rules and a language model, and takes an action, with a person reviewing what matters. We develop AI-powered applications, knowledge assistants, document processing systems and multilingual agents.",
       "We combine agents with process automation across sales, finance, HR, procurement, manufacturing and operations: rules and APIs where they are enough, AI where reading or judgement is needed, with exception handling and monitoring throughout. Agents work in English, Bahasa Malaysia and Mandarin.",
+      "We are an AI automation company based in Johor Bahru (JB), and we build AI agents for businesses across Malaysia and Singapore. For processes that span several teams, see our agent-to-agent (A2A) AI development.",
     ],
     whoTitle: "Who it helps",
     who: [
@@ -264,6 +265,94 @@ export const servicePages: ServicePage[] = [
     ctaLabel: "Book a free consultation",
     whatsappMessage:
       "Hi CNC Intelligence, I'd like to discuss AI agents and automation for my business.\n\nCompany:\nTask to automate:",
+  },
+  {
+    slug: "ai-agent-development",
+    name: "Agent-to-Agent (A2A) AI Development",
+    icon: "network",
+    metaTitle: "Agent-to-Agent (A2A) AI Development, Malaysia & SG",
+    description:
+      "CNC Intelligence builds agent-to-agent (A2A) and multi-agent AI systems in Johor Bahru for Malaysia and Singapore: specialist AI agents that work together.",
+    eyebrow: "Agent-to-Agent AI",
+    h1: "Agent-to-Agent (A2A) AI Development",
+    place: { type: "Country", name: "Malaysia" },
+    intro: [
+      "One AI agent can answer questions or process a document. Real business work usually needs several steps owned by different people: sales, stock, pricing, approval. Agent-to-agent (A2A) AI development builds a team of specialist AI agents that hand work to each other, check each other's output and bring in a person when a decision matters.",
+      "CNC Intelligence designs and builds A2A and multi-agent systems from Johor Bahru for businesses across Malaysia and Singapore. Where it fits, we use open standards such as the Agent2Agent (A2A) protocol, so agents can work across vendors and systems instead of being locked into one platform.",
+    ],
+    whoTitle: "When agent-to-agent beats a single agent",
+    who: [
+      "A process crosses departments, such as an enquiry that becomes a quotation, then an order, then a delivery",
+      "Each step needs different knowledge, data or permissions that one agent shouldn't hold all at once",
+      "You already use AI tools from different vendors and need them to cooperate",
+      "Work needs checking: one agent prepares, another reviews against your rules before a person approves",
+    ],
+    highlightsTitle: "Example agent-to-agent workflows",
+    highlights: [
+      {
+        title: "Enquiry to quotation",
+        text: "An intake agent reads a WhatsApp or email enquiry, a pricing agent checks stock and past prices, and a review agent checks margins before a salesperson sends the quote.",
+      },
+      {
+        title: "Order to delivery",
+        text: "Agents for orders, production scheduling and logistics share status with each other, flag delays early and keep the customer updated.",
+      },
+      {
+        title: "Document checking",
+        text: "One agent extracts invoice or purchase order fields, another matches them against records, and exceptions go to finance with the reason attached.",
+      },
+      {
+        title: "Research and reporting",
+        text: "Agents gather figures from different systems, draft the management report and check the numbers add up before it is circulated.",
+      },
+    ],
+    deliverablesTitle: "What you receive",
+    deliverables: [
+      "Agent architecture: which agents, what each may do and how they hand over",
+      "Built and tested agents connected to your systems",
+      "Human approval points for financial, legal and customer decisions",
+      "Logging of every hand-over, so you can see who did what",
+      "Evaluation against your real examples, plus monitoring and documentation",
+    ],
+    stepsTitle: "How an A2A project runs",
+    steps: steps(
+      "We map the workflow, split it into agent roles, and define each agent's tools, data access, limits and hand-overs.",
+      "We build the agents and the coordination between them, then test the whole chain on real examples from your business.",
+      "We connect the system to your channels and software, start with close human review and widen automation as results prove reliable.",
+    ),
+    bodyTitle: "Cost and timeline",
+    body: [
+      "Cost depends on the number of agents, the systems they connect to and the volume of work. AI model running costs are estimated up front and depend on usage.",
+      "Most clients start with one workflow of two or three agents, prove it works, then add agents. Timelines are agreed with you after a free consultation.",
+    ],
+    faq: [
+      {
+        q: "What is agent-to-agent (A2A) AI?",
+        a: "Agent-to-agent AI is a system in which several AI agents, each with a specific role, communicate and pass tasks to each other to complete a larger piece of work. A2A is also the name of an open protocol, Agent2Agent, that lets agents built on different platforms discover each other and work together.",
+      },
+      {
+        q: "Does CNC Intelligence build A2A systems in Malaysia?",
+        a: "Yes. CNC Intelligence designs and develops agent-to-agent and multi-agent AI systems from Johor Bahru for businesses across Malaysia and Singapore, including integration with your existing software.",
+      },
+      {
+        q: "How is A2A different from MCP?",
+        a: "MCP (Model Context Protocol) connects an agent to tools and data. A2A connects agents to other agents. Many systems use both: MCP for each agent's tools, A2A for agents to coordinate.",
+      },
+      {
+        q: "Isn't one AI agent enough?",
+        a: "Often it is, and we'll tell you so. Multiple agents are worth it when a process spans different knowledge, permissions or departments, or when one agent's work should be checked by another.",
+      },
+      {
+        q: "Can the agents make decisions on their own?",
+        a: "Only where you allow it. We design approval points for anything with financial, legal or customer impact, and every hand-over between agents is logged.",
+      },
+    ],
+    ctaTitle: "See which workflow suits agent-to-agent AI",
+    ctaText:
+      "Bring one cross-department process to a free consultation and we'll sketch the agents for it.",
+    ctaLabel: "Book a free consultation",
+    whatsappMessage:
+      "Hi CNC Intelligence, I'd like to discuss agent-to-agent (A2A) AI for my business.\n\nCompany:\nWorkflow:",
   },
   {
     slug: "system-integration",
@@ -418,6 +507,99 @@ export const servicePages: ServicePage[] = [
     ctaLabel: "Book a free consultation",
     whatsappMessage:
       "Hi CNC Intelligence, I'd like to discuss digital transformation for my business.\n\nCompany:\nIndustry:",
+  },
+  {
+    slug: "manufacturing-ai",
+    name: "Manufacturing AI Solutions",
+    icon: "building",
+    metaTitle: "Manufacturing AI Solutions in Malaysia",
+    description:
+      "AI solutions for Malaysian manufacturers: faster quotations from past data, stock visibility, production tracking and AI agents, from Johor Bahru.",
+    eyebrow: "Manufacturing AI",
+    h1: "Manufacturing AI Solutions in Malaysia",
+    place: { type: "Country", name: "Malaysia" },
+    intro: [
+      "Manufacturers in Malaysia rarely lack data. It sits in quotations, job sheets, stock spreadsheets, WhatsApp groups and the heads of a few experienced staff. CNC Intelligence builds AI and software that put that knowledge to work: quicker quotations, clearer stock, and production that follows the plan.",
+      "We are based in Johor Bahru and work with factories across Johor, from Senai and Pasir Gudang to Tebrau and Iskandar Puteri, as well as manufacturers elsewhere in Malaysia and in Singapore. We can meet you on the factory floor.",
+    ],
+    whoTitle: "Common problems we solve",
+    who: [
+      "Every quotation means looking up stock, old prices and past customers by hand",
+      "Builds or orders planned for weeks slip, and management finds out late",
+      "Know-how such as loading, stacking or costing rules lives with one or two people",
+      "Production, stock and sales figures sit in separate spreadsheets that never agree",
+    ],
+    highlightsTitle: "What we build for manufacturers",
+    highlights: [
+      {
+        title: "AI-assisted quotations",
+        text: "Draft quotes from past jobs, prices and current stock, for a salesperson to check and send.",
+      },
+      {
+        title: "Production and project tracking",
+        text: "Track each job against its plan, flag delays early and give management one live view.",
+      },
+      {
+        title: "Stock and order visibility",
+        text: "Connect stock, orders and purchasing data so teams stop asking each other for numbers.",
+      },
+      {
+        title: "Capturing expert know-how",
+        text: "Turn rules that live in one person's head, such as loading or costing rules, into AI tools any staff member can use.",
+      },
+      {
+        title: "Document processing",
+        text: "Read purchase orders, delivery orders and supplier invoices, and check them against your records.",
+      },
+      {
+        title: "Agent-to-agent workflows",
+        text: "Specialist AI agents for sales, stock and production that hand work to each other, with people approving key decisions.",
+      },
+    ],
+    deliverablesTitle: "What you receive, as agreed in scope",
+    deliverables: [
+      "Review of the workflows causing the most delay or rework",
+      "A phased plan, department by department",
+      "Working AI tools, software or integrations for each phase",
+      "Onboarding for the staff who will use them",
+      "Management dashboard, where scoped",
+    ],
+    stepsTitle: "How a manufacturing project runs",
+    steps: steps(
+      "We walk the process with your team, from enquiry to delivery, and choose the first phase with the clearest return.",
+      "We build with your real quotations, job sheets and stock data, and test with the people who do the work every day.",
+      "We roll out one department at a time, confirm it works, then move to the next phase.",
+    ),
+    bodyTitle: "From a real project",
+    body: [
+      "An aluminium furnace manufacturer looked up stock, old prices and past customers by hand for every quote, and builds planned for 1.5 months slipped to 2.5 months or more. We proposed a phased plan: AI-assisted quotations from past data first, then project tracking so builds follow the plan, with a management dashboard last.",
+      "A furniture exporter's 2011 loading software couldn't plan by sofa set, and the stacking rules were known to only a few people. We proposed writing those rules as AI Skills any staff member can use, with a set-based loading checker beside the old software.",
+      "Cost and timeline depend on scope and are agreed per phase after a free consultation.",
+    ],
+    faq: [
+      {
+        q: "How can AI help a manufacturing company in Malaysia?",
+        a: "The quickest wins are usually quotations, stock lookups, production tracking and document processing: repetitive work that depends on finding information across spreadsheets, systems and people. AI drafts or checks the work and staff approve it.",
+      },
+      {
+        q: "Do we need an ERP before using AI?",
+        a: "No. Many manufacturers start from spreadsheets and existing accounting software. We work with what you have and connect it through supported APIs or authorised exports.",
+      },
+      {
+        q: "Will this replace our production staff?",
+        a: "No. The aim is to remove searching, re-typing and chasing, so experienced staff spend their time on production and customers.",
+      },
+      {
+        q: "Can you visit our factory?",
+        a: "Yes. We are based in Johor Bahru and meet manufacturers on site across Johor. For the rest of Malaysia and Singapore we work online and visit when needed.",
+      },
+    ],
+    ctaTitle: "Walk us through your factory's biggest bottleneck",
+    ctaText:
+      "A free consultation, online or on site in Johor, to find the first phase worth doing.",
+    ctaLabel: "Book a free consultation",
+    whatsappMessage:
+      "Hi CNC Intelligence, I'd like to discuss AI for our manufacturing business.\n\nCompany:\nWhat we make:",
   },
 ];
 

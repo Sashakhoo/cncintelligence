@@ -1,5 +1,6 @@
 import {
   IconAddressBook,
+  IconAffiliate,
   IconAlertTriangle,
   IconBellRinging,
   IconGauge,
@@ -40,6 +41,7 @@ import {
 const icons: Record<string, Icon> = {
   addressBook: IconAddressBook,
   alert: IconAlertTriangle,
+  network: IconAffiliate,
   bell: IconBellRinging,
   gauge: IconGauge,
   kanban: IconLayoutKanban,

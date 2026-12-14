@@ -144,11 +144,11 @@ export const landingPages: LandingPage[] = [
   },
   {
     slug: "ai-consultant-johor-bahru",
-    metaTitle: "AI Consultant & Developer, Johor Bahru",
+    metaTitle: "AI Development Company in Johor Bahru (JB)",
     description:
-      "CNC Intelligence is an AI consulting and development company in Johor Bahru. We build AI agents, WhatsApp and invoice automation for Johor businesses.",
+      "CNC Intelligence is an AI development company in Johor Bahru (JB): AI consulting, AI agents, A2A systems, automation and custom software for Johor businesses.",
     eyebrow: "Johor Bahru",
-    h1: "AI consultant and AI development in Johor Bahru",
+    h1: "AI development company and AI consultant in Johor Bahru",
     place: { type: "City", name: "Johor Bahru" },
     intro: [
       "CNC Intelligence is an AI development and consulting company based in Johor Bahru. We help Johor businesses use AI for the work that eats up their team's day: reading WhatsApp orders, keying in supplier invoices, chasing updates and building reports.",

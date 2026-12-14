@@ -56,7 +56,7 @@ const en = {
   meta: {
     title: "AI Consulting & Software Development Malaysia | CNC Intelligence",
     description:
-      "CNC Intelligence provides AI consulting, custom software development, AI agents, business automation and system integration across Malaysia and Singapore.",
+      "AI development company in Johor Bahru: AI consulting, custom software, AI agents, agent-to-agent (A2A) systems and automation for Malaysia and Singapore.",
     ogAlt:
       "CNC Intelligence: AI consulting and custom software development. Intelligence. Engineered.",
   },
@@ -241,7 +241,12 @@ const en = {
         title: "AI Agents & Automation",
         summary:
           "Assistants, document processing and automated workflows across sales, finance, HR and operations, with human review where it matters.",
-        bullets: ["Knowledge assistants", "Document processing", "Workflow automation"],
+        bullets: [
+          "Knowledge assistants",
+          "Agent-to-agent (A2A) systems",
+          "Document processing",
+          "Workflow automation",
+        ],
       },
       {
         icon: "database",

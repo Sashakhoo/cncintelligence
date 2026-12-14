@@ -83,6 +83,9 @@ export function JsonLd() {
         knowsAbout: [
           "Artificial intelligence",
           "AI agents",
+          "Agent-to-agent (A2A) AI",
+          "Multi-agent systems",
+          "Manufacturing AI",
           "Business process automation",
           "WhatsApp automation",
           "n8n",
