@@ -752,6 +752,30 @@ const en = {
   },
 
   /** Compact training block on the home page. Full details live on /training. */
+  manufacturing: {
+    eyebrow: "Manufacturing AI",
+    title: "AI built for Malaysian manufacturers",
+    body: "Quotations, stock and production know-how often live in spreadsheets, WhatsApp groups and a few experienced people. We turn that into AI tools your team uses every day, starting with the workflow that costs you the most time.",
+    proof:
+      "Two of our three featured client engagements are with manufacturers: an aluminium furnace maker and a sofa exporter. We visit factories across Johor.",
+    points: [
+      {
+        title: "Quotations from past jobs",
+        text: "Draft quotes from past prices and current stock, checked by your salesperson.",
+      },
+      {
+        title: "Production tracking",
+        text: "Jobs tracked against plan, with delays flagged before they become late deliveries.",
+      },
+      {
+        title: "Know-how as AI tools",
+        text: "Costing, loading and stacking rules any staff member can use, not just one expert.",
+      },
+    ],
+    cta: { label: "Manufacturing AI solutions", href: "/manufacturing-ai" },
+    more: { label: "What can an AI agent handle today?", href: "/guides/what-can-ai-agents-do" },
+  },
+
   enablement: {
     eyebrow: "Adoption & training",
     title: "Technology Implementation & Team Enablement",

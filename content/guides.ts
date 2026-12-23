@@ -457,6 +457,121 @@ export const guides: Guide[] = [
     whatsappMessage:
       "Hi CNC Intelligence, I'd like to discuss data protection for an AI project.\n\nCompany:\nProject:",
   },
+  {
+    slug: "ai-grants-malaysia-sme",
+    metaTitle: "AI and Digital Grants for Malaysian SMEs",
+    description:
+      "Which grants can Malaysian SMEs use for AI and digital projects: the MSME Digital Grant MADANI, MDEC programmes, MIDA automation grants and HRD Corp training.",
+    h1: "What grants can Malaysian SMEs use for AI projects?",
+    updated: "2026-12-23",
+    tldr: "The most common option is the MSME Digital Grant MADANI, a 50% matching grant of up to RM5,000 per business for digital services bought from appointed providers. Larger AI programmes from MDEC and automation grants from MIDA open in rounds with their own criteria, and HRD Corp levy funds can cover eligible staff training. Grant terms change often, so always confirm the current rules with the agency before you commit.",
+    sections: [
+      {
+        q: "What is the MSME Digital Grant MADANI?",
+        answer:
+          "A 50% matching grant of up to RM5,000 per business for digital services, applied for through participating banks such as BSN.",
+        facts:
+          "Also called Geran Digital PMKS MADANI, it covers half the cost of eligible digital services, up to RM5,000, bought from appointed digital service providers. Under the published terms, a business can apply for up to three types of service, with one or more providers. Businesses that already received an earlier digital matching grant are generally excluded, with some exceptions such as e-invoicing.",
+      },
+      {
+        q: "Who is eligible for the MSME Digital Grant?",
+        answer:
+          "Malaysian SMEs registered with SSM and at least 60% owned by Malaysian citizens, subject to the current terms.",
+        facts:
+          "The published terms require registration with the Companies Commission of Malaysia (SSM) and at least 60% Malaysian ownership, and the business must meet SME definitions. Other conditions, such as how long the business has operated, can change between rounds. Check the current terms and frequently asked questions on the participating bank's page before applying.",
+      },
+      {
+        q: "Can the MSME Digital Grant pay for a custom AI project?",
+        answer:
+          "Usually only in part, and only through an appointed provider for an eligible service.",
+        facts:
+          "With a cap of RM5,000, the grant suits off-the-shelf tools and smaller services, such as subscriptions, e-invoicing or basic automation. A custom AI system normally costs more, so the grant can offset part of an eligible component at most. Confirm that both the provider and the specific service are on the approved list before you sign.",
+      },
+      {
+        q: "What about MDEC and MIDA grants for AI and automation?",
+        answer:
+          "They exist for larger projects but open in rounds with specific criteria, so check what is open now.",
+        facts:
+          "MDEC runs digital and AI programmes aimed at companies adopting or building AI, with criteria and funding that change by round. MIDA's Smart Automation Grant supported automation in manufacturing and services SMEs; its MADANI round reached fund capacity and closed to applications in December 2023. Check mida.gov.my and mdec.my for current rounds before planning a project around them.",
+      },
+      {
+        q: "Can HRD Corp funds pay for AI training?",
+        answer:
+          "Yes, for levy-paying employers using eligible programmes from registered training providers.",
+        facts:
+          "Employers registered with HRD Corp can use their levy balance for eligible training, subject to scheme terms and approval. Codencode Academy, our sister company, is an HRD Corp registered training provider for corporate AI programmes. CNC Intelligence's consulting and software development services are separate and are not HRD Corp claimable.",
+      },
+    ],
+    table: {
+      title: "Funding options at a glance",
+      caption: "Grants and funding commonly used by Malaysian SMEs for digital and AI work",
+      head: ["Option", "Run by", "What it covers", "Check before applying"],
+      rows: [
+        [
+          "MSME Digital Grant MADANI",
+          "Participating banks, such as BSN",
+          "50% of eligible digital services, up to RM5,000",
+          "Approved provider and service; past grants received",
+        ],
+        [
+          "MDEC digital and AI programmes",
+          "MDEC",
+          "Varies by programme and round",
+          "Which programmes are open; eligibility; co-funding",
+        ],
+        [
+          "Smart Automation Grant",
+          "MIDA",
+          "Automation projects for manufacturing and services SMEs",
+          "Last round closed December 2023; watch for new rounds",
+        ],
+        [
+          "HRD Corp training funds",
+          "HRD Corp",
+          "Eligible training from registered providers",
+          "Levy balance; programme eligibility; approval before training",
+        ],
+      ],
+    },
+    useCasesTitle: "How businesses typically combine funding",
+    useCases: [
+      {
+        title: "Start with a small digital tool",
+        text: "Use the MSME Digital Grant for an eligible subscription or service, and prove value before a larger project.",
+      },
+      {
+        title: "Train the team first",
+        text: "Use HRD Corp levy funds for AI training so staff can identify and adopt use cases.",
+      },
+      {
+        title: "Phase a custom project",
+        text: "Split a larger AI build into phases, so each is affordable and the first shows results.",
+      },
+      {
+        title: "Watch for larger rounds",
+        text: "For bigger automation projects, prepare a clear scope so you are ready when MDEC or MIDA rounds open.",
+      },
+    ],
+    faq: [
+      {
+        q: "Is CNC Intelligence an appointed provider for the MSME Digital Grant?",
+        a: "Check the participating bank's list of appointed providers for the current round. We'll tell you plainly whether a service we offer is eligible before you commit.",
+      },
+      {
+        q: "Should we wait for a grant before starting?",
+        a: "Not necessarily. Grants have limited funds, rounds and approval times. A small, self-funded first phase often costs less than waiting, but check timing so you don't lose eligibility by starting too early.",
+      },
+      {
+        q: "Are these grant details guaranteed to be current?",
+        a: "No. Amounts and criteria change with each budget and round. This guide reflects published information at the time of review; confirm with the agency or bank before you apply.",
+      },
+    ],
+    related: ["ai-consulting", "digital-transformation", "manufacturing-ai"],
+    ctaTitle: "Plan a project that fits your budget",
+    ctaText: "A free consultation to scope a first phase and check which funding might apply.",
+    whatsappMessage:
+      "Hi CNC Intelligence, I'd like to discuss an AI project and possible grants.\n\nCompany:\nProject:",
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

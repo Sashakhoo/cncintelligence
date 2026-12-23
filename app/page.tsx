@@ -8,6 +8,7 @@ import { Faq } from "@/components/sections/Faq";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Industries } from "@/components/sections/Industries";
+import { ManufacturingFocus } from "@/components/sections/ManufacturingFocus";
 import { Nav } from "@/components/sections/Nav";
 import { Process } from "@/components/sections/Process";
 import { Portfolio } from "@/components/sections/Portfolio";
@@ -26,6 +27,7 @@ export default function HomePage() {
       <main id="main">
         <Hero hero={t.hero} />
         <Services services={t.services} />
+        <ManufacturingFocus focus={t.manufacturing} />
         <Industries industries={t.industries} />
         <Portfolio portfolio={t.portfolio} />
         <Process process={t.process} />
