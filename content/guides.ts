@@ -30,6 +30,125 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
+    slug: "custom-ai-development-cost-malaysia",
+    metaTitle: "How Much Does Custom AI Development Cost in Malaysia?",
+    description:
+      "What custom AI development costs in Malaysia: a first prototype typically RM8,000–15,000 with CNC Intelligence, plus what drives the price and running costs.",
+    h1: "How much does custom AI development cost in Malaysia?",
+    updated: "2026-12-23",
+    tldr: "With CNC Intelligence, a first custom AI prototype typically costs RM8,000–15,000 and takes 1–2 weeks. A full roll-out is quoted after the prototype, based on the systems to connect, the number of users and workflows, and the support you need. On top of the build, expect usage-based running costs for AI models and hosting. Starting with one workflow keeps the first investment small.",
+    sections: [
+      {
+        q: "How much does a first AI prototype cost?",
+        answer:
+          "With CNC Intelligence, a first AI prototype typically costs RM8,000–15,000 and takes 1–2 weeks.",
+        facts:
+          "A prototype covers one workflow, such as drafting quotations or checking invoices, built and tested on your own real examples. It shows whether the approach works, how accurate it is and what a full roll-out would involve. The price within the range depends mainly on how many document types, data sources and rules the workflow has. The exact figure is agreed before work starts.",
+      },
+      {
+        q: "What does a full roll-out cost?",
+        answer:
+          "It is quoted after the prototype, because it depends on integrations, users and support.",
+        facts:
+          "Moving from prototype to daily use usually adds connections to your accounting, ERP or messaging systems, user access and approval steps, monitoring, staff onboarding and documentation. A full roll-out typically takes 3–8 weeks. Larger systems can be split into phases, so each phase has its own price and you see results before committing to the next.",
+      },
+      {
+        q: "What drives the price of a custom AI project?",
+        answer:
+          "Scope, integrations, data condition, languages and the level of review and support.",
+        facts:
+          "The main factors are the number of workflows and document types, how many systems must be connected and whether they offer APIs, how clean and consistent your data is, whether the system must work in English, Bahasa Malaysia and Mandarin, how many approval steps are needed, and the support period after launch. Simple, well-documented workflows cost less to build and to maintain.",
+      },
+      {
+        q: "What are the ongoing running costs?",
+        answer:
+          "AI model usage and hosting, which rise and fall with how much work the system handles.",
+        facts:
+          "AI model providers charge by usage, so a system handling a few dozen documents a day costs far less to run than one handling thousands. Hosting, storage and any paid software the system relies on add to this. We estimate running costs before you commit, and design systems to keep them predictable, for example by using smaller models for simple steps.",
+      },
+      {
+        q: "How does this compare with a chatbot subscription?",
+        answer:
+          "A subscription costs less to start; a custom system costs more upfront but is built around your own data and process.",
+        facts:
+          "Chatbot subscriptions in Malaysia are sold as monthly plans for common jobs such as answering FAQs and capturing leads. A custom AI system has a build cost but handles work specific to your business, such as quotations from past jobs. Compare both over 12 to 24 months, including the staff time saved and errors prevented, not only the monthly fee.",
+      },
+    ],
+    table: {
+      title: "Typical costs at a glance",
+      caption: "Typical cost and timeline for a custom AI project with CNC Intelligence",
+      head: ["Stage", "Typical cost", "Typical timeline", "What you get"],
+      rows: [
+        [
+          "Free AI audit",
+          "RM0",
+          "45 minutes, report within 3 working days",
+          "Top three AI opportunities, rough cost and timeline",
+        ],
+        [
+          "First prototype",
+          "RM8,000–15,000",
+          "1–2 weeks",
+          "One workflow built and tested on your real examples",
+        ],
+        [
+          "Full roll-out",
+          "Quoted after the prototype",
+          "3–8 weeks",
+          "Integrations, users, approvals, onboarding and handover",
+        ],
+        [
+          "Running costs",
+          "Usage-based, estimated up front",
+          "Ongoing",
+          "AI model usage, hosting and support as agreed",
+        ],
+      ],
+    },
+    useCasesTitle: "Ways to keep the cost under control",
+    useCases: [
+      {
+        title: "Start with one workflow",
+        text: "Pick the task with the clearest return and prove it before expanding.",
+      },
+      {
+        title: "Bring real examples",
+        text: "Past quotes, invoices or enquiries make the prototype faster to build and easier to test.",
+      },
+      {
+        title: "Phase larger systems",
+        text: "Split the project so each phase is affordable and delivers something usable.",
+      },
+      {
+        title: "Use available funding",
+        text: "Check grants and HRD Corp training funds that may cover part of the cost or the training around it.",
+      },
+    ],
+    faq: [
+      {
+        q: "Is the RM8,000–15,000 range a fixed price?",
+        a: "It is the typical range for a first prototype. We give you a fixed quote for your specific workflow after a free consultation, before any work starts.",
+      },
+      {
+        q: "Are AI model costs included in the build price?",
+        a: "Running costs are separate because they depend on usage. We estimate them before you commit, and accounts can be set up in your own name so you pay providers directly.",
+      },
+      {
+        q: "Can we use a grant to pay for it?",
+        a: "Possibly in part. The MSME Digital Grant MADANI covers up to RM5,000 for eligible services from appointed providers, and larger programmes open in rounds. See our guide to AI grants for Malaysian SMEs.",
+      },
+      {
+        q: "Who is CNC Intelligence?",
+        a: "CNC Intelligence, registered as CNC Technology & Solution, is an AI development and consulting company in Taman Mount Austin, Johor Bahru, serving businesses across Malaysia and Singapore.",
+      },
+    ],
+    related: ["software-development", "ai-agents-automation", "ai-consulting"],
+    ctaTitle: "Get a quote for your first prototype",
+    ctaText: "Tell us the workflow in a free consultation and we'll give you a fixed price.",
+    whatsappMessage:
+      "Hi CNC Intelligence, I'd like a quote for an AI prototype.\n\nCompany:\nWorkflow:",
+  },
+  {
     slug: "chatbot-vs-custom-ai-agent",
     metaTitle: "Chatbot Subscription vs Custom AI Agent (Malaysia)",
     description:
@@ -91,7 +210,7 @@ export const guides: Guide[] = [
         [
           "Cost model",
           "Monthly fee, rising with volume or seats",
-          "Build cost plus usage-based running costs",
+          "Build cost (a first prototype typically RM8,000–15,000 with CNC Intelligence) plus usage-based running costs",
         ],
         [
           "Connects to your systems",

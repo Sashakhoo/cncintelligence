@@ -166,7 +166,7 @@ export const servicePages: ServicePage[] = [
     bodyTitle: "Cost and timeline",
     body: [
       "Cost depends on the number of users, screens, integrations and the level of support you need. We quote after a free consultation, and can split larger systems into phases so you see value before committing to the whole build.",
-      "As a guide, a first working prototype often takes 1–2 weeks and a full roll-out 3–8 weeks, but every project is different and we agree the timeline with you before work starts.",
+      "As a guide, a first working prototype typically costs RM8,000–15,000 and takes 1–2 weeks, and a full roll-out takes 3–8 weeks, but every project is different and we agree the price and timeline with you before work starts.",
     ],
     faq: [
       {
@@ -244,7 +244,7 @@ export const servicePages: ServicePage[] = [
     bodyTitle: "Cost and timeline",
     body: [
       "Cost depends on the number of tasks, channels and systems involved, and on the volume of work the agent handles. Running costs for AI models are estimated up front and depend on usage.",
-      "A first prototype on your own examples often takes 1–2 weeks; production roll-out depends on scope and integrations and is agreed with you.",
+      "A first prototype on your own examples typically costs RM8,000–15,000 and takes 1–2 weeks; production roll-out depends on scope and integrations and is quoted after the prototype.",
     ],
     faq: [
       {

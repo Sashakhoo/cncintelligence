@@ -12,6 +12,8 @@ export const defaultLocale: Locale = "en";
 
 export const brand = {
   name: "CNC Intelligence",
+  /** Registered business name. Keep identical on directories and the Google Business Profile. */
+  legalName: "CNC Technology & Solution",
   short: "CNC",
   accent: "Intelligence",
   parent: "Code N Code",
@@ -998,7 +1000,7 @@ const en = {
       },
       {
         q: "How are projects scoped and priced?",
-        a: "We scope each project after a free consultation or AI audit, then quote based on the work involved, the systems to connect and the support you need. Larger systems can be phased. As a guide, a first prototype often takes 1–2 weeks and a full roll-out 3–8 weeks, but timelines depend on scope and are agreed before work starts.",
+        a: "We scope each project after a free consultation or AI audit, then quote based on the work involved, the systems to connect and the support you need. As a guide, a first AI prototype typically costs RM8,000–15,000 and takes 1–2 weeks; a full roll-out takes 3–8 weeks and is quoted after the prototype. Larger systems can be phased, and the final price and timeline are agreed before work starts.",
       },
       {
         q: "Is the free AI audit really free?",
@@ -1024,7 +1026,7 @@ const en = {
       "Intelligence. Engineered. AI consulting and custom software development for Malaysia and Singapore.",
     servicesTitle: "Services",
     training: "Corporate training",
-    copyright: "CNC Intelligence · by Code N Code",
+    copyright: "CNC Technology & Solution · CNC Intelligence by Code N Code",
     linksTitle: "Quick links",
     areasTitle: "Where we work",
     companyTitle: "Company",
