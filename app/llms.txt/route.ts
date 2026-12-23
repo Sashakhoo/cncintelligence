@@ -3,6 +3,7 @@ import { siteUrl, whatsappNumber } from "@/lib/site";
 import { check } from "@/content/assessment";
 import { landingPages } from "@/content/landing";
 import { servicePages } from "@/content/services";
+import { guides } from "@/content/guides";
 
 export const dynamic = "force-static";
 
@@ -23,6 +24,8 @@ export function GET() {
     `- [Home](${siteUrl}/): services, industries, portfolio, how we work, products, free AI audit, about and FAQ`,
     ...servicePages.map((p) => `- [${p.name}](${siteUrl}/${p.slug}): ${p.description}`),
     ...landingPages.map((p) => `- [${p.metaTitle}](${siteUrl}/${p.slug}): ${p.description}`),
+    `- [Guides](${siteUrl}/guides): buyer guides for AI projects`,
+    ...guides.map((g) => `- [${g.h1}](${siteUrl}/guides/${g.slug}): ${g.tldr}`),
     `- [Corporate training via Codencode Academy](${siteUrl}/training)`,
     `- [${check.metaTitle}](${siteUrl}/${check.slug}): ${check.description}`,
     `- [Privacy policy](${siteUrl}/privacy): PDPA notice`,

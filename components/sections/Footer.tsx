@@ -49,6 +49,11 @@ export function Footer({ footer, nav, a11y }: FooterProps) {
                 {footer.faq}
               </Link>
             </li>
+            <li>
+              <Link href="/guides" className={linkCls}>
+                Guides
+              </Link>
+            </li>
           </ul>
         </nav>
         <nav aria-label={footer.servicesTitle}>
