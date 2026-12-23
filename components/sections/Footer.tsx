@@ -23,7 +23,7 @@ export function Footer({ footer, nav, a11y }: FooterProps) {
           <p className="text-muted mt-4 max-w-sm leading-relaxed">{footer.tagline}</p>
           <address className="text-muted mt-4 space-y-1 text-sm leading-relaxed not-italic">
             <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(footer.address)}`}
+              href={brand.googleProfile}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-fg block underline underline-offset-4"
@@ -32,6 +32,15 @@ export function Footer({ footer, nav, a11y }: FooterProps) {
             </a>
             <span className="block">{footer.hours}</span>
             <span className="block">{footer.serviceAreas}</span>
+            <a
+              href={brand.googleProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-fg inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              View us on Google
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </address>
         </div>
         <nav aria-label={footer.linksTitle}>

@@ -52,7 +52,7 @@ export function JsonLd() {
           areaServed: brand.areaServed.countries.map((c) => c.code),
           availableLanguage: brand.languages,
         },
-        sameAs: [brand.academy.url],
+        sameAs: [brand.googleProfile, brand.academy.url],
       },
       {
         "@type": "ProfessionalService",
@@ -63,7 +63,7 @@ export function JsonLd() {
         email: brand.email,
         image: `${siteUrl}/opengraph-image.png`,
         address,
-        hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.footer.address)}`,
+        hasMap: brand.googleProfile,
         geo: {
           "@type": "GeoCoordinates",
           latitude: brand.geo.latitude,

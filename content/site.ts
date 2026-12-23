@@ -19,6 +19,8 @@ export const brand = {
   parent: "Code N Code",
   email: "hello@cncintelligence.my",
   domain: "cncintelligence.my",
+  /** Google Business Profile share link (opens the profile in Google Search / Maps). */
+  googleProfile: "https://share.google/ysQKrBtK1bc9R2lVM",
   /** Office address: keep identical to the Google Business Profile. */
   address: {
     street: "1st Floor - Room 10, 117, Jalan Mutiara Emas 10/19",
